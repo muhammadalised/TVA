@@ -1,0 +1,47 @@
+{
+    "name":  "onhw_dhsd_manual_bigram_v1",
+    "created_date":  "2026-12-02",
+    "construction":  "handwriting_bigram",
+    "evidence_path":  "artifacts/evidence/dhsd/dhsd_manual_joins_v1.json",
+    "evidence_sha256":  "51c0aad69c8fb0799beddad18f19b4fc693d6d6c0e596fc6f6f42894ef7fea59",
+    "frozen_dhsd_train_sha256":  "9b37c4a0eb558af162852a7ab0ee26a93d666d4ffa94464591c9e99d60d7be16",
+    "selection_rule":  {
+                           "alphabet":  "onhw_words500_rh_59_chars",
+                           "letters_only":  true,
+                           "min_clear":  10,
+                           "min_writers":  5,
+                           "score_field":  "writer_balanced_connected_rate",
+                           "min_rate":  0.3,
+                           "num_bigrams":  15,
+                           "id_order":  "dhsd_unique_train_text_frequency_desc_then_alpha",
+                           "default_policy":  "greedy",
+                           "dp_score_source":  "writer_balanced_connected_rate"
+                       },
+    "bigrams":  [
+                    "aß",
+                    "tr",
+                    "er",
+                    "en",
+                    "ch",
+                    "le",
+                    "el",
+                    "au",
+                    "ei",
+                    "ck",
+                    "us",
+                    "ha",
+                    "tt",
+                    "al",
+                    "ld"
+                ],
+    "artifacts":  {
+                      "0.json":  {
+                                     "sha256":  "013224d0e590110ddf0fc2c632e560eacbff16502d3e8db877165ba3d0eac597",
+                                     "vocab_size":  75
+                                 },
+                      "0.scores.json":  {
+                                            "sha256":  "719d2243713dc088c9eeb972d7b588dbb9e12414dd564b9fbdc0f972f28732f8",
+                                            "num_bigrams":  15
+                                        }
+                  }
+}

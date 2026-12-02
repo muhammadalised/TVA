@@ -1,0 +1,42 @@
+{
+    "name":  "onhw_dhsd_linguistic_bigram_v1",
+    "created_date":  "2026-12-02",
+    "construction":  "linguistic_bigram",
+    "frozen_dhsd_train_sha256":  "9b37c4a0eb558af162852a7ab0ee26a93d666d4ffa94464591c9e99d60d7be16",
+    "selection_rule":  {
+                           "alphabet":  "onhw_words500_rh_59_chars",
+                           "letters_only":  true,
+                           "corpus":  "frozen_dhsd_train_unique_texts",
+                           "num_bigrams":  15,
+                           "id_order":  "dhsd_unique_train_text_frequency_desc_then_alpha",
+                           "default_policy":  "greedy",
+                           "dp_score_source":  "dhsd_unique_train_text_count"
+                       },
+    "bigrams":  [
+                    "ße",
+                    "ra",
+                    "aß",
+                    "tr",
+                    "er",
+                    "St",
+                    "st",
+                    "en",
+                    "ch",
+                    "te",
+                    "tz",
+                    "he",
+                    "ne",
+                    "de",
+                    "le"
+                ],
+    "artifacts":  {
+                      "0.json":  {
+                                     "sha256":  "da1645b3e76edc8e0d15934f5f79c06cd5f4edb32998136da2781a9bdf7775a7",
+                                     "vocab_size":  75
+                                 },
+                      "0.scores.json":  {
+                                            "sha256":  "1db3a5321dbfe922f2cc4fac5f23f905324cdf02ba07706e6d80a261e5fbf036",
+                                            "num_bigrams":  15
+                                        }
+                  }
+}

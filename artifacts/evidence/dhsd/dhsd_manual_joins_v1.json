@@ -1,0 +1,4368 @@
+{
+    "schema":  "dhsd.manual-join-evidence.v1",
+    "created_date":  "2026-12-02",
+    "provenance":  {
+                       "source_branch":  "dhsd-image-evidence",
+                       "source_commit":  "39fbbc5d742a84bbf2adea079a68afc706bea4ac",
+                       "frozen_dhsd_train_sha256":  "9b37c4a0eb558af162852a7ab0ee26a93d666d4ffa94464591c9e99d60d7be16",
+                       "workbooks":  [
+                                         {
+                                             "batch":  "batch1",
+                                             "path":  "outputs/dhsd-manual-joins-20261128/DHSD_manual_joins.xlsx",
+                                             "sha256":  "ba5976c75cad4359cc85d3b6fc2cc72495c3a663e9de5246ef081449161365cf",
+                                             "rows":  316
+                                         },
+                                         {
+                                             "batch":  "batch2",
+                                             "path":  "outputs/dhsd-manual-joins-20261128/DHSD_manual_joins_batch_2.xlsx",
+                                             "sha256":  "84a6334f34225d25900e08f9386de96cd08186065389871aa36678229c6715d5",
+                                             "rows":  444
+                                         },
+                                         {
+                                             "batch":  "batch3",
+                                             "path":  "outputs/dhsd-manual-joins-20261128/DHSD_manual_joins_batch_3.xlsx",
+                                             "sha256":  "4f620d2df6f7d5c3fce47bc34fb39dd921cfd10151f36fc28d4953a5619af62e",
+                                             "rows":  2021
+                                         }
+                                     ]
+                   },
+    "summary":  {
+                    "unique_images":  200,
+                    "unique_writers":  27,
+                    "total_boundaries":  2781,
+                    "clear_boundaries":  2763,
+                    "connected":  712,
+                    "disconnected":  2051,
+                    "unclear":  18,
+                    "blank":  0,
+                    "overall_connected_rate":  0.2576909156713717,
+                    "unique_pairs":  408
+                },
+    "writers":  [
+                    {
+                        "writer_id":  "1",
+                        "images":  7,
+                        "connected":  66,
+                        "disconnected":  18,
+                        "unclear":  5,
+                        "clear":  84,
+                        "connected_rate":  0.7857142857142857
+                    },
+                    {
+                        "writer_id":  "2",
+                        "images":  8,
+                        "connected":  10,
+                        "disconnected":  90,
+                        "unclear":  0,
+                        "clear":  100,
+                        "connected_rate":  0.1
+                    },
+                    {
+                        "writer_id":  "3",
+                        "images":  7,
+                        "connected":  8,
+                        "disconnected":  94,
+                        "unclear":  0,
+                        "clear":  102,
+                        "connected_rate":  0.0784313725490196
+                    },
+                    {
+                        "writer_id":  "5",
+                        "images":  7,
+                        "connected":  21,
+                        "disconnected":  89,
+                        "unclear":  0,
+                        "clear":  110,
+                        "connected_rate":  0.19090909090909092
+                    },
+                    {
+                        "writer_id":  "7",
+                        "images":  8,
+                        "connected":  10,
+                        "disconnected":  106,
+                        "unclear":  0,
+                        "clear":  116,
+                        "connected_rate":  0.086206896551724144
+                    },
+                    {
+                        "writer_id":  "9",
+                        "images":  7,
+                        "connected":  16,
+                        "disconnected":  94,
+                        "unclear":  0,
+                        "clear":  110,
+                        "connected_rate":  0.14545454545454545
+                    },
+                    {
+                        "writer_id":  "10",
+                        "images":  7,
+                        "connected":  20,
+                        "disconnected":  86,
+                        "unclear":  2,
+                        "clear":  106,
+                        "connected_rate":  0.18867924528301888
+                    },
+                    {
+                        "writer_id":  "11",
+                        "images":  7,
+                        "connected":  45,
+                        "disconnected":  58,
+                        "unclear":  0,
+                        "clear":  103,
+                        "connected_rate":  0.43689320388349512
+                    },
+                    {
+                        "writer_id":  "13",
+                        "images":  7,
+                        "connected":  42,
+                        "disconnected":  70,
+                        "unclear":  0,
+                        "clear":  112,
+                        "connected_rate":  0.375
+                    },
+                    {
+                        "writer_id":  "14",
+                        "images":  7,
+                        "connected":  2,
+                        "disconnected":  82,
+                        "unclear":  4,
+                        "clear":  84,
+                        "connected_rate":  0.023809523809523808
+                    },
+                    {
+                        "writer_id":  "15",
+                        "images":  8,
+                        "connected":  43,
+                        "disconnected":  82,
+                        "unclear":  0,
+                        "clear":  125,
+                        "connected_rate":  0.344
+                    },
+                    {
+                        "writer_id":  "16",
+                        "images":  8,
+                        "connected":  22,
+                        "disconnected":  94,
+                        "unclear":  0,
+                        "clear":  116,
+                        "connected_rate":  0.18965517241379309
+                    },
+                    {
+                        "writer_id":  "17",
+                        "images":  7,
+                        "connected":  0,
+                        "disconnected":  99,
+                        "unclear":  0,
+                        "clear":  99,
+                        "connected_rate":  0
+                    },
+                    {
+                        "writer_id":  "18",
+                        "images":  8,
+                        "connected":  59,
+                        "disconnected":  73,
+                        "unclear":  0,
+                        "clear":  132,
+                        "connected_rate":  0.44696969696969696
+                    },
+                    {
+                        "writer_id":  "19",
+                        "images":  8,
+                        "connected":  5,
+                        "disconnected":  126,
+                        "unclear":  1,
+                        "clear":  131,
+                        "connected_rate":  0.038167938931297711
+                    },
+                    {
+                        "writer_id":  "20",
+                        "images":  7,
+                        "connected":  81,
+                        "disconnected":  27,
+                        "unclear":  0,
+                        "clear":  108,
+                        "connected_rate":  0.75
+                    },
+                    {
+                        "writer_id":  "21",
+                        "images":  7,
+                        "connected":  44,
+                        "disconnected":  40,
+                        "unclear":  0,
+                        "clear":  84,
+                        "connected_rate":  0.52380952380952384
+                    },
+                    {
+                        "writer_id":  "22",
+                        "images":  7,
+                        "connected":  22,
+                        "disconnected":  81,
+                        "unclear":  0,
+                        "clear":  103,
+                        "connected_rate":  0.21359223300970873
+                    },
+                    {
+                        "writer_id":  "23",
+                        "images":  7,
+                        "connected":  6,
+                        "disconnected":  99,
+                        "unclear":  0,
+                        "clear":  105,
+                        "connected_rate":  0.057142857142857141
+                    },
+                    {
+                        "writer_id":  "26",
+                        "images":  8,
+                        "connected":  17,
+                        "disconnected":  63,
+                        "unclear":  3,
+                        "clear":  80,
+                        "connected_rate":  0.2125
+                    },
+                    {
+                        "writer_id":  "28",
+                        "images":  8,
+                        "connected":  27,
+                        "disconnected":  55,
+                        "unclear":  0,
+                        "clear":  82,
+                        "connected_rate":  0.32926829268292684
+                    },
+                    {
+                        "writer_id":  "32",
+                        "images":  7,
+                        "connected":  5,
+                        "disconnected":  58,
+                        "unclear":  0,
+                        "clear":  63,
+                        "connected_rate":  0.079365079365079361
+                    },
+                    {
+                        "writer_id":  "33",
+                        "images":  8,
+                        "connected":  4,
+                        "disconnected":  65,
+                        "unclear":  0,
+                        "clear":  69,
+                        "connected_rate":  0.057971014492753624
+                    },
+                    {
+                        "writer_id":  "34",
+                        "images":  8,
+                        "connected":  3,
+                        "disconnected":  77,
+                        "unclear":  0,
+                        "clear":  80,
+                        "connected_rate":  0.0375
+                    },
+                    {
+                        "writer_id":  "35",
+                        "images":  8,
+                        "connected":  82,
+                        "disconnected":  63,
+                        "unclear":  3,
+                        "clear":  145,
+                        "connected_rate":  0.56551724137931036
+                    },
+                    {
+                        "writer_id":  "36",
+                        "images":  7,
+                        "connected":  13,
+                        "disconnected":  86,
+                        "unclear":  0,
+                        "clear":  99,
+                        "connected_rate":  0.13131313131313133
+                    },
+                    {
+                        "writer_id":  "37",
+                        "images":  7,
+                        "connected":  39,
+                        "disconnected":  76,
+                        "unclear":  0,
+                        "clear":  115,
+                        "connected_rate":  0.33913043478260868
+                    }
+                ],
+    "scores":  [
+                   {
+                       "pair":  "Aa",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "aa",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ab",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ab",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "äb",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ac",
+                       "n_exact_alignment":  7,
+                       "exact_alignment_connected_rate":  0.2857142857142857,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  6,
+                       "connected":  2,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ad",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  2,
+                       "connected":  2,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ad",
+                       "n_exact_alignment":  0,
+                       "exact_alignment_connected_rate":  null,
+                       "writer_balanced_connected_rate":  null,
+                       "clear_writers":  0,
+                       "connected":  0,
+                       "disconnected":  0,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "äd",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.4,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  4,
+                       "connected":  2,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ae",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "äg",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ah",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ai",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.66666666666666663,
+                       "writer_balanced_connected_rate":  0.66666666666666663,
+                       "clear_writers":  3,
+                       "connected":  2,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ak",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Al",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "al",
+                       "n_exact_alignment":  10,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.42857142857142855,
+                       "clear_writers":  7,
+                       "connected":  5,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "äl",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "am",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Am",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "äm",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "an",
+                       "n_exact_alignment":  7,
+                       "exact_alignment_connected_rate":  0.5714285714285714,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  6,
+                       "connected":  4,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "An",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  2,
+                       "connected":  2,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "än",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ar",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0.55555555555555558,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  8,
+                       "connected":  5,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "as",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0.44444444444444442,
+                       "writer_balanced_connected_rate":  0.375,
+                       "clear_writers":  8,
+                       "connected":  4,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "äs",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "aß",
+                       "n_exact_alignment":  125,
+                       "exact_alignment_connected_rate":  0.32,
+                       "writer_balanced_connected_rate":  0.36042568542568543,
+                       "clear_writers":  22,
+                       "connected":  40,
+                       "disconnected":  85,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "äß",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "at",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ät",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "au",
+                       "n_exact_alignment":  21,
+                       "exact_alignment_connected_rate":  0.66666666666666663,
+                       "writer_balanced_connected_rate":  0.57777777777777772,
+                       "clear_writers":  15,
+                       "connected":  14,
+                       "disconnected":  7,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "äu",
+                       "n_exact_alignment":  7,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  5,
+                       "connected":  0,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Äu",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "äw",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ba",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.16666666666666666,
+                       "writer_balanced_connected_rate":  0.2,
+                       "clear_writers":  5,
+                       "connected":  1,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ba",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "be",
+                       "n_exact_alignment":  22,
+                       "exact_alignment_connected_rate":  0.18181818181818182,
+                       "writer_balanced_connected_rate":  0.125,
+                       "clear_writers":  14,
+                       "connected":  4,
+                       "disconnected":  18,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Be",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "bi",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "Bi",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "bl",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Bö",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Br",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.4,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  2,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "br",
+                       "n_exact_alignment":  10,
+                       "exact_alignment_connected_rate":  0.1,
+                       "writer_balanced_connected_rate":  0.055555555555555552,
+                       "clear_writers":  9,
+                       "connected":  1,
+                       "disconnected":  9,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "bs",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "bu",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "bü",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Bü",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ch",
+                       "n_exact_alignment":  73,
+                       "exact_alignment_connected_rate":  0.46575342465753422,
+                       "writer_balanced_connected_rate":  0.4814814814814814,
+                       "clear_writers":  27,
+                       "connected":  34,
+                       "disconnected":  39,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ch",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ck",
+                       "n_exact_alignment":  11,
+                       "exact_alignment_connected_rate":  0.36363636363636365,
+                       "writer_balanced_connected_rate":  0.41666666666666669,
+                       "clear_writers":  8,
+                       "connected":  4,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Cr",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Da",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "da",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "db",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "de",
+                       "n_exact_alignment":  20,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.21875,
+                       "clear_writers":  16,
+                       "connected":  4,
+                       "disconnected":  16,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "dg",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "di",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Di",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "dl",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "do",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.16666666666666666,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  6,
+                       "connected":  1,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Do",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.2,
+                       "clear_writers":  5,
+                       "connected":  1,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Dö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "dö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ds",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.16666666666666666,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "dt",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.2857142857142857,
+                       "clear_writers":  7,
+                       "connected":  2,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "du",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Dü",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "eb",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.75,
+                       "writer_balanced_connected_rate":  0.75,
+                       "clear_writers":  4,
+                       "connected":  3,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ec",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  3,
+                       "connected":  3,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ed",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ee",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ef",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "eg",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "eh",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ei",
+                       "n_exact_alignment":  20,
+                       "exact_alignment_connected_rate":  0.65,
+                       "writer_balanced_connected_rate":  0.54166666666666663,
+                       "clear_writers":  12,
+                       "connected":  13,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ei",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ej",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "el",
+                       "n_exact_alignment":  22,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.53333333333333333,
+                       "clear_writers":  15,
+                       "connected":  11,
+                       "disconnected":  11,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Em",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "em",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  3,
+                       "connected":  2,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "en",
+                       "n_exact_alignment":  78,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.45617283950617282,
+                       "clear_writers":  27,
+                       "connected":  39,
+                       "disconnected":  39,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "eo",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "er",
+                       "n_exact_alignment":  133,
+                       "exact_alignment_connected_rate":  0.556390977443609,
+                       "writer_balanced_connected_rate":  0.53137860082304533,
+                       "clear_writers":  27,
+                       "connected":  74,
+                       "disconnected":  59,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Er",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "es",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "eß",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "et",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "eu",
+                       "n_exact_alignment":  7,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  7,
+                       "connected":  0,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ew",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ew",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ey",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fa",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fe",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0.22222222222222221,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  8,
+                       "connected":  2,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fi",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fl",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Fö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Fr",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fr",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fs",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ft",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "fu",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ga",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Gä",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "gä",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ge",
+                       "n_exact_alignment":  16,
+                       "exact_alignment_connected_rate":  0.125,
+                       "writer_balanced_connected_rate":  0.15384615384615385,
+                       "clear_writers":  13,
+                       "connected":  2,
+                       "disconnected":  14,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ge",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "gg",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "gi",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Gl",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "gl",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Go",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "gö",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Gö",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.16666666666666666,
+                       "writer_balanced_connected_rate":  0.2,
+                       "clear_writers":  5,
+                       "connected":  1,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Gr",
+                       "n_exact_alignment":  36,
+                       "exact_alignment_connected_rate":  0.19444444444444445,
+                       "writer_balanced_connected_rate":  0.14285714285714285,
+                       "clear_writers":  21,
+                       "connected":  7,
+                       "disconnected":  29,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "gr",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "gs",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  6,
+                       "connected":  2,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Gü",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ha",
+                       "n_exact_alignment":  16,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.45454545454545453,
+                       "clear_writers":  11,
+                       "connected":  8,
+                       "disconnected":  8,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ha",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hä",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.125,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  6,
+                       "connected":  1,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Hä",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hb",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "he",
+                       "n_exact_alignment":  46,
+                       "exact_alignment_connected_rate":  0.28260869565217389,
+                       "writer_balanced_connected_rate":  0.26282051282051283,
+                       "clear_writers":  26,
+                       "connected":  13,
+                       "disconnected":  33,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "He",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hh",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hi",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Hi",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hl",
+                       "n_exact_alignment":  10,
+                       "exact_alignment_connected_rate":  0.1,
+                       "writer_balanced_connected_rate":  0.055555555555555552,
+                       "clear_writers":  9,
+                       "connected":  1,
+                       "disconnected":  9,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hm",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hn",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ho",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ho",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Hö",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hö",
+                       "n_exact_alignment":  11,
+                       "exact_alignment_connected_rate":  0.090909090909090912,
+                       "writer_balanced_connected_rate":  0.1,
+                       "clear_writers":  10,
+                       "connected":  1,
+                       "disconnected":  10,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hr",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hs",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ht",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  4,
+                       "connected":  2,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hu",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hü",
+                       "n_exact_alignment":  10,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.22222222222222221,
+                       "clear_writers":  9,
+                       "connected":  2,
+                       "disconnected":  8,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Hü",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "hw",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ic",
+                       "n_exact_alignment":  12,
+                       "exact_alignment_connected_rate":  0.083333333333333329,
+                       "writer_balanced_connected_rate":  0.090909090909090912,
+                       "clear_writers":  11,
+                       "connected":  1,
+                       "disconnected":  11,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "id",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ie",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  8,
+                       "connected":  2,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ig",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  6,
+                       "connected":  2,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "il",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "im",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "in",
+                       "n_exact_alignment":  24,
+                       "exact_alignment_connected_rate":  0.041666666666666664,
+                       "writer_balanced_connected_rate":  0.066666666666666666,
+                       "clear_writers":  15,
+                       "connected":  1,
+                       "disconnected":  23,
+                       "unclear":  2
+                   },
+                   {
+                       "pair":  "ip",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ir",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "is",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "iß",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "it",
+                       "n_exact_alignment":  16,
+                       "exact_alignment_connected_rate":  0.0625,
+                       "writer_balanced_connected_rate":  0.076923076923076927,
+                       "clear_writers":  13,
+                       "connected":  1,
+                       "disconnected":  15,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Jä",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Jo",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "jü",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ka",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ka",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ke",
+                       "n_exact_alignment":  11,
+                       "exact_alignment_connected_rate":  0.090909090909090912,
+                       "writer_balanced_connected_rate":  0.125,
+                       "clear_writers":  8,
+                       "connected":  1,
+                       "disconnected":  10,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "kh",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ki",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Kl",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.4,
+                       "writer_balanced_connected_rate":  0.4,
+                       "clear_writers":  5,
+                       "connected":  2,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ko",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ko",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Kö",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  5,
+                       "connected":  0,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Kr",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.3,
+                       "clear_writers":  5,
+                       "connected":  2,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ku",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Kü",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "la",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.66666666666666663,
+                       "writer_balanced_connected_rate":  0.66666666666666663,
+                       "clear_writers":  3,
+                       "connected":  2,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "La",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lä",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lb",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lc",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ld",
+                       "n_exact_alignment":  12,
+                       "exact_alignment_connected_rate":  0.41666666666666669,
+                       "writer_balanced_connected_rate":  0.41666666666666669,
+                       "clear_writers":  12,
+                       "connected":  5,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Le",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "le",
+                       "n_exact_alignment":  19,
+                       "exact_alignment_connected_rate":  0.31578947368421051,
+                       "writer_balanced_connected_rate":  0.32142857142857145,
+                       "clear_writers":  14,
+                       "connected":  6,
+                       "disconnected":  13,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lf",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Li",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "li",
+                       "n_exact_alignment":  7,
+                       "exact_alignment_connected_rate":  0.5714285714285714,
+                       "writer_balanced_connected_rate":  0.5714285714285714,
+                       "clear_writers":  7,
+                       "connected":  4,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lk",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ll",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lm",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ln",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lo",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Lo",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Lö",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  6,
+                       "connected":  0,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lö",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lr",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ls",
+                       "n_exact_alignment":  10,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.22222222222222221,
+                       "clear_writers":  9,
+                       "connected":  2,
+                       "disconnected":  8,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lt",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.66666666666666663,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  2,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lu",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  2,
+                       "connected":  2,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Lu",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Lü",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "lw",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ma",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ma",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "mb",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "me",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Me",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "mi",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Mi",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ml",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "mm",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Mö",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "mö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ms",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "mt",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "mü",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.6,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  4,
+                       "connected":  3,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Mü",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "na",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  2,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nb",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  9,
+                       "connected":  0,
+                       "disconnected":  9,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nc",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nd",
+                       "n_exact_alignment":  13,
+                       "exact_alignment_connected_rate":  0.23076923076923078,
+                       "writer_balanced_connected_rate":  0.27272727272727271,
+                       "clear_writers":  11,
+                       "connected":  3,
+                       "disconnected":  10,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "ne",
+                       "n_exact_alignment":  34,
+                       "exact_alignment_connected_rate":  0.23529411764705882,
+                       "writer_balanced_connected_rate":  0.18333333333333335,
+                       "clear_writers":  20,
+                       "connected":  8,
+                       "disconnected":  26,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ne",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nf",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ng",
+                       "n_exact_alignment":  10,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  8,
+                       "connected":  2,
+                       "disconnected":  8,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nh",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0.22222222222222221,
+                       "writer_balanced_connected_rate":  0.21428571428571427,
+                       "clear_writers":  7,
+                       "connected":  2,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ni",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.125,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  6,
+                       "connected":  1,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nk",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nn",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  5,
+                       "connected":  0,
+                       "disconnected":  6,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "no",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "Nö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nr",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ns",
+                       "n_exact_alignment":  19,
+                       "exact_alignment_connected_rate":  0.10526315789473684,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  12,
+                       "connected":  2,
+                       "disconnected":  17,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nt",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.16666666666666666,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  6,
+                       "connected":  1,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "nw",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ob",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ob",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öb",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "oc",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  6,
+                       "connected":  0,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öc",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "od",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öd",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "of",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öf",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ög",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "oh",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öh",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ok",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ol",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öl",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "om",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öm",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "on",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ön",
+                       "n_exact_alignment":  16,
+                       "exact_alignment_connected_rate":  0.0625,
+                       "writer_balanced_connected_rate":  0.076923076923076927,
+                       "clear_writers":  13,
+                       "connected":  1,
+                       "disconnected":  15,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "op",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öp",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "or",
+                       "n_exact_alignment":  12,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  10,
+                       "connected":  3,
+                       "disconnected":  9,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ör",
+                       "n_exact_alignment":  14,
+                       "exact_alignment_connected_rate":  0.14285714285714285,
+                       "writer_balanced_connected_rate":  0.1,
+                       "clear_writers":  10,
+                       "connected":  2,
+                       "disconnected":  12,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Os",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "os",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ós",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ös",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ös",
+                       "n_exact_alignment":  7,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  6,
+                       "connected":  0,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "oß",
+                       "n_exact_alignment":  34,
+                       "exact_alignment_connected_rate":  0.058823529411764705,
+                       "writer_balanced_connected_rate":  0.047619047619047616,
+                       "clear_writers":  21,
+                       "connected":  2,
+                       "disconnected":  32,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Oß",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öß",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ot",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "öt",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ow",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "öw",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Pä",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "pc",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Pf",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Pi",
+                       "n_exact_alignment":  0,
+                       "exact_alignment_connected_rate":  null,
+                       "writer_balanced_connected_rate":  null,
+                       "clear_writers":  0,
+                       "connected":  0,
+                       "disconnected":  0,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "Pl",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Po",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "po",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "pö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Pr",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ps",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Pu",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "pz",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ra",
+                       "n_exact_alignment":  137,
+                       "exact_alignment_connected_rate":  0.23357664233576642,
+                       "writer_balanced_connected_rate":  0.26583850931677022,
+                       "clear_writers":  23,
+                       "connected":  32,
+                       "disconnected":  105,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "rä",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rb",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.6,
+                       "writer_balanced_connected_rate":  0.6,
+                       "clear_writers":  5,
+                       "connected":  3,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rd",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "re",
+                       "n_exact_alignment":  14,
+                       "exact_alignment_connected_rate":  0.071428571428571425,
+                       "writer_balanced_connected_rate":  0.1,
+                       "clear_writers":  10,
+                       "connected":  1,
+                       "disconnected":  13,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Re",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.66666666666666663,
+                       "writer_balanced_connected_rate":  0.66666666666666663,
+                       "clear_writers":  3,
+                       "connected":  2,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rf",
+                       "n_exact_alignment":  13,
+                       "exact_alignment_connected_rate":  0.076923076923076927,
+                       "writer_balanced_connected_rate":  0.05,
+                       "clear_writers":  10,
+                       "connected":  1,
+                       "disconnected":  12,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rg",
+                       "n_exact_alignment":  12,
+                       "exact_alignment_connected_rate":  0.16666666666666666,
+                       "writer_balanced_connected_rate":  0.18181818181818182,
+                       "clear_writers":  11,
+                       "connected":  2,
+                       "disconnected":  10,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "rh",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ri",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ri",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  6,
+                       "connected":  0,
+                       "disconnected":  8,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rk",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rm",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rn",
+                       "n_exact_alignment":  11,
+                       "exact_alignment_connected_rate":  0.27272727272727271,
+                       "writer_balanced_connected_rate":  0.22222222222222221,
+                       "clear_writers":  9,
+                       "connected":  3,
+                       "disconnected":  8,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ro",
+                       "n_exact_alignment":  40,
+                       "exact_alignment_connected_rate":  0.275,
+                       "writer_balanced_connected_rate":  0.23333333333333336,
+                       "clear_writers":  25,
+                       "connected":  11,
+                       "disconnected":  29,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ro",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  4,
+                       "connected":  2,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rö",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Rö",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.125,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rr",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rs",
+                       "n_exact_alignment":  23,
+                       "exact_alignment_connected_rate":  0.13043478260869565,
+                       "writer_balanced_connected_rate":  0.17647058823529413,
+                       "clear_writers":  17,
+                       "connected":  3,
+                       "disconnected":  20,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "rt",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  5,
+                       "connected":  0,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ru",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Rü",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rü",
+                       "n_exact_alignment":  15,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.22727272727272727,
+                       "clear_writers":  11,
+                       "connected":  3,
+                       "disconnected":  12,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "rv",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sa",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Sa",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Sä",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sä",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sb",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Sc",
+                       "n_exact_alignment":  13,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  12,
+                       "connected":  0,
+                       "disconnected":  13,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sc",
+                       "n_exact_alignment":  21,
+                       "exact_alignment_connected_rate":  0.047619047619047616,
+                       "writer_balanced_connected_rate":  0.058823529411764705,
+                       "clear_writers":  17,
+                       "connected":  1,
+                       "disconnected":  20,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sd",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "se",
+                       "n_exact_alignment":  31,
+                       "exact_alignment_connected_rate":  0.16129032258064516,
+                       "writer_balanced_connected_rate":  0.14814814814814814,
+                       "clear_writers":  18,
+                       "connected":  5,
+                       "disconnected":  26,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Se",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sf",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sg",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sh",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "Si",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "si",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  4,
+                       "connected":  2,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sl",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sm",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sn",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "sp",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ss",
+                       "n_exact_alignment":  35,
+                       "exact_alignment_connected_rate":  0.2857142857142857,
+                       "writer_balanced_connected_rate":  0.21014492753623187,
+                       "clear_writers":  23,
+                       "connected":  10,
+                       "disconnected":  25,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßb",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßc",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßd",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ße",
+                       "n_exact_alignment":  145,
+                       "exact_alignment_connected_rate":  0.23448275862068965,
+                       "writer_balanced_connected_rate":  0.20586611456176673,
+                       "clear_writers":  23,
+                       "connected":  34,
+                       "disconnected":  111,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "ßf",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßg",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßh",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßk",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßl",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßm",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßn",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßö",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.16666666666666666,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßp",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßr",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßw",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ßz",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "st",
+                       "n_exact_alignment":  70,
+                       "exact_alignment_connected_rate":  0.21428571428571427,
+                       "writer_balanced_connected_rate":  0.1652014652014652,
+                       "clear_writers":  26,
+                       "connected":  15,
+                       "disconnected":  55,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "St",
+                       "n_exact_alignment":  82,
+                       "exact_alignment_connected_rate":  0.2073170731707317,
+                       "writer_balanced_connected_rate":  0.1962121212121212,
+                       "clear_writers":  22,
+                       "connected":  17,
+                       "disconnected":  65,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Sü",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ta",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tä",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.2,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tc",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Te",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "te",
+                       "n_exact_alignment":  29,
+                       "exact_alignment_connected_rate":  0.2413793103448276,
+                       "writer_balanced_connected_rate":  0.25438596491228066,
+                       "clear_writers":  19,
+                       "connected":  7,
+                       "disconnected":  22,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tf",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tg",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Th",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "th",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0.77777777777777779,
+                       "writer_balanced_connected_rate":  0.75,
+                       "clear_writers":  8,
+                       "connected":  7,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ti",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.25,
+                       "clear_writers":  4,
+                       "connected":  1,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tk",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tl",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  2,
+                       "connected":  1,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tn",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "to",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Tö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tö",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tr",
+                       "n_exact_alignment":  128,
+                       "exact_alignment_connected_rate":  0.4453125,
+                       "writer_balanced_connected_rate":  0.46006944444444448,
+                       "clear_writers":  24,
+                       "connected":  57,
+                       "disconnected":  71,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "ts",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0.4,
+                       "writer_balanced_connected_rate":  0.4,
+                       "clear_writers":  5,
+                       "connected":  2,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tt",
+                       "n_exact_alignment":  16,
+                       "exact_alignment_connected_rate":  0.625,
+                       "writer_balanced_connected_rate":  0.606060606060606,
+                       "clear_writers":  11,
+                       "connected":  10,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tü",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Tü",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tw",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "tz",
+                       "n_exact_alignment":  16,
+                       "exact_alignment_connected_rate":  0.25,
+                       "writer_balanced_connected_rate":  0.23076923076923078,
+                       "clear_writers":  13,
+                       "connected":  4,
+                       "disconnected":  12,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ub",
+                       "n_exact_alignment":  0,
+                       "exact_alignment_connected_rate":  null,
+                       "writer_balanced_connected_rate":  null,
+                       "clear_writers":  0,
+                       "connected":  0,
+                       "disconnected":  0,
+                       "unclear":  1
+                   },
+                   {
+                       "pair":  "üb",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.66666666666666663,
+                       "writer_balanced_connected_rate":  0.66666666666666663,
+                       "clear_writers":  3,
+                       "connected":  2,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "üc",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.125,
+                       "writer_balanced_connected_rate":  0.083333333333333329,
+                       "clear_writers":  6,
+                       "connected":  1,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "üd",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ue",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.125,
+                       "writer_balanced_connected_rate":  0.083333333333333329,
+                       "clear_writers":  6,
+                       "connected":  1,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ug",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "üg",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "uh",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "üh",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  7,
+                       "connected":  0,
+                       "disconnected":  9,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ul",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ul",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ül",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "um",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "un",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  2,
+                       "connected":  2,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ün",
+                       "n_exact_alignment":  12,
+                       "exact_alignment_connected_rate":  0.083333333333333329,
+                       "writer_balanced_connected_rate":  0.090909090909090912,
+                       "clear_writers":  11,
+                       "connected":  1,
+                       "disconnected":  11,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ur",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ür",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0.33333333333333331,
+                       "writer_balanced_connected_rate":  0.33333333333333331,
+                       "clear_writers":  3,
+                       "connected":  1,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "us",
+                       "n_exact_alignment":  21,
+                       "exact_alignment_connected_rate":  0.38095238095238093,
+                       "writer_balanced_connected_rate":  0.35555555555555551,
+                       "clear_writers":  15,
+                       "connected":  8,
+                       "disconnected":  13,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "üs",
+                       "n_exact_alignment":  5,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  5,
+                       "connected":  0,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "uß",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  8,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ut",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "üt",
+                       "n_exact_alignment":  8,
+                       "exact_alignment_connected_rate":  0.5,
+                       "writer_balanced_connected_rate":  0.5,
+                       "clear_writers":  6,
+                       "connected":  4,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ve",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "vo",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Wa",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  4,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "wa",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  6,
+                       "connected":  0,
+                       "disconnected":  6,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "wä",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "we",
+                       "n_exact_alignment":  9,
+                       "exact_alignment_connected_rate":  0.22222222222222221,
+                       "writer_balanced_connected_rate":  0.1875,
+                       "clear_writers":  8,
+                       "connected":  2,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "We",
+                       "n_exact_alignment":  7,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  7,
+                       "connected":  0,
+                       "disconnected":  7,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Wi",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "wi",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Wó",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Wö",
+                       "n_exact_alignment":  3,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  3,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Wu",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Wü",
+                       "n_exact_alignment":  2,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  2,
+                       "connected":  0,
+                       "disconnected":  2,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ys",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Ze",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  1,
+                       "writer_balanced_connected_rate":  1,
+                       "clear_writers":  1,
+                       "connected":  1,
+                       "disconnected":  0,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "ze",
+                       "n_exact_alignment":  6,
+                       "exact_alignment_connected_rate":  0.16666666666666666,
+                       "writer_balanced_connected_rate":  0.2,
+                       "clear_writers":  5,
+                       "connected":  1,
+                       "disconnected":  5,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "zi",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "zk",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "zö",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "Zs",
+                       "n_exact_alignment":  1,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  1,
+                       "connected":  0,
+                       "disconnected":  1,
+                       "unclear":  0
+                   },
+                   {
+                       "pair":  "zs",
+                       "n_exact_alignment":  4,
+                       "exact_alignment_connected_rate":  0,
+                       "writer_balanced_connected_rate":  0,
+                       "clear_writers":  3,
+                       "connected":  0,
+                       "disconnected":  4,
+                       "unclear":  0
+                   }
+               ]
+}

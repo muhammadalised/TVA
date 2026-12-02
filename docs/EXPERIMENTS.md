@@ -3841,3 +3841,86 @@ using `minimum_clear=5`, `minimum_writers=3`, `minimum_rate=0.5`, and
 Batches 2 and 3 have not yet been aggregated into an updated evidence table
 or tokenizer. No OnHW recognition model has been trained or evaluated with
 these manual-join artifacts.
+
+## 2026-12-02 — DHSD manual-join Batches 1–3 evidence and matched OnHW fold-0 Bigram pilot prepared
+
+Aggregated all three committed DHSD manual-join workbooks (`39fbbc5`) into a
+reusable connectivity evidence artifact and froze a matched 75-class OnHW-Words500
+fold-0 Bigram pilot (handwriting vs. DHSD-linguistic, zero OnHW label use during
+construction). No GPU recognition training was executed in this step.
+
+### Evidence aggregation and integrity audit
+
+- Artifact: [artifacts/evidence/dhsd/dhsd_manual_joins_v1.json](../artifacts/evidence/dhsd/dhsd_manual_joins_v1.json)
+  (SHA-256 `51c0aad69c8fb0799beddad18f19b4fc693d6d6c0e596fc6f6f42894ef7fea59`).
+- Coverage: 200 unique training images, 27 unique writers (7–8 images each),
+  2,781 labeled boundaries (712 Connected, 2,051 Disconnected, 18 Unclear, 0 blank),
+  408 unique case-sensitive pairs (406 in the 59-char OnHW alphabet; 250 observed
+  in OnHW WI fold-0 training labels, covering 84.2% of OnHW boundary occurrences).
+- Overall clear connectivity is 25.77% (712 / 2,763), with strong writer style
+  variance (4/27 writers >50%, 17/27 <25%, range 0.0%–78.6%).
+- Integrity checks: 0 overlapping images across batches, 0 duplicate
+  `(image, left_pos)` rows, 0 non-training images and 0 writer mismatches against
+  the frozen DHSD train split (`9b37c4a0eb558af162852a7ab0ee26a93d666d4ffa94464591c9e99d60d7be16`),
+  0 pair-sequence vs. transcription discrepancies across all 200 images, and
+  154/154 exact pair reproduction of Batch 1's `manual_join_evidence.json`.
+
+### Frozen 75-class tokenizers (blank + 59 OnHW chars + 15 bigrams)
+
+Both tokenizers use the 3,792 unique transcriptions from the frozen DHSD
+training split (`4,354` rows) and the fixed 59-character OnHW alphabet (`""` at
+ID 0, Unicode-sorted single characters at IDs 1–59, bigrams at IDs 60–74 ordered
+by DHSD unique-text frequency with alphabetical tie-breaking per D024):
+
+- **Handwriting Bigram** (`artifacts/tokenizers/onhw/handwriting/dhsd_manual_bigram_v1/`):
+  all 15 OnHW-alphabet pairs passing `clear >= 10`, `clear_writers >= 5`, and
+  `writer_balanced_connected_rate >= 0.30` (the exact same 15 pairs pass under
+  raw rate `>= 0.30`):
+  `aß, tr, er, en, ch, le, el, au, ei, ck, us, ha, tt, al, ld`.
+  `0.scores.json` stores writer-balanced connected rates.
+- **Matched Linguistic Bigram** (`artifacts/tokenizers/onhw/linguistic/dhsd_bigram_v1/`):
+  top 15 letters-only OnHW-alphabet bigrams by DHSD unique-text frequency:
+  `ße, ra, aß, tr, er, St, st, en, ch, te, tz, he, ne, de, le`.
+  `0.scores.json` stores DHSD unique-text counts.
+- **Overlap:** 6 of 15 pairs (`aß, tr, er, en, ch, le`).
+
+### Round-trip and OnHW compression verification
+
+Both tokenizers passed exhaustive encode/decode round-trip verification with
+**0 failures and 0 blank tokens** across all 25,199 OnHW WI fold-0 labels and
+all 25,199 OnHW WD fold-0 labels under both greedy and DP segmentation:
+
+| Tokenizer | Split | Samples | Greedy chars/tok (used) | DP chars/tok (used) | Round-trip fails / blanks |
+| --- | --- | ---: | --- | --- | ---: |
+| Handwriting (75) | OnHW WI f0 train | 19,907 | 1.1687 (14/15) | 1.1687 (14/15) | 0 / 0 |
+| Handwriting (75) | OnHW WI f0 val | 5,292 | 1.1685 (14/15) | 1.1685 (14/15) | 0 / 0 |
+| Handwriting (75) | OnHW WD f0 train | 20,163 | 1.1749 (14/15) | 1.1749 (14/15) | 0 / 0 |
+| Handwriting (75) | OnHW WD f0 val | 5,036 | 1.1455 (11/15) | 1.1455 (11/15) | 0 / 0 |
+| Linguistic (75) | OnHW WI f0 train | 19,907 | 1.1559 (15/15) | 1.1559 (15/15) | 0 / 0 |
+| Linguistic (75) | OnHW WI f0 val | 5,292 | 1.1558 (15/15) | 1.1558 (15/15) | 0 / 0 |
+| Linguistic (75) | OnHW WD f0 train | 20,163 | 1.1579 (15/15) | 1.1579 (15/15) | 0 / 0 |
+| Linguistic (75) | OnHW WD f0 val | 5,036 | 1.1482 (13/15) | 1.1482 (13/15) | 0 / 0 |
+
+(`ld` is preempted by earlier greedy/DP pairs such as `el` or `al` on OnHW
+words, so 14/15 handwriting bigrams emit in fold-0 training.)
+
+### Configs and reproducibility identifiers
+
+- Configs: [configs/thesis/onhw/dhsd_manual_pilot/](../configs/thesis/onhw/dhsd_manual_pilot/)
+  (`bigram_handwriting_{wd,wi}.yaml`, `bigram_linguistic_{wd,wi}.yaml`,
+  matching B0: `BLConv-B + BiLSTM-B + CTC`, `size_batch: 64`, 300 epochs,
+  seed 42, greedy `tokenizer: bigram`).
+- [dhsd_manual_joins_v1.json](../artifacts/evidence/dhsd/dhsd_manual_joins_v1.json):
+  SHA-256 `51c0aad69c8fb0799beddad18f19b4fc693d6d6c0e596fc6f6f42894ef7fea59`.
+- [handwriting/dhsd_manual_bigram_v1/0.json](../artifacts/tokenizers/onhw/handwriting/dhsd_manual_bigram_v1/0.json):
+  SHA-256 `013224d0e590110ddf0fc2c632e560eacbff16502d3e8db877165ba3d0eac597`.
+- [handwriting/dhsd_manual_bigram_v1/0.scores.json](../artifacts/tokenizers/onhw/handwriting/dhsd_manual_bigram_v1/0.scores.json):
+  SHA-256 `719d2243713dc088c9eeb972d7b588dbb9e12414dd564b9fbdc0f972f28732f8`.
+- [linguistic/dhsd_bigram_v1/0.json](../artifacts/tokenizers/onhw/linguistic/dhsd_bigram_v1/0.json):
+  SHA-256 `da1645b3e76edc8e0d15934f5f79c06cd5f4edb32998136da2781a9bdf7775a7`.
+- [linguistic/dhsd_bigram_v1/0.scores.json](../artifacts/tokenizers/onhw/linguistic/dhsd_bigram_v1/0.scores.json):
+  SHA-256 `1db3a5321dbfe922f2cc4fac5f23f905324cdf02ba07706e6d80a261e5fbf036`.
+
+Next: run the four fold-0 OnHW recognition trainings on GPU from the
+`dhsd-image-evidence` worktree. This is a fold-0 development pilot with 15
+bigrams; five-fold evaluation and larger vocabularies remain separate steps.

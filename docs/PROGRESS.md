@@ -23,12 +23,15 @@ and link it from this log.
     software-verified locally in `DTLR`; A100 compilation, speed, and full
     20,000-update adaptation remain pending.
     [A100 setup record](EXPERIMENTS.md#2026-11-21--a100-iam-to-dhsd-setup-software-verification)
-  - 2026-12-02: Three manual DHSD join annotation batches (200 training images,
-    2,781 labeled letter boundaries: 712 Connected, 2,051 Disconnected,
-    18 Unclear) and a Batch-1 pilot DP bigram tokenizer (`tokenizer-v0`,
-    72 output classes: 66 characters + 6 bigrams) are committed under
-    `outputs/dhsd-manual-joins-20261128/` (`39fbbc5`).
-    [Manual-join record](EXPERIMENTS.md#2026-12-02--dhsd-manual-join-annotation-batches-and-pilot-bigram-tokenizer)
+  - 2026-12-02: Aggregated all three manual DHSD join batches (200 training
+    images, 27 writers, 2,781 labeled boundaries: 712 Connected [25.8% of clear],
+    2,051 Disconnected, 18 Unclear; 0 duplicates/leakage) into
+    [dhsd_manual_joins_v1.json](../artifacts/evidence/dhsd/dhsd_manual_joins_v1.json).
+    Built matched 75-class (blank + 59 OnHW chars + 15 bigrams) handwriting
+    and DHSD-linguistic Bigram tokenizers plus four B0-matched OnHW fold-0
+    WD/WI training configs under
+    [configs/thesis/onhw/dhsd_manual_pilot/](../configs/thesis/onhw/dhsd_manual_pilot/).
+    [Pilot build record](EXPERIMENTS.md#2026-12-02--dhsd-manual-join-batches-13-evidence-and-matched-onhw-fold-0-bigram-pilot-prepared)
 - **Completed English research (inherited from `handwriting-tokenizers-v1`):**
   ED 5-fold character baselines, fold-0 main/compression-matched/drawn bigram
   comparisons (2026-11-03), and the dataset token-distribution notebook
@@ -36,13 +39,47 @@ and link it from this log.
 - **Current policy:** [DECISIONS.md](DECISIONS.md#d026--language-specific-construction-and-evaluation)
   records English IAM -> ED and planned German dataset -> OnHW. READ is
   retired from future experiments; historical records remain.
-- **Open issues:** Batches 2 and 3 are annotated and committed but not yet
-  aggregated into a tokenizer (`tokenizer-v0` uses Batch 1 only). No German
-  OnHW recognition model has been trained from DHSD evidence yet, and full
-  A100 IAM-to-DHSD adaptation remains pending.
-- **Next research work:** Aggregate all three manual-join batches (and check
-  pair/writer coverage against OnHW) or run the pending A100 IAM-to-DHSD
-  adaptation before freezing a German evidence condition.
+- **Open issues:** The four OnHW fold-0 DHSD manual-join pilot runs are ready
+  to train but have not been launched yet. Manual annotations alone cover 55
+  eligible pairs at `clear>=10, writers>=5` (enough for this 15-bigram pilot,
+  not for IAM-scale 100–145-piece BPE/Unigram); full A100 IAM-to-DHSD
+  adaptation remains pending for scaling up.
+- **Next research work:** Run the four OnHW fold-0 WD/WI pilot trainings (or
+  a quick CUDA smoke check first) from `configs/thesis/onhw/dhsd_manual_pilot/`.
+  In parallel or afterward, decide whether to scale German evidence via A100
+  DTLR adaptation (using the 2,781 manual labels as human ground-truth
+  validation).
+
+## 2026-12-02 — DHSD Batches 1–3 evidence and OnHW fold-0 Bigram pilot prepared
+
+- Aggregated all three committed DHSD manual-join workbooks into
+  [artifacts/evidence/dhsd/dhsd_manual_joins_v1.json](../artifacts/evidence/dhsd/dhsd_manual_joins_v1.json)
+  in the `tva.handwriting_tokenizers` compatible `scores` schema. Verified
+  zero overlapping images across batches, zero duplicate boundaries, zero
+  non-training images, zero writer mismatches against the frozen DHSD train
+  split (`9b37c4a0...`), and exact 154/154 pair reproduction of Batch 1's
+  `manual_join_evidence.json`.
+- Built two matched 75-class tokenizers (blank + 59 OnHW chars + 15 bigrams)
+  using zero OnHW label information:
+  - Handwriting ([dhsd_manual_bigram_v1](../artifacts/tokenizers/onhw/handwriting/dhsd_manual_bigram_v1/)):
+    all 15 OnHW-alphabet pairs passing `clear >= 10, clear_writers >= 5,
+    writer_balanced_connected_rate >= 0.30` (identical 15 pairs under raw rate
+    `>= 0.30`): `aß, tr, er, en, ch, le, el, au, ei, ck, us, ha, tt, al, ld`.
+    IDs ordered by DHSD unique-text frequency (`D024`); `0.scores.json` stores
+    writer-balanced connected rates (`D025`).
+  - Matched linguistic ([dhsd_bigram_v1](../artifacts/tokenizers/onhw/linguistic/dhsd_bigram_v1/)):
+    top 15 letters-only OnHW-alphabet bigrams in the 3,792 unique frozen DHSD
+    training texts: `ße, ra, aß, tr, er, St, st, en, ch, te, tz, he, ne, de, le`
+    (only 6/15 overlap with handwriting).
+- Verified 0 round-trip failures and 0 blank tokens across all 25,199 OnHW WI
+  and 25,199 OnHW WD fold-0 labels under both greedy and DP encoding. OnHW
+  compression is naturally well matched (WI train: 1.1687 handwriting vs.
+  1.1559 linguistic chars/token; WD train: 1.1749 vs. 1.1579).
+- Added four B0-matched (`size_batch: 64`, 300 epochs, seed 42, greedy
+  `bigram`) fold-0 configs under
+  [configs/thesis/onhw/dhsd_manual_pilot/](../configs/thesis/onhw/dhsd_manual_pilot/).
+  No GPU recognition training has been launched yet.
+  [Experiment record](EXPERIMENTS.md#2026-12-02--dhsd-manual-join-batches-13-evidence-and-matched-onhw-fold-0-bigram-pilot-prepared)
 - **Resume:** read [../AGENTS.md](../AGENTS.md), this snapshot, current decisions,
   and the relevant experiment entries. Keep research results and pending work
   distinct when updating this snapshot.
