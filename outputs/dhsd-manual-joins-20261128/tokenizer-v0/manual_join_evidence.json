@@ -1,0 +1,4693 @@
+{
+  "summary": {
+    "workbook_sha256": "ba5976c75cad4359cc85d3b6fc2cc72495c3a663e9de5246ef081449161365cf",
+    "frozen_train_sha256": "9b37c4a0eb558af162852a7ab0ee26a93d666d4ffa94464591c9e99d60d7be16",
+    "trainer_revision": "ae20c4c82aecfb4b779a193fe81537101c159b03",
+    "original_expected_boundaries": 318,
+    "expected_boundaries": 316,
+    "transcription_corrections": [
+      {
+        "image": "german_hw_data/writer33/33_160.png",
+        "original": "Plänterwald",
+        "corrected": "Pläntwald",
+        "original_positions": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "corrected_positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "found_rows": 316,
+    "status_counts": {
+      "Connected": 94,
+      "Disconnected": 220,
+      "Unclear": 2
+    },
+    "num_pairs": 154,
+    "max_clear": 17,
+    "selected": [
+      {
+        "pair": "er",
+        "connected": 13,
+        "disconnected": 2,
+        "unclear": 0,
+        "blank": 0,
+        "missing": 0,
+        "clear": 15,
+        "clear_writers": 7,
+        "connected_rate": 0.8666666666666667
+      },
+      {
+        "pair": "tr",
+        "connected": 9,
+        "disconnected": 3,
+        "unclear": 0,
+        "blank": 0,
+        "missing": 0,
+        "clear": 12,
+        "clear_writers": 6,
+        "connected_rate": 0.75
+      },
+      {
+        "pair": "en",
+        "connected": 6,
+        "disconnected": 3,
+        "unclear": 0,
+        "blank": 0,
+        "missing": 0,
+        "clear": 9,
+        "clear_writers": 5,
+        "connected_rate": 0.6666666666666666
+      },
+      {
+        "pair": "ch",
+        "connected": 3,
+        "disconnected": 2,
+        "unclear": 0,
+        "blank": 0,
+        "missing": 0,
+        "clear": 5,
+        "clear_writers": 5,
+        "connected_rate": 0.6
+      },
+      {
+        "pair": "he",
+        "connected": 3,
+        "disconnected": 2,
+        "unclear": 0,
+        "blank": 0,
+        "missing": 0,
+        "clear": 5,
+        "clear_writers": 5,
+        "connected_rate": 0.6
+      },
+      {
+        "pair": "ro",
+        "connected": 3,
+        "disconnected": 2,
+        "unclear": 0,
+        "blank": 0,
+        "missing": 0,
+        "clear": 5,
+        "clear_writers": 3,
+        "connected_rate": 0.6
+      }
+    ],
+    "minimum_clear": 5,
+    "minimum_writers": 3,
+    "minimum_rate": 0.5,
+    "missing": [],
+    "vocab_size": 72,
+    "character_tokens": 66,
+    "training_transcriptions": 4354,
+    "round_trips": 4354,
+    "encoding_policy": "dp",
+    "examples": {
+      "Wasser": [
+        "W",
+        "a",
+        "s",
+        "s",
+        "er"
+      ],
+      "Straße": [
+        "S",
+        "tr",
+        "a",
+        "ß",
+        "e"
+      ],
+      "Berliner Straße": [
+        "B",
+        "er",
+        "l",
+        "i",
+        "n",
+        "er",
+        " ",
+        "S",
+        "tr",
+        "a",
+        "ß",
+        "e"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "pair": "Ad",
+      "connected": 0,
+      "disconnected": 0,
+      "unclear": 1,
+      "blank": 0,
+      "missing": 0,
+      "clear": 0,
+      "clear_writers": 0,
+      "connected_rate": null
+    },
+    {
+      "pair": "Ba",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Be",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Do",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "Dü",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Fr",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Gr",
+      "connected": 3,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 4,
+      "clear_writers": 2,
+      "connected_rate": 0.75
+    },
+    {
+      "pair": "Gö",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Ka",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "Ki",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Kl",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Kr",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Lü",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "Mi",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "Mö",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Mü",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Pl",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Pr",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Ro",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "Rö",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Sa",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Sc",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "St",
+      "connected": 1,
+      "disconnected": 7,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 8,
+      "clear_writers": 5,
+      "connected_rate": 0.125
+    },
+    {
+      "pair": "We",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Wi",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Wó",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Wü",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "aa",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "al",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ar",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "as",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "au",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "aß",
+      "connected": 1,
+      "disconnected": 10,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 11,
+      "clear_writers": 5,
+      "connected_rate": 0.09090909090909091
+    },
+    {
+      "pair": "be",
+      "connected": 2,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 3,
+      "connected_rate": 0.4
+    },
+    {
+      "pair": "bl",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "br",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ch",
+      "connected": 3,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 5,
+      "connected_rate": 0.6
+    },
+    {
+      "pair": "ck",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "de",
+      "connected": 2,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 4,
+      "connected_rate": 0.4
+    },
+    {
+      "pair": "dl",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "do",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ds",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "dt",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "eb",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "eh",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "ei",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "el",
+      "connected": 2,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 4,
+      "clear_writers": 4,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "em",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 1,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "en",
+      "connected": 6,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 9,
+      "clear_writers": 5,
+      "connected_rate": 0.6666666666666666
+    },
+    {
+      "pair": "er",
+      "connected": 13,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 15,
+      "clear_writers": 7,
+      "connected_rate": 0.8666666666666667
+    },
+    {
+      "pair": "eu",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ew",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "eß",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "fu",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ge",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "gg",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "gi",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "gä",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "he",
+      "connected": 3,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 5,
+      "connected_rate": 0.6
+    },
+    {
+      "pair": "hl",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "hö",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "hü",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "id",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ie",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "in",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "is",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "it",
+      "connected": 0,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 3,
+      "clear_writers": 3,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "iß",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "lb",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ld",
+      "connected": 2,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 3,
+      "clear_writers": 3,
+      "connected_rate": 0.6666666666666666
+    },
+    {
+      "pair": "le",
+      "connected": 2,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 3,
+      "connected_rate": 0.4
+    },
+    {
+      "pair": "ls",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "lw",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "lä",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "mb",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "mü",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "nb",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "nc",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "nd",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ne",
+      "connected": 0,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 3,
+      "clear_writers": 3,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ni",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "nn",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "no",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ns",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "nt",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "nw",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ob",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "op",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "or",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "ot",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ow",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "oß",
+      "connected": 1,
+      "disconnected": 4,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 3,
+      "connected_rate": 0.2
+    },
+    {
+      "pair": "po",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "ps",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ra",
+      "connected": 1,
+      "disconnected": 12,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 13,
+      "clear_writers": 6,
+      "connected_rate": 0.07692307692307693
+    },
+    {
+      "pair": "re",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "rf",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "rg",
+      "connected": 2,
+      "disconnected": 2,
+      "unclear": 1,
+      "blank": 0,
+      "missing": 0,
+      "clear": 4,
+      "clear_writers": 3,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "rk",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "rn",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "ro",
+      "connected": 3,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 3,
+      "connected_rate": 0.6
+    },
+    {
+      "pair": "rs",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "rt",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "rä",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "rö",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "rü",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "sc",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "sd",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "se",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "si",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "sp",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ss",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "st",
+      "connected": 0,
+      "disconnected": 5,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "te",
+      "connected": 2,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 5,
+      "clear_writers": 4,
+      "connected_rate": 0.4
+    },
+    {
+      "pair": "th",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "tr",
+      "connected": 9,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 12,
+      "clear_writers": 6,
+      "connected_rate": 0.75
+    },
+    {
+      "pair": "tt",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "tw",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "tz",
+      "connected": 0,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 3,
+      "clear_writers": 3,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "tä",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ue",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ur",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ut",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "uß",
+      "connected": 0,
+      "disconnected": 3,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 3,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "wa",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "we",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "wi",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "wä",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "Äu",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ßc",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "ße",
+      "connected": 7,
+      "disconnected": 10,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 17,
+      "clear_writers": 7,
+      "connected_rate": 0.4117647058823529
+    },
+    {
+      "pair": "ßf",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ßg",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ßh",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ßl",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ßn",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ßö",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "äd",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "äl",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "än",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "äs",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "äß",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ós",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    },
+    {
+      "pair": "öd",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ön",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ör",
+      "connected": 1,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.5
+    },
+    {
+      "pair": "öß",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "üb",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "üc",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "üd",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "üh",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ün",
+      "connected": 0,
+      "disconnected": 2,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 2,
+      "clear_writers": 2,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "ür",
+      "connected": 0,
+      "disconnected": 1,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 0.0
+    },
+    {
+      "pair": "üt",
+      "connected": 1,
+      "disconnected": 0,
+      "unclear": 0,
+      "blank": 0,
+      "missing": 0,
+      "clear": 1,
+      "clear_writers": 1,
+      "connected_rate": 1.0
+    }
+  ],
+  "observations": [
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 1,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "Do",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 2,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "ob",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 3,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "be",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 4,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 5,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "rs",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 6,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "sc",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 7,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "ch",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 8,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "hü",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 9,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "üt",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_95.png",
+      "left_position": 10,
+      "writer": "1",
+      "text": "Doberschütz",
+      "pair": "tz",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 1,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "Ro",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 2,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "oß",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 3,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "ßl",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 4,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "le",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 5,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "eb",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 6,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "be",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 7,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "en",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 10,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "Wi",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 11,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "ie",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 12,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "eh",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_22.png",
+      "left_position": 13,
+      "writer": "1",
+      "text": "Roßleben-Wiehe",
+      "pair": "he",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 1,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "We",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 2,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "ei",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 3,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "iß",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 4,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 5,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "en",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 6,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "nb",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 7,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "be",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 8,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 9,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "rg",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 14,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "Wó",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 15,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "ós",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 16,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "sp",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 17,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "po",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 18,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "or",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer1/1_115.png",
+      "left_position": 19,
+      "writer": "1",
+      "text": "Weißenberg - Wóspork",
+      "pair": "rk",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_5.png",
+      "left_position": 1,
+      "writer": "26",
+      "text": "Frößnitz",
+      "pair": "Fr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_5.png",
+      "left_position": 2,
+      "writer": "26",
+      "text": "Frößnitz",
+      "pair": "rö",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_5.png",
+      "left_position": 3,
+      "writer": "26",
+      "text": "Frößnitz",
+      "pair": "öß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_5.png",
+      "left_position": 4,
+      "writer": "26",
+      "text": "Frößnitz",
+      "pair": "ßn",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_5.png",
+      "left_position": 5,
+      "writer": "26",
+      "text": "Frößnitz",
+      "pair": "ni",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_5.png",
+      "left_position": 6,
+      "writer": "26",
+      "text": "Frößnitz",
+      "pair": "it",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_5.png",
+      "left_position": 7,
+      "writer": "26",
+      "text": "Frößnitz",
+      "pair": "tz",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 1,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "Kl",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 2,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "le",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 3,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "eß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 4,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 5,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "en",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 8,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "Gö",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 9,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "ör",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 10,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "rn",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_130.png",
+      "left_position": 11,
+      "writer": "26",
+      "text": "Kleßen-Görne",
+      "pair": "ne",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 1,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "Ro",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 2,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "ot",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 3,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "th",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 4,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "he",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 5,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "en",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 8,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "Ad",
+      "state": "Unclear",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 9,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "dl",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 10,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "le",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 11,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 14,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "St",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 15,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 16,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 17,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer26/26_89.png",
+      "left_position": 18,
+      "writer": "26",
+      "text": "Rothen-Adler-Straße",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_81.png",
+      "left_position": 1,
+      "writer": "33",
+      "text": "Lünow",
+      "pair": "Lü",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_81.png",
+      "left_position": 2,
+      "writer": "33",
+      "text": "Lünow",
+      "pair": "ün",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_81.png",
+      "left_position": 3,
+      "writer": "33",
+      "text": "Lünow",
+      "pair": "no",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_81.png",
+      "left_position": 4,
+      "writer": "33",
+      "text": "Lünow",
+      "pair": "ow",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 1,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "Sc",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 2,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "ch",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 3,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "hö",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 4,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "ön",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 5,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "nn",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 6,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "ne",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 7,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "ew",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 8,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "wi",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 9,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "it",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_158.png",
+      "left_position": 10,
+      "writer": "33",
+      "text": "Schönnewitz",
+      "pair": "tz",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 1,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "Ki",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 2,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "in",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 3,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "nd",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 4,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "de",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 5,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "el",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 6,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "lb",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 7,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "br",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 8,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "rü",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 9,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "üc",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_72.png",
+      "left_position": 10,
+      "writer": "2",
+      "text": "Kindelbrück",
+      "pair": "ck",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 1,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "St",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 2,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "tr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 3,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 4,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "au",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 5,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "uß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 6,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "ßf",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 7,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "fu",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 8,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "ur",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_36.png",
+      "left_position": 9,
+      "writer": "2",
+      "text": "Straußfurt",
+      "pair": "rt",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 1,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "Gr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 2,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "ro",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 3,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "oß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 4,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 5,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "eu",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 6,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "ut",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 7,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "te",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 8,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 9,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "rs",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 10,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "sd",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 11,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "do",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 12,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "or",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer2/2_115.png",
+      "left_position": 13,
+      "writer": "2",
+      "text": "Großeutersdorf",
+      "pair": "rf",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 1,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "Dü",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 2,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "üd",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 3,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "do",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 4,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "ow",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 5,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "we",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 6,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 9,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "St",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 10,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 11,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 12,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_73.png",
+      "left_position": 13,
+      "writer": "19",
+      "text": "Düdower Straße",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 1,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "Kr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 2,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "ro",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 3,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "op",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 4,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "ps",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 5,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "st",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 6,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "tä",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 7,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "äd",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 8,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "dt",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 9,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "te",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 10,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 13,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "Mü",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 14,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "üh",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 15,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "hl",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 16,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "lb",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 17,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "be",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 18,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "er",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_28.png",
+      "left_position": 19,
+      "writer": "19",
+      "text": "Kropstädter Mühlberg",
+      "pair": "rg",
+      "state": "Unclear",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 1,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "Rö",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 2,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "öd",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 3,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "de",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 4,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "el",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 5,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "lw",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 6,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "wa",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 7,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "al",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 8,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "ld",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 9,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "ds",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 10,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "st",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 11,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "tr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 12,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 13,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer19/19_3.png",
+      "left_position": 14,
+      "writer": "19",
+      "text": "Rödelwaldstraße",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 1,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "Fr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 2,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 3,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "au",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 4,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "ue",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 5,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "en",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 6,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "nw",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 7,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "wä",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 8,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "äl",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 9,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "ld",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 10,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "de",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 11,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "er",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 14,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "St",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 15,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 16,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 17,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_59.png",
+      "left_position": 18,
+      "writer": "5",
+      "text": "Frauenwälder Straße",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 1,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "Sa",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 2,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "aa",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 3,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "ar",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 4,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "rg",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 5,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "ge",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 6,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "em",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 7,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "mü",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 8,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "ün",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 9,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "nd",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 10,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "de",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 11,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 14,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "St",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 15,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 16,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 17,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_91.png",
+      "left_position": 18,
+      "writer": "5",
+      "text": "Saargemünder Straße",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 1,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "Wü",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 2,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "ür",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 3,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "rt",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 4,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "tt",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 5,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "te",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 6,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "em",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 7,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "mb",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 8,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "be",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 9,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 10,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "rg",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 11,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "gi",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 12,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "is",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 13,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "sc",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 14,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "ch",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 15,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "he",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 18,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "St",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 19,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 20,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 21,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer5/5_68.png",
+      "left_position": 22,
+      "writer": "5",
+      "text": "Württembergische Straße",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 1,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "Ba",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 2,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "ar",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 3,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "rf",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 4,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "fu",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 5,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "uß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 6,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "ßg",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 7,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "gä",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 8,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "äß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 9,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "ßc",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 10,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "ch",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 11,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "he",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_33.png",
+      "left_position": 12,
+      "writer": "37",
+      "text": "Barfußgäßchen",
+      "pair": "en",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 1,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "Be",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 2,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 3,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "rg",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 4,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "gg",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 5,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "gi",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 6,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "ie",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 7,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "eß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 8,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "ßh",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 9,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "hü",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 10,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "üb",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 11,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "bl",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 12,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "le",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 13,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 16,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "St",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 17,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "tr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 18,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "ra",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 19,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_67.png",
+      "left_position": 20,
+      "writer": "37",
+      "text": "Berggießhübler Straße",
+      "pair": "ße",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 1,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "Äu",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 2,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "uß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 3,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "ße",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 4,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 5,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "re",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 8,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "Ka",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 9,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "as",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 10,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "ss",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 11,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "se",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 12,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "el",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 13,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "le",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 14,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 17,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "St",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 18,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 19,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 20,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer37/37_65.png",
+      "left_position": 21,
+      "writer": "37",
+      "text": "Äußere Kasseler Straße",
+      "pair": "ße",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 1,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "Gr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 2,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "ro",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 3,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "oß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 4,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "ße",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 7,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "Mö",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 8,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "ön",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 9,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "nc",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 10,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "ch",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 11,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "he",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 12,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "en",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 13,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "ns",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 14,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "st",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 15,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 16,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 17,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "aß",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_145.png",
+      "left_position": 18,
+      "writer": "35",
+      "text": "Große Mönchenstraße",
+      "pair": "ße",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 1,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "Mi",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 2,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "it",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 3,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "tt",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 4,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "te",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 5,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "el",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 6,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "ls",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 7,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "st",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 8,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 9,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 10,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 11,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "ße",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 14,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "Gr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 15,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "ro",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 16,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "oß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 17,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "ßö",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 18,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "ör",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 19,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "rn",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 20,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "ne",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_1.png",
+      "left_position": 21,
+      "writer": "35",
+      "text": "Mittelstraße Großörner",
+      "pair": "er",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 1,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "Gr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 2,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "ro",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 3,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "oß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 4,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "ße",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 7,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "Pr",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 8,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "rä",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 9,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "äs",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 10,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "si",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 11,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "id",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 12,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "de",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 13,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "en",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 14,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "nt",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 15,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "te",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 16,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "en",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 17,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "ns",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 18,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "st",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 19,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "tr",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 20,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "ra",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 21,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "aß",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer35/35_39.png",
+      "left_position": 22,
+      "writer": "35",
+      "text": "Große Präsidentenstraße",
+      "pair": "ße",
+      "state": "Connected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 1,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "Pl",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 2,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "lä",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 3,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "än",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 4,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "nt",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 5,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "tw",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 6,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "wa",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 7,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "al",
+      "state": "Disconnected",
+      "note": null
+    },
+    {
+      "image": "german_hw_data/writer33/33_160.png",
+      "left_position": 8,
+      "writer": "33",
+      "text": "Pläntwald",
+      "pair": "ld",
+      "state": "Connected",
+      "note": null
+    }
+  ]
+}
