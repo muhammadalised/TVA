@@ -4,72 +4,50 @@ This file records completed work, important observations, and immediate next
 steps. Add new dated entries below the current snapshot, newest first.
 Preserve the older entries, including failed attempts.
 
-## Current status - updated 2026-11-21
+## Current status - updated 2026-11-24
 
-- An SSH/A100 IAM-to-DHSD training kit is prepared. It includes a cloneable
-  local Git bundle, original data/weights, fixed writer-disjoint splits,
-  staged training, resume support and a companion notebook. Local software
-  checks pass; A100 compilation, speed and full adaptation remain pending.
-  [Setup guide](../../DTLR/training/dhsd/README.md)
-- A separate DHSD image diagnostic is complete. On 12 fixed random training
-  images, IAM DTLR reaches 73.20% exact letter alignment and 52.91% usable
-  exact pairs; substantial errors and German special-letter failures remain.
-  This does not change the OnHW IMU method or adopt a German image corpus.
-  [DHSD experiment record](EXPERIMENTS.md#2026-11-21--dhsd-dtlr-checkpoint-diagnostic)
-- OnHW WI/RH fold-0 Bigram v0 was evaluated at fixed epoch 299, seed 42.
-  The completed bigram trainings were compared with the existing B0 character
-  checkpoint on the same 5,292 recordings from 11 writers.
-- CER/WER were 15.80%/28.10% for characters, 16.74%/25.42% for frequency
-  ranking and 16.28%/25.53% for force ranking. Force reduced CER by 0.46
-  points relative to frequency. The paired writer interval includes zero.
-  [Evaluation record](FORCED_ALIGNMENT.md#2026-11-19--onhw-bigram-v0-recognition-pilot-completed)
-- Both 100-pair bigram vocabularies keep the character fallbacks and use the
-  Step 1 ranking evidence. The Step 4 assignments remain sensitive to gap
-  timing. Step 5 broader consistency work remains open.
+- OnHW WD/RH and WI/RH fold-0 matched Bigram runs completed at fixed epoch 299,
+  seed 42, batch size 32 (160 output classes, 100 emitted bigrams each).
+- WD CER/WER were 18.49%/39.65% for frequency and 18.64%/38.80% for force
+  (+0.15 CER, −0.85 WER); WI CER/WER were 16.55%/25.45% for frequency and
+  16.39%/25.62% for force (−0.16 CER, +0.17 WER). All four paired 95%
+  writer-bootstrap intervals include zero.
+  [WD record](FORCED_ALIGNMENT.md#2026-11-22--onhw-wd-matched-bigram-recognition-results) ·
+  [WI record](FORCED_ALIGNMENT.md#2026-11-24--onhw-wi-matched-bigram-recognition-results)
+- Archived B0 character references trained at batch size 64 and remain
+  historical references (WD 13.17%/36.72%, WI 16.14%/28.36% under evaluation
+  batch size 32).
+- The Step 4 whole-force-event assignments remain sensitive to gap timing.
+  Step 5 broader consistency work remains open.
+- German DHSD image-evidence diagnostics, A100 setup notes, and manual-join
+  workbooks are tracked on the dedicated `dhsd-image-evidence` branch.
 
-## 2026-11-21 — Cloneable IAM-to-DHSD A100 setup prepared
+## 2026-11-24 — OnHW WI matched Bigram recognition completed
 
-- Prepared [the training setup](../../DTLR/training/dhsd/README.md) and
-  [companion notebook](../../DTLR/DHSD_A100_Training.ipynb). A private transfer
-  archive contains the code bundle, original IAM checkpoint, original DHSD ZIP,
-  frozen prepared splits and checksums. Its starter authenticates and clones
-  the code without requiring a remote push or changing the current checkout.
-- The seed-42 split has 4,354/805/780 images from 27/5/5 disjoint writers.
-  Held-out test writers exclude the 18 writers shown in the earlier preview.
-  The native 166 IAM IDs remain intact; missing ß and training-observed š are
-  appended. No label is dropped or silently repaired. Default pilot budget:
-  1,000 classifier updates plus 19,000 network updates, batch four.
-- Thirteen tests, real reduced-resolution CUDA head/network updates, a two-worker
-  stop/resume job, strict trained-checkpoint reload and all five notebook cells
-  pass. Clean clone/materialization and byte-identical preparation also pass.
-  The initial preflight caught unsupported š before any update; this is retained
-  in the verification note. Smoke scores are not adaptation-performance evidence.
-- [The implementation record](EXPERIMENTS.md#2026-11-21--a100-iam-to-dhsd-setup-software-verification)
-  links provenance and limitations. A100-specific bootstrap, production memory/
-  speed and full 20,000-update training remain unverified. OnHW and prior image
-  results remain unchanged. Next: transfer the kit, build on the allocated A100,
-  run preflight and benchmark, then launch the pilot inside tmux.
+- Evaluated both batch-32, seed-42 WI fold-0 Bigram checkpoints at epoch 299
+  on 5,292 recordings from 11 held-out writers (160 output classes, 100
+  emitted bigrams each).
+- Frequency scored 16.55% CER / 25.45% WER and force scored 16.39% CER /
+  25.62% WER (force minus frequency: −0.16 points CER, +0.17 points WER;
+  both 95% paired writer-bootstrap intervals span zero).
+- Archived batch-64 B0 character scored 16.14% CER / 28.36% WER under common
+  evaluation batch size 32.
+  [Experiment record](EXPERIMENTS.md#2026-11-24--onhw-wi-matched-bigram-recognition) ·
+  [Detailed results](FORCED_ALIGNMENT.md#2026-11-24--onhw-wi-matched-bigram-recognition-results)
 
-## 2026-11-21 — DTLR tested on a fixed DHSD sample
+## 2026-11-22 — OnHW WD matched Bigram recognition completed
 
-- Created and executed [DHSD_DTLR_Check.ipynb](../../DTLR/DHSD_DTLR_Check.ipynb):
-  12 random training images plus seven German-letter examples, 19 images from
-  18 writers. Compared German pretrained, READ-finetuned and IAM-finetuned
-  checkpoints with matched settings and unchanged supplied labels.
-- Random-sample exact letter alignment / usable exact pair rates are
-  59.79%/40.70% German, 17.01%/3.49% READ and 73.20%/52.91% IAM. None of the
-  19 complete transcripts matches exactly under any checkpoint after removing
-  whitespace. All models fail all 16 selected ß occurrences; IAM lacks that class.
-- All 5,939 images decode. Supplied train/test files are disjoint, but all 37
-  writers occur in both sets. This is a development diagnostic, not independent
-  writer evaluation. Supplied labels and geometric boxes lack human validation.
-- All six code cells pass. Independent checks confirm 57 metric rows, pairs,
-  native classes, input hashes and nine figures. Targeted cache verification
-  preserves all 35 outputs; all 220 earlier ScaDS files are unchanged. No model
-  training, data cleaning, full evidence export or IMU method change occurred.
-- [The experiment record](EXPERIMENTS.md#2026-11-21--dhsd-dtlr-checkpoint-diagnostic)
-  retains protocol, counts, provenance and the initial runner timeout. Next:
-  human box/reference review before selecting an adaptation or alignment plan.
+- Evaluated both batch-32, seed-42 WD fold-0 Bigram checkpoints at epoch 299
+  on 5,036 recordings from 53 writers (160 output classes, 100 emitted bigrams
+  each).
+- Frequency scored 18.49% CER / 39.65% WER and force scored 18.64% CER /
+  38.80% WER (force minus frequency: +0.15 points CER, −0.85 points WER;
+  both 95% paired writer-bootstrap intervals span zero).
+- Archived batch-64 B0 character scored 13.17% CER / 36.72% WER under common
+  evaluation batch size 32 (re-evaluation at batch size 64 reproduced archived
+  predictions exactly).
+  [Experiment record](EXPERIMENTS.md#2026-11-22--onhw-wd-matched-bigram-recognition) ·
+  [Detailed results](FORCED_ALIGNMENT.md#2026-11-22--onhw-wd-matched-bigram-recognition-results)
 
 ## 2026-11-19 — Bigram v0 recognition pilot completed
 

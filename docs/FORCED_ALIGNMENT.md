@@ -978,7 +978,7 @@ An independent greedy segmentation reproduced the counts and round-tripped
 every training label. Both training configs passed preflight and differ only
 in vocabulary and run paths. The notebook displayed the completed WD
 vocabularies and the two launch commands. The build used only training
-recordings. Recognition training and evaluation are pending.
+recordings. See the WD recognition result in the execution record below.
 [WD build summary](../results/thesis/forced_alignment_review/bigram_matched_fold0/wd/tokenizers/summary.json) ·
 [WD provenance](../results/thesis/forced_alignment_review/bigram_matched_fold0/wd/tokenizers/run_manifest.json)
 
@@ -1108,6 +1108,79 @@ saved no vocabularies. No ED recognition training or evaluation ran.
   independent validation design would matter; no such model is adopted here.
 
 ### Execution record
+
+#### 2026-11-24 — OnHW WI matched Bigram recognition results
+
+The two WI Bigram runs completed all 300 epochs with seed 42 and training
+batch size 32. Both used 160 output classes and emitted all 100 selected
+bigrams during training. Their saved training configs differ only in
+vocabulary and output paths. We scored the final epoch-299 checkpoints on
+the same 5,292 WI fold-0 recordings from 11 writers absent from training,
+using evaluation batch size 32 for all three models.
+
+| Condition | Training batch size | CER | WER | Character edits | Wrong words |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Character reference | 64 | 16.14% | 28.36% | 4,662 | 1,501 |
+| Frequency-ranked bigram | 32 | 16.55% | 25.45% | 4,778 | 1,347 |
+| Force-ranked bigram | 32 | 16.39% | 25.62% | 4,733 | 1,356 |
+
+Force minus frequency was −0.16 percentage points CER (45 fewer edits)
+and +0.17 points WER (nine more wrong words). The paired 95% writer-bootstrap
+intervals were [−1.32, +0.81] points for CER and [−1.17, +1.62] for WER.
+Both intervals include zero. The intervals use 20,000 resamples of these
+11 writers, with bootstrap seed 42. This result covers one training seed
+and one writer split.
+
+The two bigram checkpoints contain training metrics only. Both use the
+train-derived candidate list from the fixed epoch-299 A0 export. The WI
+fold had already been used in development, and the archived A0 run logged
+validation during training. The current comparison fixes epoch 299 before
+scoring. B0 trained with batch size 64 and remains a historical reference.
+Its batch-32 evaluation differed on 398 predictions from its archived
+batch-64 evaluation. The table uses the common inference batch size for all
+three runs.
+
+Checkpoint loads were strict. Every evaluation label round-tripped.
+Per-recording edits reproduced the evaluator's CER and WER. The local
+run directory contains the exact inputs and hashes, evaluation configs,
+paired predictions, per-writer counts and bootstrap summary.
+[WI evaluation artifacts](../results/thesis/bigram/bigram_matched_fold0/wi/seed_42/evaluation_20261124/)
+
+#### 2026-11-22 — OnHW WD matched Bigram recognition results
+
+The two WD Bigram runs completed 300 epochs with seed 42 and batch size 32.
+Both used 160 output classes and emitted all 100 selected bigrams during
+training. Their saved training configs differ only in vocabulary and output
+paths. We scored the final epoch-299 checkpoint for each model on the same
+5,036 WD fold-0 evaluation recordings from 53 writers, using evaluation batch
+size 32. The comparison includes the existing epoch-299 B0 character
+checkpoint as a historical reference. B0 trained with batch size 64.
+
+| Condition | Training batch size | CER | WER | Character edits | Wrong words |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Character reference | 64 | 13.17% | 36.72% | 3,757 | 1,849 |
+| Frequency-ranked bigram | 32 | 18.49% | 39.65% | 5,275 | 1,997 |
+| Force-ranked bigram | 32 | 18.64% | 38.80% | 5,317 | 1,954 |
+
+Force minus frequency was +0.15 percentage points CER and −0.85 points WER.
+The paired writer-bootstrap 95% intervals were [−0.38, +0.66] points for CER
+and [−1.80, +0.06] points for WER. Both intervals include zero. They use
+20,000 writer resamples with seed 42 and describe variation across these
+evaluation writers for one training seed and fold. In this WD setting,
+the same writers occur in training and evaluation.
+
+Both checkpoints loaded strictly. The full evaluation labels round-tripped,
+and edit counts from paired predictions reproduced the evaluator's rates.
+All source hashes match the saved manifests. Re-evaluating B0 with its
+historical inference batch size of 64 reproduced every archived prediction
+(12.80% CER, 36.06% WER). At evaluation batch size 32, 267 B0 predictions
+differ from that archive. The table uses the common evaluation batch size
+of 32. The character training-batch difference limits the comparison with
+the two bigram models. A0 and both Bigram models trained without evaluation
+labels or validation-based checkpoint selection.
+
+[Results and paired predictions](../results/thesis/bigram/bigram_matched_fold0/wd/seed_42/evaluation_20261122/) ·
+[Historical character check](../results/thesis/bigram/bigram_matched_fold0/wd/seed_42/evaluation_20261122/character_batch64_check.json)
 
 #### 2026-11-19 — OnHW Bigram v0 recognition pilot completed
 
