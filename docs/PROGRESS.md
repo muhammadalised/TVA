@@ -11,7 +11,7 @@ experimental caveat, frozen parameter, and reproducibility identifier as the
 work occurs. Put detailed evidence in a focused tracked document when needed
 and link it from this log.
 
-## Current status — updated 2026-12-02
+## Current status — updated 2026-12-03
 
 - **Completed German DHSD image-evidence work (this branch):**
   - 2026-11-21: DHSD DTLR checkpoint diagnostic complete on 12 fixed random
@@ -24,14 +24,25 @@ and link it from this log.
     20,000-update adaptation remain pending.
     [A100 setup record](EXPERIMENTS.md#2026-11-21--a100-iam-to-dhsd-setup-software-verification)
   - 2026-12-02: Aggregated all three manual DHSD join batches (200 training
-    images, 27 writers, 2,781 labeled boundaries: 712 Connected [25.8% of clear],
-    2,051 Disconnected, 18 Unclear; 0 duplicates/leakage) into
-    [dhsd_manual_joins_v1.json](../artifacts/evidence/dhsd/dhsd_manual_joins_v1.json).
-    Built matched 75-class (blank + 59 OnHW chars + 15 bigrams) handwriting
-    and DHSD-linguistic Bigram tokenizers plus four B0-matched OnHW fold-0
-    WD/WI training configs under
-    [configs/thesis/onhw/dhsd_manual_pilot/](../configs/thesis/onhw/dhsd_manual_pilot/).
+    images, 27 writers, 2,781 labeled boundaries) into
+    [dhsd_manual_joins_v1.json](../artifacts/evidence/dhsd/dhsd_manual_joins_v1.json)
+    and built matched 75-class (15-bigram) handwriting and DHSD-linguistic
+    Bigram tokenizers plus four B0-matched OnHW fold-0 configs.
     [Pilot build record](EXPERIMENTS.md#2026-12-02--dhsd-manual-join-batches-13-evidence-and-matched-onhw-fold-0-bigram-pilot-prepared)
+  - 2026-12-03: Completed 3 of 4 OnHW fold-0 DHSD manual-join pilot trainings
+    (300 epochs, seed 42, batch size 64, same-checkpoint CER/WER at best-CER
+    epoch):
+    - **WI/RH fold 0 (complete):** Handwriting Bigram **15.9885% CER / 27.0975% WER**
+      (epoch 284) vs. matched DHSD Linguistic Bigram **16.3002% CER / 27.5132% WER**
+      (epoch 272) — handwriting leads on both CER (−0.31 points) and WER
+      (−0.42 points), and improves over B0 character WER (28.2880% at best-CER
+      epoch 244; 27.9478% independent best WER).
+    - **WD/RH fold 0 (partial):** Matched DHSD Linguistic Bigram completed all
+      300 epochs (resumed from epoch 122) at **15.6308% CER / 40.8062% WER**
+      (epoch 286). Handwriting Bigram WD stopped during epoch 176 after saving
+      `latest.pth` at epoch 175 and must be resumed for epochs 176–299 before
+      completing the WD comparison.
+    [Pilot recognition record](EXPERIMENTS.md#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results)
 - **Completed English research (inherited from `handwriting-tokenizers-v1`):**
   ED 5-fold character baselines, fold-0 main/compression-matched/drawn bigram
   comparisons (2026-11-03), and the dataset token-distribution notebook
@@ -39,16 +50,38 @@ and link it from this log.
 - **Current policy:** [DECISIONS.md](DECISIONS.md#d026--language-specific-construction-and-evaluation)
   records English IAM -> ED and planned German dataset -> OnHW. READ is
   retired from future experiments; historical records remain.
-- **Open issues:** The four OnHW fold-0 DHSD manual-join pilot runs are ready
-  to train but have not been launched yet. Manual annotations alone cover 55
-  eligible pairs at `clear>=10, writers>=5` (enough for this 15-bigram pilot,
-  not for IAM-scale 100–145-piece BPE/Unigram); full A100 IAM-to-DHSD
-  adaptation remains pending for scaling up.
-- **Next research work:** Run the four OnHW fold-0 WD/WI pilot trainings (or
-  a quick CUDA smoke check first) from `configs/thesis/onhw/dhsd_manual_pilot/`.
-  In parallel or afterward, decide whether to scale German evidence via A100
-  DTLR adaptation (using the 2,781 manual labels as human ground-truth
-  validation).
+- **Open issues:** `handwriting_bigram_v1_wd` stopped during epoch 176 (same
+  TkAgg/DataLoader fork crash) and needs resume from epoch 176 to 299 with
+  `MPLBACKEND=Agg`. These are single-fold development findings; full A100
+  IAM-to-DHSD adaptation remains pending for scaling beyond 15 bigrams.
+- **Next research work:** Resume `handwriting_bigram_v1_wd` from `latest.pth`
+  (epoch 176–299) with `MPLBACKEND=Agg` and record the completed WD pair.
+
+## 2026-12-03 — OnHW fold-0 DHSD manual-join 75-class Bigram pilot (3/4 complete)
+
+- Completed 300-epoch OnHW fold-0 trainings (seed 42, batch size 64, greedy
+  `bigram`, 75 output classes) for `handwriting_bigram_v1_wi`,
+  `linguistic_bigram_v1_wi`, and `linguistic_bigram_v1_wd` (resumed cleanly
+  from `latest.pth` at epoch 122 with `MPLBACKEND=Agg` after a TkAgg/DataLoader
+  worker abort at epoch 122).
+- **WI/RH fold 0 (lowest validation CER epoch, same-checkpoint CER/WER):**
+  - Handwriting Bigram (`dhsd_manual_bigram_v1`): **15.9885% CER / 27.0975% WER**
+    (epoch 284; best CER and best WER at same epoch).
+  - Matched DHSD Linguistic Bigram (`dhsd_bigram_v1`): **16.3002% CER / 27.5132% WER**
+    (epoch 272; independent best WER 27.4376% at epoch 274).
+  - Reference `B0` character fold 0 (60 classes): 15.6041% CER / 28.2880% WER
+    (epoch 244; independent best WER 27.9478% at epoch 269).
+- **WD/RH fold 0:**
+  - Matched DHSD Linguistic Bigram (`dhsd_bigram_v1`): **15.6308% CER / 40.8062% WER**
+    (epoch 286; independent best WER 40.5083% at epoch 252).
+  - Handwriting Bigram (`dhsd_manual_bigram_v1`): **incomplete** — stopped
+    during epoch 176 before evaluation after saving `latest.pth` at epoch 175
+    (best observed through epoch 175 was 16.7736% CER / 42.0572% WER at epoch
+    162, not comparable to 300-epoch runs). Resume from `latest.pth` with
+    `MPLBACKEND=Agg`.
+- Verified all 300 epochs (0..299, 0 missing), resolved YAMLs, and checkpoint
+  SHA-256 hashes for the three completed runs.
+  [Experiment record](EXPERIMENTS.md#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results)
 
 ## 2026-12-02 — DHSD Batches 1–3 evidence and OnHW fold-0 Bigram pilot prepared
 
