@@ -4,6 +4,135 @@ This file records scientific runs and important development experiments. All
 reported values must be traceable to the saved configuration, log, metrics,
 predictions, code version, and experiment backup.
 
+## Current OnHW forced-alignment results — matched protocol (updated 2026-12-03)
+
+This overview contains reusable results for OnHW-Words500 right-handed
+character baselines, unidirectional A0 aligners, and forced-alignment Bigram
+comparisons (latest completed runs: 2026-11-24). Empty metric cells mean the
+required evaluation is not logged locally (for example, train-only runs with
+validation disabled). Alignment diagnostics, stability audits, trace reviews,
+and earlier prototype details remain in the chronological entries below; their
+provisional findings are not mixed into the matched comparison cells.
+
+**Metric rule:** every CER and WER is a percentage from the **same epoch**.
+For the five-fold character baseline and validation-logged A0 aligner (Tables
+1–2), metrics come from the epoch with lowest validation CER (earliest epoch
+for a tie), matching
+[onhw_char_cv_summary_20261011.json](../results/thesis/baselines/onhw_char_cv_summary_20261011.json).
+Historical entries below that report independently best WER remain unchanged;
+their WER can therefore differ from this overview. For the train-only Bigram
+comparisons and their paired character references (Tables 3–4), metrics come
+from the fixed final **epoch 299** checkpoint evaluated on the fold-0 split.
+Every populated CER links to its source metric file, with the matching saved
+config or evaluation manifest beside it. Only complete 300-epoch runs are
+included (seed 42).
+
+### 1. Character baseline — all five folds
+
+Use the complete `B0_char_{wd,wi}_rh_cv_workstation` series consistently (60
+output classes: blank ID 0 plus 59 characters; batch size 64). The earlier
+separate laptop fold-0 runs (`B0_char_wd_rh`, `B0_char_wi_rh`) remain
+historical results and are not mixed into these five-fold averages. Standard
+deviation below is the population standard deviation across the five folds
+(`ddof=0`); averages are unweighted fold means.
+
+Configs: [b0_char_wd_rh.yaml](../configs/thesis/b0_char_wd_rh.yaml) and
+[b0_char_wi_rh.yaml](../configs/thesis/b0_char_wi_rh.yaml).
+
+| Setting | Fold | CER (%) | WER at best-CER epoch (%) | Selected epoch |
+| --- | --- | ---: | ---: | ---: |
+| WD | 0 | [12.4899](../results/thesis/baselines/B0_char_wd_rh_cv_workstation/0/train_20261011113536.json) | 35.5639 | 259 |
+| WD | 1 | [13.0303](../results/thesis/baselines/B0_char_wd_rh_cv_workstation/1/train_20261011131746.json) | 45.2471 | 271 |
+| WD | 2 | [21.2930](../results/thesis/baselines/B0_char_wd_rh_cv_workstation/2/train_20261011145904.json) | 57.4320 | 233 |
+| WD | 3 | [14.3419](../results/thesis/baselines/B0_char_wd_rh_cv_workstation/3/train_20261011164301.json) | 41.7378 | 258 |
+| WD | 4 | [12.5479](../results/thesis/baselines/B0_char_wd_rh_cv_workstation/4/train_20261011182730.json) | 41.9809 | 286 |
+| **WD** | **Mean ± SD (5/5)** | **14.7406 ± 3.3434** | **44.3923 ± 7.2328** | |
+| WI | 0 | [15.6041](../results/thesis/baselines/B0_char_wi_rh_cv_workstation/0/train_20261010155328.json) | 28.2880 | 244 |
+| WI | 1 | [1.8038](../results/thesis/baselines/B0_char_wi_rh_cv_workstation/1/train_20261010173703.json) | 6.9713 | 271 |
+| WI | 2 | [2.1016](../results/thesis/baselines/B0_char_wi_rh_cv_workstation/2/train_20261010192827.json) | 7.2043 | 268 |
+| WI | 3 | [13.9055](../results/thesis/baselines/B0_char_wi_rh_cv_workstation/3/train_20261010211425.json) | 24.4283 | 251 |
+| WI | 4 | [3.1197](../results/thesis/baselines/B0_char_wi_rh_cv_workstation/4/train_20261010230222.json) | 10.0196 | 241 |
+| **WI** | **Mean ± SD (5/5)** | **7.3069 ± 6.1204** | **15.3823 ± 9.1079** | |
+
+### 2. Unidirectional character aligners (A0) — fold 0
+
+A0 uses `BLConv-B + UniLSTM-B` (60 output classes, seed 42, batch size 64) for
+forced-alignment boundary export rather than recognition. WI fold 0 logged
+validation every epoch (epoch-299 metrics: 17.3841% CER, 32.8042% WER); WD fold
+0 trained in train-only mode (validation disabled) so no validation metrics
+were logged for its fixed epoch-299 export checkpoint.
+
+Configs:
+[a0_char_wd_rh_unidirectional.yaml](../configs/thesis/a0_char_wd_rh_unidirectional.yaml)
+and
+[a0_char_wi_rh_unidirectional.yaml](../configs/thesis/a0_char_wi_rh_unidirectional.yaml).
+
+| Setting | Fold | Validation mode | CER (%) | WER at best-CER epoch (%) | Selected epoch |
+| --- | --- | --- | ---: | ---: | ---: |
+| WD | 0 | Train-only ([log](../results/thesis/alignment_models/A0_char_wd_rh_unidirectional/0/train_20261122171636.json)) | | | |
+| WI | 0 | Logged every epoch | [17.3287](../results/thesis/alignment_models/A0_char_wi_rh_unidirectional/0/train_20260809190931.json) | 32.9932 | 275 |
+
+### 3. Frequency-ranked versus force-ranked Bigram — matched fold 0 (batch size 32)
+
+Every Bigram condition below has 100 learned bigrams (all 100 emitted on
+training labels) and 160 output classes (blank ID 0, 59 characters, 100
+bigrams), with greedy left-to-right segmentation on both sides. All four Bigram
+runs trained for 300 epochs with seed 42, training batch size 32, and
+validation disabled, and were scored at fixed epoch 299 using evaluation batch
+size 32.
+
+Configs: [forced_alignment/](../configs/thesis/forced_alignment/).
+Evaluation summaries:
+[WD summary](../results/thesis/bigram/bigram_matched_fold0/wd/seed_42/evaluation_20261122/summary.json)
+and
+[WI summary](../results/thesis/bigram/bigram_matched_fold0/wi/seed_42/evaluation_20261124/summary.json).
+
+| Tokenizer | Setting | Frequency CER (%) | Frequency WER (%) | Force CER (%) | Force WER (%) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Bigram (matched, 100 emitted) | WD | [18.4913](../results/thesis/bigram/bigram_matched_fold0/wd/seed_42/evaluation_20261122/frequency/0/test_20261122233128.json) | 39.6545 | [18.6385](../results/thesis/bigram/bigram_matched_fold0/wd/seed_42/evaluation_20261122/force/0/test_20261122233139.json) | 38.8006 |
+| Bigram (matched, 100 emitted) | WI | [16.5460](../results/thesis/bigram/bigram_matched_fold0/wi/seed_42/evaluation_20261124/frequency/0/test_20261124211003.json) | 25.4535 | [16.3902](../results/thesis/bigram/bigram_matched_fold0/wi/seed_42/evaluation_20261124/force/0/test_20261124211011.json) | 25.6236 |
+
+Paired force-minus-frequency deltas are +0.15 pp CER ([−0.38, +0.66]) and
+−0.85 pp WER ([−1.80, +0.06]) on WD (53 writers), and −0.16 pp CER
+([−1.32, +0.81]) and +0.17 pp WER ([−1.17, +1.62]) on WI (11 writers); all four
+95% paired writer-bootstrap intervals include zero. Under the same evaluation
+batch size of 32 at epoch 299, the archived batch-64 B0 character references
+scored
+[13.1700%](../results/thesis/bigram/bigram_matched_fold0/wd/seed_42/evaluation_20261122/character/0/test_20261122233113.json)
+CER / 36.7156% WER on WD and
+[16.1443%](../results/thesis/bigram/bigram_matched_fold0/wi/seed_42/evaluation_20261124/character/0/test_20261124210952.json)
+CER / 28.3636% WER on WI; the training-batch-size difference (64 versus 32)
+limits cross-model comparisons with character baselines.
+
+### 4. Provisional Bigram v0 pilot — WI fold 0 (batch size 64)
+
+This earlier WI fold-0 pilot trained both Bigram models at batch size 64 (seed
+42, 300 epochs, train-only) and evaluated them alongside the archived batch-64
+B0 character checkpoint at fixed epoch 299 on the same 5,292 recordings from 11
+writers. Both Bigram vocabularies have 160 output classes (100/100 frequency
+pairs and 97/100 force pairs emitted on training labels). These batch-64 runs
+are kept separate from the batch-32 matched runs in Table 3.
+
+Evaluation summary:
+[WI v0 summary](../results/thesis/bigram/wi_rh_fold0_bigram_v0_pilot/seed_42/evaluation_20261119/summary.json).
+
+| Setting | Character CER (%) | Character WER (%) | Frequency CER (%) | Frequency WER (%) | Force CER (%) | Force WER (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| WI | [15.8015](../results/thesis/bigram/wi_rh_fold0_bigram_v0_pilot/seed_42/evaluation_20261119/character/0/test_20261119165805.json) | 28.0990 | [16.7400](../results/thesis/bigram/wi_rh_fold0_bigram_v0_pilot/seed_42/evaluation_20261119/frequency/0/test_20261119165818.json) | 25.4157 | [16.2794](../results/thesis/bigram/wi_rh_fold0_bigram_v0_pilot/seed_42/evaluation_20261119/force/0/test_20261119165828.json) | 25.5291 |
+
+Force minus frequency was −0.46 pp CER ([−1.15, +0.06]) and +0.11 pp WER
+([−0.73, +0.90]); both 95% paired writer-bootstrap intervals include zero.
+Tables 2–4 cover fold 0 only (single seed); the character table alone includes
+five-fold averages.
+
+
+---
+
+The chronological experiment log follows. Earlier results remain unchanged
+and describe the tokenizer version and reporting convention used at the time.
+
+
+
 ## B0 character baseline — WD/RH fold 0
 
 ### Setup
