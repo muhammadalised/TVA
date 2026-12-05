@@ -1,0 +1,45 @@
+{
+    "name":  "onhw_wi_linguistic_bigram_v1",
+    "created_date":  "2026-12-05",
+    "construction":  "linguistic_bigram_in_domain",
+    "source_train_json":  "data/tva/onhw_words500_wi_word_rh/train.json",
+    "source_train_sha256":  "3d8355292880518095f9c1a44d207339c4f18dcfb8ba0b0c189e1d7aaf9949cf",
+    "fold":  0,
+    "unique_train_labels":  501,
+    "selection_rule":  {
+                           "alphabet":  "onhw_words500_rh_59_chars",
+                           "letters_only":  true,
+                           "corpus":  "onhw_words500_wi_rh_fold0_unique_train_labels",
+                           "num_bigrams":  15,
+                           "id_order":  "unique_train_text_frequency_desc_then_alpha",
+                           "default_policy":  "greedy",
+                           "dp_score_source":  "unique_train_text_count"
+                       },
+    "bigrams":  [
+                    "en",
+                    "er",
+                    "ei",
+                    "ch",
+                    "te",
+                    "in",
+                    "ie",
+                    "de",
+                    "ge",
+                    "ne",
+                    "be",
+                    "st",
+                    "he",
+                    "se",
+                    "nd"
+                ],
+    "artifacts":  {
+                      "0.json":  {
+                                     "sha256":  "7cfcef096330fe2f8ea40ee427c30ebf6da23248e8a45f334dac56db975cc421",
+                                     "vocab_size":  75
+                                 },
+                      "0.scores.json":  {
+                                            "sha256":  "ba2499e9c91c84c29da79011f62aa372433c2f1d54376961c274b532c26c440d",
+                                            "num_bigrams":  15
+                                        }
+                  }
+}
