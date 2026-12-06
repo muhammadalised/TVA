@@ -3929,16 +3929,18 @@ bigrams; five-fold evaluation and larger vocabularies remain separate steps.
 
 Ran the four B0-matched OnHW-Words500 right-handed fold-0 pilot conditions
 (`BLConv-B + BiLSTM-B + CTC`, raw 13-channel IMU, seed 42, batch size 64,
-300 epochs, greedy `tokenizer: bigram`, 75 output classes) from commit
-`4fdcad2` on branch `dhsd-image-evidence`.
+300 epochs, greedy `tokenizer: bigram`, 75 output classes) on branch
+`dhsd-image-evidence` (started from commit `4fdcad2`; `handwriting_bigram_v1_wd`
+resumed on 2026-12-05 from commit `1906a0f` with unchanged model/training code
+and the same frozen tokenizer).
 
-Three of four runs completed all 300 epochs (`0..299`, zero missing epochs).
-`linguistic_bigram_v1_wd` hit a Matplotlib `TkAgg` / DataLoader worker fork
-abort after saving `latest.pth` at epoch 121 and resumed cleanly from epoch
-122 through 299 with `MPLBACKEND=Agg`. `handwriting_bigram_v1_wd` stopped
-during epoch 176 (before evaluation, after saving `latest.pth` at epoch 175)
-and remains incomplete; it is excluded from the 300-epoch comparison below
-until resumed through epoch 299.
+All four runs completed all 300 epochs (`0..299`, zero missing epochs).
+Both WD runs hit a Matplotlib `TkAgg` / DataLoader worker fork abort during
+initial execution and resumed cleanly with `MPLBACKEND=Agg` from `latest.pth`
+(`linguistic_bigram_v1_wd` resumed at epoch 122 on 2026-12-03;
+`handwriting_bigram_v1_wd` resumed at epoch 176 on 2026-12-05, with zero metric
+mismatches across pre-resume epochs `0..175` and identical resolved YAML except
+`checkpoint`).
 
 **Metric rule:** CER and WER are reported from the **same epoch**, selected by
 lowest validation CER (earliest epoch on a tie). Independently selected best
@@ -3953,7 +3955,7 @@ WER is listed in a separate column for traceability.
 | WI/RH f0 | DHSD Handwriting Bigram (`dhsd_manual_bigram_v1`) | 75 | [15.9885](../results/thesis/onhw/dhsd_manual_pilot/handwriting_bigram_v1_wi/0/train_20261203172736.json) | 27.0975 | 284 | 27.0975 (284) | 16.0197 / 27.1731 |
 | WD/RH f0 | B0 Character reference (`cv_workstation/0`) | 60 | 12.4899 | 35.5639 | 259 | 35.4051 (271) | — |
 | WD/RH f0 | DHSD Linguistic Bigram (`dhsd_bigram_v1`, resumed ep 122) | 75 | [15.6308](../results/thesis/onhw/dhsd_manual_pilot/linguistic_bigram_v1_wd/0/train_20261203224056.json) | 40.8062 | 286 | 40.5083 (252) | 15.6694 / 40.8856 |
-| WD/RH f0 | DHSD Handwriting Bigram (`dhsd_manual_bigram_v1`) | 75 | *Pending resume (ep 176–299)* | *Pending* | — | — | — |
+| WD/RH f0 | DHSD Handwriting Bigram (`dhsd_manual_bigram_v1`, resumed ep 176) | 75 | [15.1015](../results/thesis/onhw/dhsd_manual_pilot/handwriting_bigram_v1_wd/0/train_20261205205113.json) | 38.8205 | 285 | 38.8006 (278) | 15.1190 / 38.8006 |
 
 ### Initial fold-0 observations and caveats
 
@@ -3966,13 +3968,19 @@ WER is listed in a separate column for traceability.
   +0.6961 points for linguistic) while reducing WER (−1.1905 points for
   handwriting, −0.7748 points for linguistic at best-CER epoch).
 - **WD/RH fold 0 (5,036 validation recordings, 53 writers, avg ref length 5.664615):**
-  Completed linguistic Bigram reaches 15.6308% CER / 40.8062% WER (+3.1409 CER
-  and +5.2423 WER vs. B0 character). `handwriting_bigram_v1_wd` stopped during
-  epoch 176 (best observed through epoch 175: 16.7736% CER / 42.0572% WER at
-  epoch 162, `train_20261203205035.json`, SHA-256
-  `a1cd90e5e7861ae2274d318931171f4f4c083280afedea4626ccd1a8c643514b`); it must
-  be resumed from `latest.pth` (epoch 175) with `MPLBACKEND=Agg` before drawing
-  a WD comparison.
+  Handwriting Bigram improves over matched DHSD Linguistic Bigram by
+  **−0.5293 CER points** (`15.1015%` vs. `15.6308%`) and **−1.9857 WER points**
+  (`38.8205%` vs. `40.8062%`) at the best-CER checkpoint (and **−1.7077 points**
+  on independent best WER, `38.8006%` at epoch 278—tied at epochs 278, 293,
+  294, 298, and 299—vs. `40.5083%` at epoch 252). Relative to the 60-class B0
+  character reference (`12.4899%` CER / `35.5639%` WER), both 75-class Bigram
+  models remain behind on WD (+2.6116 CER and +3.2566 WER for handwriting;
+  +3.1409 CER and +5.2423 WER for linguistic).
+- **Summary across both fold-0 splits:** `dhsd_manual_bigram_v1` beats the
+  matched external DHSD linguistic partner (`dhsd_bigram_v1`) on both CER and
+  WER in both WI and WD. In-domain OnHW-frequency 75-class linguistic controls
+  (`onhw_wi_bigram_v1`, `onhw_wd_bigram_v1`, commit `1906a0f`) remain to be run
+  to test whether this gain holds against an OnHW-frequency baseline.
 - Single-fold, single-seed development pilot only; no statistical significance
   or five-fold conclusion is claimed from fold 0 alone.
 
@@ -4013,3 +4021,135 @@ WER is listed in a separate column for traceability.
   SHA-256 `b124b9c8e8c3f60c2b653149f21b63488d2dc468d59217cc35a14bf16bee4c0d`.
 - `checkpoints/best_wer.pth` (epoch 252):
   SHA-256 `f7d55951e167481868c4911f17b0fd2eb5dae49d55607c014c55b4d27e5bf5b8`.
+
+**Handwriting Bigram WD (`handwriting_bigram_v1_wd`, 300/300 epochs; resumed at epoch 176 on 2026-12-05):**
+
+- Code commits: `4fdcad2` (epochs `0..175`), `1906a0f` (resume epochs `176..299`, `dhsd-image-evidence`, training/model code unchanged).
+- Pre-resume segment (`0..175`): `train_20261203205035.json`
+  (SHA-256 `a1cd90e5e7861ae2274d318931171f4f4c083280afedea4626ccd1a8c643514b`).
+- Full 300-epoch metrics [train_20261205205113.json](../results/thesis/onhw/dhsd_manual_pilot/handwriting_bigram_v1_wd/0/train_20261205205113.json):
+  SHA-256 `b0c2c527ea4b61692ff4a707c7abb2bf7ea7351a049d4d7732e2a03f90bf0481`.
+- Resolved resume config [train_20261205205113.yaml](../results/thesis/onhw/dhsd_manual_pilot/handwriting_bigram_v1_wd/0/train_20261205205113.yaml):
+  SHA-256 `b912daacf0b9e9e6e9a711a0e7f3029ed2a38da13e8e1c4d331615cb51ce6b42`.
+- Resume log [train_20261205205113.log](../results/thesis/onhw/dhsd_manual_pilot/handwriting_bigram_v1_wd/0/train_20261205205113.log):
+  SHA-256 `ce12fe5496822fa1bc2c5974852863da23bd25d8b1092bf09d4d5f8ca5c67940`.
+- Predictions `train_preds_20261205205113.json`:
+  SHA-256 `4cacc0a5b8f25da7ad5a6439dbbf14ec0e1b46b6b30a3c74f3c4bf99ec535d9b`.
+- `checkpoints/best_cer.pth` (epoch 285):
+  SHA-256 `8972a5f73f6915e8dab94772a4420877ae73e972ac9513cb3a61d78f8cea1b23`.
+- `checkpoints/best_wer.pth` (epoch 278):
+  SHA-256 `0b29f3161839e241650566f55d3390942c5cf3c3ee5fd282f44e551fd639bbd1`.
+
+## 2026-12-06 — OnHW fold-0 in-domain 75-class linguistic Bigram controls (6-way comparison)
+
+Ran the two B0-matched 75-class in-domain OnHW-frequency linguistic controls
+(`bigram_onhw_linguistic_wi.yaml` and `bigram_onhw_linguistic_wd.yaml`,
+commit `1906a0f` on branch `dhsd-image-evidence`, `BLConv-B + BiLSTM-B + CTC`,
+raw 13-channel IMU, seed 42, batch size 64, 300 epochs, greedy
+`tokenizer: bigram`, `PYTHONHASHSEED=42`, `MPLBACKEND=Agg`). Both runs
+completed all 300 epochs (`0..299`, zero missing epochs) without interruption.
+
+### In-domain 75-class control tokenizers (built from fold-0 train labels only)
+
+Each control selects the top 15 letters-only OnHW-alphabet bigrams by
+unique-word frequency in its own fold-0 training split (zero validation labels
+used; blank at ID 0, 59 Unicode-sorted OnHW characters at IDs 1–59, bigrams at
+IDs 60–74 ordered by unique-train-word frequency with alphabetical
+tie-breaking; 0 round-trip failures and 0 blank tokens across all 25,199
+labels in each split):
+
+- **OnHW WI Linguistic (`onhw_wi_bigram_v1`, 501 unique WI fold-0 train words):**
+  `en, er, ei, ch, te, in, ie, de, ge, ne, be, st, he, se, nd` (15/15 used,
+  greedy compression `1.2202` chars/token on WI fold-0 train; overlap with
+  `dhsd_manual_bigram_v1`: 4/15 — `en, er, ei, ch`).
+- **OnHW WD Linguistic (`onhw_wd_bigram_v1`, 479 unique WD fold-0 train words):**
+  `en, er, ei, ch, te, in, ie, de, ge, ne, be, st, he, se, it` (15/15 used,
+  greedy compression `1.2222` chars/token on WD fold-0 train; overlap with
+  `dhsd_manual_bigram_v1`: 4/15 — `en, er, ei, ch`).
+
+### Complete 6-way OnHW fold-0 comparison (300-epoch completed runs)
+
+**Metric rule:** CER and WER are reported from the **same epoch**, selected by
+lowest validation CER (earliest epoch on a tie). Independently selected best
+WER is listed in a separate column for traceability.
+
+| Split | Condition | Classes | Train chars/tok | CER (%) | WER at best-CER epoch (%) | Best-CER epoch | Independent best WER (%) (epoch) | Final epoch-299 CER / WER (%) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| WI/RH f0 | B0 Character reference (`cv_workstation/0`) | 60 | 1.0000 | 15.6041 | 28.2880 | 244 | 27.9478 (269) | — |
+| WI/RH f0 | External DHSD Linguistic (`dhsd_bigram_v1`) | 75 | 1.1559 | [16.3002](../results/thesis/onhw/dhsd_manual_pilot/linguistic_bigram_v1_wi/0/train_20261203190741.json) | 27.5132 | 272 | 27.4376 (274) | 16.5391 / 27.7400 |
+| WI/RH f0 | In-domain OnHW Linguistic (`onhw_wi_bigram_v1`) | 75 | 1.2202 | [16.3625](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wi/0/train_20261205215420.json) | 26.9652 | 284 | 26.9652 (284) | 16.5495 / 27.1731 |
+| WI/RH f0 | **DHSD Handwriting (`dhsd_manual_bigram_v1`)** | 75 | 1.1687 | [15.9885](../results/thesis/onhw/dhsd_manual_pilot/handwriting_bigram_v1_wi/0/train_20261203172736.json) | 27.0975 | 284 | 27.0975 (284) | 16.0197 / 27.1731 |
+| WD/RH f0 | B0 Character reference (`cv_workstation/0`) | 60 | 1.0000 | 12.4899 | 35.5639 | 259 | 35.4051 (271) | — |
+| WD/RH f0 | External DHSD Linguistic (`dhsd_bigram_v1`, resumed ep 122) | 75 | 1.1579 | [15.6308](../results/thesis/onhw/dhsd_manual_pilot/linguistic_bigram_v1_wd/0/train_20261203224056.json) | 40.8062 | 286 | 40.5083 (252) | 15.6694 / 40.8856 |
+| WD/RH f0 | In-domain OnHW Linguistic (`onhw_wd_bigram_v1`) | 75 | 1.2222 | [16.1426](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wd/0/train_20261205234115.json) | 39.6346 | 261 | 39.0786 (283) | 16.2933 / 39.2176 |
+| WD/RH f0 | **DHSD Handwriting (`dhsd_manual_bigram_v1`, resumed ep 176)** | 75 | 1.1749 | [15.1015](../results/thesis/onhw/dhsd_manual_pilot/handwriting_bigram_v1_wd/0/train_20261205205113.json) | 38.8205 | 285 | 38.8006 (278) | 15.1190 / 38.8006 |
+
+### Observations and caveats
+
+- **WD/RH fold 0 (unseen words — primary generalization check):**
+  `dhsd_manual_bigram_v1` outperforms **both** 75-class linguistic baselines on
+  **both** CER and WER:
+  - vs. in-domain OnHW Linguistic (`onhw_wd_bigram_v1`): **−1.0411 CER points**
+    (`15.1015%` vs. `16.1426%`) and **−0.8141 WER points** (`38.8205%` vs.
+    `39.6346%`) at best-CER checkpoint (**−0.2780 points** on independent best
+    WER, `38.8006%` vs. `39.0786%`).
+  - vs. external DHSD Linguistic (`dhsd_bigram_v1`): **−0.5293 CER points** and
+    **−1.9857 WER points** at best-CER checkpoint (**−1.7077 points** on
+    independent best WER).
+  - Relative to 60-class B0 Character (`12.4899%` CER / `35.5639%` WER), all
+    three 75-class Bigram conditions remain behind on WD (+2.6116 CER /
+    +3.2566 WER for handwriting; +3.6527 CER / +4.0707 WER for OnHW linguistic).
+- **WI/RH fold 0 (unseen writers, repeated 500-word vocabulary):**
+  `dhsd_manual_bigram_v1` achieves the **lowest CER among all 75-class Bigram
+  conditions**, beating in-domain OnHW Linguistic by **−0.3740 CER points**
+  (`15.9885%` vs. `16.3625%`) and external DHSD Linguistic by **−0.3117 CER
+  points** (`15.9885%` vs. `16.3002%`). On WER, in-domain OnHW Linguistic is
+  slightly lower by **−0.1323 WER points** (`26.9652%` vs. `27.0975%`; both
+  improve over B0 Character's `28.2880%` WER by −1.3228 and −1.1905 points).
+- **Compression note:** the in-domain OnHW controls compress OnHW training text
+  more strongly (`1.2202` WI / `1.2222` WD chars/token) than handwriting
+  (`1.1687` / `1.1749`), which can contribute to their higher CER on unseen WD
+  words. However, handwriting compresses slightly *more* than external DHSD
+  Linguistic (`1.1687` vs. `1.1559` WI; `1.1749` vs. `1.1579` WD) and still
+  beats DHSD Linguistic on both CER and WER in both splits, so lower
+  compression alone does not explain the handwriting advantage.
+- Single-fold, single-seed development pilot only; multi-fold evaluation is
+  required before making statistical claims.
+
+### Reproducibility identifiers (new in-domain control runs)
+
+**In-domain OnHW Linguistic Bigram WI (`onhw_linguistic_bigram_v1_wi`, 300/300 epochs):**
+
+- Code commit: `1906a0f` (`dhsd-image-evidence`).
+- Tokenizer [onhw_wi_bigram_v1/0.json](../artifacts/tokenizers/onhw/linguistic/onhw_wi_bigram_v1/0.json):
+  SHA-256 `7cfcef096330fe2f8ea40ee427c30ebf6da23248e8a45f334dac56db975cc421`;
+  `0.scores.json`: SHA-256 `ba2499e9c91c84c29da79011f62aa372433c2f1d54376961c274b532c26c440d`.
+- Metrics [train_20261205215420.json](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wi/0/train_20261205215420.json):
+  SHA-256 `9a15c121515e94f5d55a0a143e5084d8df8e03407c478c0a554eff0539a942cd`.
+- Resolved config [train_20261205215420.yaml](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wi/0/train_20261205215420.yaml):
+  SHA-256 `e9cffae673a2ac8ed80437add17eb6be6373755c0f84a6492e5c1ef1a1dd7a73`.
+- Log [train_20261205215420.log](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wi/0/train_20261205215420.log):
+  SHA-256 `193fb8a30c03991c98e47e9402ee16cb3f1af31e8f8dcb71c8bc471164c4c43a`.
+- Predictions `train_preds_20261205215420.json`:
+  SHA-256 `cc2d713fbf3f9bd459e5554e0da9098b24d6f2a62349d6f7609715e577e57c4f`.
+- `checkpoints/best_cer.pth` (and `best_wer.pth`, epoch 284):
+  SHA-256 `5cb9f34c16226b5dd719930f2c472035ebbc192056a01408add03d8a34ccf59d`.
+
+**In-domain OnHW Linguistic Bigram WD (`onhw_linguistic_bigram_v1_wd`, 300/300 epochs):**
+
+- Code commit: `1906a0f` (`dhsd-image-evidence`).
+- Tokenizer [onhw_wd_bigram_v1/0.json](../artifacts/tokenizers/onhw/linguistic/onhw_wd_bigram_v1/0.json):
+  SHA-256 `5ffcd130bbb14a99a8d157100442ad658c0cd1a14826463342746fbb852bf17f`;
+  `0.scores.json`: SHA-256 `67ce56ba128ab58bed301e3551fe962132f92d9064ceedf00e7ef4bfa5050830`.
+- Metrics [train_20261205234115.json](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wd/0/train_20261205234115.json):
+  SHA-256 `4693bd233f39258068ed9d47f53055785a8fb796d28ada75b0fccf4c6590349d`.
+- Resolved config [train_20261205234115.yaml](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wd/0/train_20261205234115.yaml):
+  SHA-256 `f77e9467beaa73f711eb4fc3337b2df0613365fe581e77aa39b7b72a45f3f2ac`.
+- Log [train_20261205234115.log](../results/thesis/onhw/dhsd_manual_pilot/onhw_linguistic_bigram_v1_wd/0/train_20261205234115.log):
+  SHA-256 `6fde9a74f4ef28311f38ef0bd3316b1cbb9c02b45ac850aa12cc0ce638efcc94`.
+- Predictions `train_preds_20261205234115.json`:
+  SHA-256 `f92930f4391e1687bfa68772c853e8cbcc9b03824ba7d6a2ef3ebe5ad9aef68b`.
+- `checkpoints/best_cer.pth` (epoch 261):
+  SHA-256 `66494828e3681b3cefb8ee5ef66f5c7257aa5c2c97772b3cd3037ce0e9bdfa41`.
+- `checkpoints/best_wer.pth` (epoch 283):
+  SHA-256 `4358d23146a73267920379da2028861c19ed1b1432789b21bd62d632c7b0247a`.
