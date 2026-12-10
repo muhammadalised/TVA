@@ -1,0 +1,109 @@
+{
+  "name": "onhw_handwriting_scadsai_bpe_v1",
+  "created_at_utc": "2026-12-06T18:37:12.938978+00:00",
+  "side": "handwriting",
+  "family": "bpe",
+  "construction_policy": "D024/D025 + ScaDS.AI clean-full (min_count=20, exact_rate>=0.40, 85 allowed pairs)",
+  "evidence_file": "artifacts/evidence/scadsai/scadsai_connectivity_v1.json.gz",
+  "evidence_sha256": "eb2269f26058d4edf7d6660e533f9583445bb08d82ddca566236dd6823e4cdf2",
+  "corpus_lines": 4858,
+  "alphabet": "onhw_words500_rh_59_chars_plus_blank",
+  "vocab_size": 145,
+  "num_subwords": 85,
+  "num_len3_plus": 44,
+  "allowed_pairs_count": 85,
+  "min_allowed_exact_rate": 0.4,
+  "folds_identical": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "hashes": {
+    "0.json_sha256": "6f35e20b24882769347f1677285f7e1af6d9136a1636551900c888ae12aff419"
+  },
+  "onhw_audit": {
+    "onhw_wi_f0_train": {
+      "samples": 19907,
+      "chars_per_token": 1.3095,
+      "used_subwords": 65,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wi_f0_val": {
+      "samples": 5292,
+      "chars_per_token": 1.3097,
+      "used_subwords": 65,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_f0_train": {
+      "samples": 20163,
+      "chars_per_token": 1.3136,
+      "used_subwords": 65,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_f0_val": {
+      "samples": 5036,
+      "chars_per_token": 1.294,
+      "used_subwords": 40,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wi_all5folds_unique": {
+      "samples": 501,
+      "chars_per_token": 1.3093,
+      "used_subwords": 65,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_all5folds_unique": {
+      "samples": 501,
+      "chars_per_token": 1.3093,
+      "used_subwords": 65,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    }
+  },
+  "onhw_audit_dp": null,
+  "subwords_sample": [
+    "Bau",
+    "Be",
+    "Ber",
+    "Ch",
+    "Co",
+    "De",
+    "Des",
+    "Far",
+    "La",
+    "Laus",
+    "Leu",
+    "Ra",
+    "Reg",
+    "Rel",
+    "Sch",
+    "Sei",
+    "So",
+    "Ze",
+    "Zen",
+    "af",
+    "aft",
+    "an",
+    "ar",
+    "as",
+    "au",
+    "aus",
+    "bar",
+    "be",
+    "bel",
+    "ben"
+  ]
+}

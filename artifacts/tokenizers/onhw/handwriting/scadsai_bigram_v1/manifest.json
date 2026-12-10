@@ -1,0 +1,159 @@
+{
+  "name": "onhw_handwriting_scadsai_bigram_v1",
+  "created_at_utc": "2026-12-06T18:37:12.558296+00:00",
+  "side": "handwriting",
+  "family": "bigram",
+  "construction_policy": "D024/D025 + ScaDS.AI clean-full (min_count=20, exact_rate>=0.40, 85 allowed pairs)",
+  "evidence_file": "artifacts/evidence/scadsai/scadsai_connectivity_v1.json.gz",
+  "evidence_sha256": "eb2269f26058d4edf7d6660e533f9583445bb08d82ddca566236dd6823e4cdf2",
+  "corpus_lines": 4858,
+  "alphabet": "onhw_words500_rh_59_chars_plus_blank",
+  "vocab_size": 145,
+  "num_subwords": 85,
+  "num_len3_plus": 0,
+  "allowed_pairs_count": 85,
+  "min_allowed_exact_rate": 0.4,
+  "folds_identical": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "hashes": {
+    "0.json_sha256": "976ba60d911161881c330eaf49e1383eee973debddaabfa96bf83a8cfee6091b",
+    "0.scores.json_sha256": "9e574e48b1d26adfe5b54fcfa4fe5feaf836768add93e890365601a31fe180e9"
+  },
+  "onhw_audit": {
+    "onhw_wi_f0_train": {
+      "samples": 19907,
+      "chars_per_token": 1.286,
+      "used_subwords": 72,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wi_f0_val": {
+      "samples": 5292,
+      "chars_per_token": 1.2859,
+      "used_subwords": 72,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_f0_train": {
+      "samples": 20163,
+      "chars_per_token": 1.2885,
+      "used_subwords": 71,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_f0_val": {
+      "samples": 5036,
+      "chars_per_token": 1.2767,
+      "used_subwords": 49,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wi_all5folds_unique": {
+      "samples": 501,
+      "chars_per_token": 1.2858,
+      "used_subwords": 72,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_all5folds_unique": {
+      "samples": 501,
+      "chars_per_token": 1.2858,
+      "used_subwords": 72,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    }
+  },
+  "onhw_audit_dp": {
+    "onhw_wi_f0_train": {
+      "samples": 19907,
+      "chars_per_token": 1.286,
+      "used_subwords": 68,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wi_f0_val": {
+      "samples": 5292,
+      "chars_per_token": 1.2859,
+      "used_subwords": 68,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_f0_train": {
+      "samples": 20163,
+      "chars_per_token": 1.2885,
+      "used_subwords": 68,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_f0_val": {
+      "samples": 5036,
+      "chars_per_token": 1.2767,
+      "used_subwords": 40,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wi_all5folds_unique": {
+      "samples": 501,
+      "chars_per_token": 1.2858,
+      "used_subwords": 68,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    },
+    "onhw_wd_all5folds_unique": {
+      "samples": 501,
+      "chars_per_token": 1.2858,
+      "used_subwords": 68,
+      "roundtrip_fails": 0,
+      "blank_tokens": 0,
+      "out_of_range_tokens": 0
+    }
+  },
+  "subwords_sample": [
+    "Ba",
+    "Be",
+    "Bo",
+    "Ch",
+    "Co",
+    "De",
+    "Do",
+    "Eu",
+    "Fa",
+    "La",
+    "Le",
+    "Ra",
+    "Re",
+    "Ro",
+    "Sa",
+    "Sc",
+    "Se",
+    "So",
+    "Th",
+    "Ze",
+    "aa",
+    "af",
+    "ai",
+    "an",
+    "ar",
+    "as",
+    "au",
+    "ba",
+    "be",
+    "bo"
+  ]
+}

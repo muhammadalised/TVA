@@ -452,3 +452,45 @@ the reason no longer valid.
   vocabularies, runs, scores, or their original experimental meaning. Do not
   rewrite earlier records or apply ED's seven-channel settings to OnHW's
   thirteen-channel recordings.
+
+## D027 — Automatic German construction using validated ScaDS.AI DTLR evidence
+
+- Status: accepted by the user on 2026-12-06 (extending D026).
+- Decision: adopt exact-dimension filtered **ScaDS.AI** (`4,858` modern German
+  prose lines across 370 pages; 971 dimension-mismatched crops excluded
+  deterministically without score-based filtering) as the automatic German
+  construction corpus for right-handed **OnHW-Words500** evaluation.
+- Evidence extraction: run the frozen IAM-finetuned DTLR checkpoint
+  (`checkpoint1799.pth`, SHA-256 `d076f127...`, strict load, `threshold=0.3`,
+  `nms=0.5`, `top_k=900`) with unchanged `dominant-core-v3` ink connectivity,
+  exported to
+  [artifacts/evidence/scadsai/scadsai_connectivity_v1.json.gz](../artifacts/evidence/scadsai/scadsai_connectivity_v1.json.gz)
+  (SHA-256 `eb2269f2...`, 172,077 edges, 397 OnHW-alphabet pairs with
+  `n_exact_alignment >= 20`).
+- Human validation ground truth: prior to extraction, the exact zero-shot IAM
+  DTLR + `dominant-core-v3` pipeline was validated against 2,781 manually
+  annotated boundaries across 200 frozen DHSD training images, reaching 90.0%
+  accuracy / κ = 0.7311 on all 2,569 usable clear boundaries (90.39% / κ =
+  0.7475 on 1,499 exact-aligned ASCII boundaries; pair-level r = 0.8788,
+  ρ = 0.8535 across 46 ASCII pairs). DHSD remains the human-annotated
+  validation and 75-class manual Bigram pilot benchmark.
+- Frozen German tokenizer construction (`D024/D025` trainers unchanged, zero
+  OnHW label use):
+  - Connectivity cutoff: `min_count = 20`, `exact_alignment_connected_rate >= 0.40`
+    (85 allowed OnHW-alphabet letter pairs; every allowed pair exceeds ScaDS.AI's
+    35.16% exact overall connectivity rate).
+  - **Bigram (`145` classes):** 60 base OnHW classes + 85 connected bigrams
+    versus 85 letters-only ScaDS.AI frequency bigrams; greedy default (`bigram`),
+    DP scores stored in `<fold>.scores.json`.
+  - **BPE (`145` classes):** 60 base OnHW classes + 85 subwords on both sides.
+  - **Unigram (`96` classes):** Handwriting Unigram with 85 allowed pairs
+    reaches 96 classes (36 subwords) under Hugging Face `UnigramTrainer`;
+    Linguistic Unigram is matched to the exact same 96-class vocabulary size.
+- Known limitation: zero-shot IAM DTLR lacks a native `ß` class and produces
+  zero exact-match umlaut pairs with `n_exact >= 20`, so umlauts (`ä, ö, ü,
+  Ä, Ö, Ü`) and `ß` remain single-character fallback tokens under exact-aligned
+  construction. Optional A100 DTLR finetuning remains a clean future upgrade
+  that can be benchmarked against the same 200-image DHSD validation script.
+- Supersedes: the "German dataset undecided" placeholder in D026; READ remains
+  retired, and all earlier DHSD manual-pilot records and English IAM -> ED
+  records stay unchanged.
