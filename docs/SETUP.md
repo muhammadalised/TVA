@@ -264,7 +264,7 @@ or resample it during extraction. Both extracted distributions require about
 1.82 GiB total. The source ZIPs remain the master archives.
 
 For extraction on another machine, authenticate the master ZIPs against the
-source SHA-256 values recorded in `docs/EXPERIMENTS.md`, then run from the
+source SHA-256 values recorded in `docs/experiments/english_ed.md`, then run from the
 repository root (substitute the source archive paths):
 
 ```bash

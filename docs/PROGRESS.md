@@ -30,7 +30,7 @@ and link it from this log.
       27.10% vs. 16.23% / 27.17%). Diagnostic check shows Hugging Face
       `UnigramTrainer` on pre-cut German text pruned away core connected pairs
       (`en`, `ei`), explaining the drop.
-    [12-run ScaDS.AI overview](EXPERIMENTS.md#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
+    [12-run ScaDS.AI overview](experiments/german_onhw.md#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
   - 2026-12-06: Merged `dhsd-image-evidence` (`177c2cb`), validated zero-shot
     IAM DTLR + `dominant-core-v3` on 2,781 DHSD human joins (90.0% acc /
     κ = 0.7311 all usable; 90.39% / κ = 0.7475 exact ASCII; r = 0.8788),
@@ -38,12 +38,12 @@ and link it from this log.
     (4,858 clean prose lines, 172,077 edges) under [D027](DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence),
     and froze 6 matched German tokenizers (Bigram 145, BPE 145, Unigram 96) +
     12 fold-0 configs.
-    [ScaDS.AI validation and build record](EXPERIMENTS.md#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite)
+    [ScaDS.AI validation and build record](experiments/german_onhw.md#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite)
   - 2026-12-06: Completed all 6 OnHW fold-0 DHSD manual-join 75-class Bigram
     pilot runs (WD: Handwriting 15.1015% / 38.8205% beats both DHSD Linguistic
     15.6308% / 40.8062% and OnHW Linguistic 16.1426% / 39.6346%; WI: lowest
     Bigram CER 15.9885%, WER 27.0975%).
-    [6-way DHSD pilot record](EXPERIMENTS.md#2026-12-06--onhw-fold-0-in-domain-75-class-linguistic-bigram-controls-6-way-comparison)
+    [6-way DHSD pilot record](experiments/german_onhw.md#2026-12-06--onhw-fold-0-in-domain-75-class-linguistic-bigram-controls-6-way-comparison)
 - **Completed English work:**
   ED 5-fold character baselines, fold-0 main/compression-matched/drawn bigram
   comparisons (2026-11-03), and the dataset token-distribution notebook
@@ -59,6 +59,23 @@ and link it from this log.
   `1..4`) on core English (`IAM -> ED`) and German (`ScaDS.AI -> OnHW`)
   comparisons plus a matched compression/drawn control on ScaDS.AI WD, then
   perform the error/mechanism analysis from saved predictions.
+
+## 2026-12-12 — Reorganized experiment logs by language, dataset, and experiment role
+
+- Restructured [docs/EXPERIMENTS.md](EXPERIMENTS.md) into a concise master
+  overview with an explicit Track and Dataset Matrix (`Tokenizer Built On` vs.
+  `Evaluated On`) and separated **English (`IAM -> ED`)** and **German
+  (`ScaDS.AI / DHSD -> OnHW-Words500 RH`)** tracks, **Main Experiments** vs.
+  **Ablations**, and **Retired / Historical** records.
+- Clarified the two ED Bigram baselines: **Letters-only primary**
+  (`letters_only=True`, matching `Handwriting v3`'s letter-only merge scope) vs.
+  **Original unmodified TVA** (`letters_only=False`, including 36 space and
+  punctuation bigrams, moved to Ablation A).
+- Moved detailed chronological run logs and SHA-256 provenance verbatim into
+  [docs/experiments/english_ed.md](experiments/english_ed.md),
+  [docs/experiments/german_onhw.md](experiments/german_onhw.md), and
+  [docs/experiments/archive.md](experiments/archive.md), and updated cross-links
+  across `PROGRESS.md`, `SETUP.md`, and `ABLATION_PLAN.md`.
 
 ## 2026-12-10 — Completed OnHW fold-0 ScaDS.AI 96-class Unigram comparison (12/12 ScaDS.AI fold-0 complete)
 
@@ -82,7 +99,7 @@ and link it from this log.
     same ep for best WER) — near-tied (+0.1039 CER / +0.0756 WER).
 - Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
   predictions, and checkpoints.
-  [12-run overview](EXPERIMENTS.md#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
+  [12-run overview](experiments/german_onhw.md#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
 
 ## 2026-12-09 — Completed OnHW fold-0 ScaDS.AI 145-class BPE WD comparison (4/4 BPE complete)
 
@@ -98,7 +115,7 @@ and link it from this log.
     145-class Bigram on WD.
 - Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
   predictions, and checkpoints.
-  [Experiment record](EXPERIMENTS.md#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending)
+  [Experiment record](experiments/german_onhw.md#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending)
 
 ## 2026-12-08 — Completed OnHW fold-0 ScaDS.AI 145-class BPE WI comparison
 
@@ -115,7 +132,7 @@ and link it from this log.
     Character (28.2880%).
 - Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
   predictions, and checkpoints.
-  [Experiment record](EXPERIMENTS.md#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending)
+  [Experiment record](experiments/german_onhw.md#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending)
 
 ## 2026-12-07 — Completed OnHW fold-0 ScaDS.AI 145-class Bigram comparison (WI and WD)
 
@@ -139,7 +156,7 @@ and link it from this log.
     tracked caveat.
 - Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
   predictions, and checkpoints.
-  [Experiment record](EXPERIMENTS.md#2026-12-07--onhw-fold-0-scadsai-145-class-bigram-results-wi-and-wd-complete)
+  [Experiment record](experiments/german_onhw.md#2026-12-07--onhw-fold-0-scadsai-145-class-bigram-results-wi-and-wd-complete)
 
 ## 2026-12-06 — Merged DHSD pilot, validated IAM DTLR on 2,781 German joins, and froze ScaDS.AI German tokenizers
 
@@ -165,7 +182,7 @@ and link it from this log.
 - Verification: 0 round-trip failures / 0 blank tokens across all OnHW WI & WD
   labels (greedy + DP for Bigram), all 12 configs passed `load_configured_tokenizer`
   + `BaseModel` smoke check, and TVA's `unittest` suite passed (79 OK, 3
-  skipped). [Full record](EXPERIMENTS.md#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite)
+  skipped). [Full record](experiments/german_onhw.md#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite)
 
 ## 2026-12-06 — Completed OnHW fold-0 in-domain 75-class linguistic controls (6-way pilot complete)
 
@@ -200,7 +217,7 @@ and link it from this log.
   Linguistic, −0.3740 vs. OnHW Linguistic), while OnHW Linguistic edges out
   WER by −0.1323 points on the repeated 500-word vocabulary.
 - Verified all 300 epochs, resolved YAMLs, and SHA-256 hashes for both runs.
-  [6-way experiment record](EXPERIMENTS.md#2026-12-06--onhw-fold-0-in-domain-75-class-linguistic-bigram-controls-6-way-comparison)
+  [6-way experiment record](experiments/german_onhw.md#2026-12-06--onhw-fold-0-in-domain-75-class-linguistic-bigram-controls-6-way-comparison)
 
 ## 2026-12-05 — Completed DHSD manual-join WD fold-0 resume (4/4 pilot runs complete)
 
@@ -224,7 +241,7 @@ and link it from this log.
 - Verified all 300 epochs (`0..299`, 0 missing), 0 metric mismatches across
   pre-resume epochs `0..175`, identical resolved YAML except `checkpoint`, and
   SHA-256 hashes of metrics, config, log, predictions, and checkpoints.
-  [Experiment record](EXPERIMENTS.md#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results)
+  [Experiment record](experiments/german_onhw.md#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results)
 - Also committed 75-class in-domain OnHW-frequency linguistic controls
   (`onhw_wi_bigram_v1`, `onhw_wd_bigram_v1`, commit `1906a0f`) ready to run
   next for the 6-way fold-0 comparison.
@@ -253,7 +270,7 @@ and link it from this log.
     `MPLBACKEND=Agg`.
 - Verified all 300 epochs (0..299, 0 missing), resolved YAMLs, and checkpoint
   SHA-256 hashes for the three completed runs.
-  [Experiment record](EXPERIMENTS.md#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results)
+  [Experiment record](experiments/german_onhw.md#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results)
 
 ## 2026-12-02 — DHSD Batches 1–3 evidence and OnHW fold-0 Bigram pilot prepared
 
@@ -284,7 +301,7 @@ and link it from this log.
   `bigram`) fold-0 configs under
   [configs/thesis/onhw/dhsd_manual_pilot/](../configs/thesis/onhw/dhsd_manual_pilot/).
   No GPU recognition training has been launched yet.
-  [Experiment record](EXPERIMENTS.md#2026-12-02--dhsd-manual-join-batches-13-evidence-and-matched-onhw-fold-0-bigram-pilot-prepared)
+  [Experiment record](experiments/german_onhw.md#2026-12-02--dhsd-manual-join-batches-13-evidence-and-matched-onhw-fold-0-bigram-pilot-prepared)
 - **Resume:** read [../AGENTS.md](../AGENTS.md), this snapshot, current decisions,
   and the relevant experiment entries. Keep research results and pending work
   distinct when updating this snapshot.
@@ -313,7 +330,7 @@ and link it from this log.
 - Moved the 2026-11-21 DHSD diagnostic and A100 setup records here from
   `forced-alignment` so all German DHSD image-evidence logs live on this branch.
   No OnHW recognition training or Batch 1–3 combined tokenizer build has run yet.
-  [Experiment record](EXPERIMENTS.md#2026-12-02--dhsd-manual-join-annotation-batches-and-pilot-bigram-tokenizer)
+  [Experiment record](experiments/german_onhw.md#2026-12-02--dhsd-manual-join-annotation-batches-and-pilot-bigram-tokenizer)
 
 ## 2026-11-21 — Cloneable IAM-to-DHSD A100 setup prepared
 
@@ -332,7 +349,7 @@ and link it from this log.
   pass. Clean clone/materialization and byte-identical preparation also pass.
   The initial preflight caught unsupported š before any update; this is retained
   in the verification note. Smoke scores are not adaptation-performance evidence.
-- [The implementation record](EXPERIMENTS.md#2026-11-21--a100-iam-to-dhsd-setup-software-verification)
+- [The implementation record](experiments/german_onhw.md#2026-11-21--a100-iam-to-dhsd-setup-software-verification)
   links provenance and limitations. A100-specific bootstrap, production memory/
   speed and full 20,000-update training remain unverified. OnHW and prior image
   results remain unchanged. Next: transfer the kit, build on the allocated A100,
@@ -355,7 +372,7 @@ and link it from this log.
   native classes, input hashes and nine figures. Targeted cache verification
   preserves all 35 outputs; all 220 earlier ScaDS files are unchanged. No model
   training, data cleaning, full evidence export or IMU method change occurred.
-- [The experiment record](EXPERIMENTS.md#2026-11-21--dhsd-dtlr-checkpoint-diagnostic)
+- [The experiment record](experiments/german_onhw.md#2026-11-21--dhsd-dtlr-checkpoint-diagnostic)
   retains protocol, counts, provenance and the initial runner timeout. Next:
   human box/reference review before selecting an adaptation or alignment plan.
 
@@ -491,7 +508,7 @@ in WD and WI, but these are one-fold, one-recognition-seed findings. Drawing
 seeds 2, 3 and 4 produce the three vocabularies; they are not training-seed
 repeats. Full scores, independent minima, matching metadata, source files
 and hashes are in
-[EXPERIMENTS.md](EXPERIMENTS.md#2026-11-03--size-and-compression-matched-bigram-draws-completed).
+[EXPERIMENTS.md](experiments/english_ed.md#2026-11-03--size-and-compression-matched-bigram-draws-completed).
 
 The scheduled fold-0 screening sequence is complete. Next, rerun
 `notebooks/analysis/analyze_ed_compression.ipynb` with the current results,
@@ -515,7 +532,7 @@ classes. Both scores below are from the minimum-CER epoch.
 The current compression-matched table is complete, including the retained
 bigram runs. Saved configs, metrics, independent minima, hashes and partner
 comparisons are recorded in
-[EXPERIMENTS.md](EXPERIMENTS.md#2026-11-02--compression-matched-v3-bpe-and-unigram-fold-0-completed).
+[EXPERIMENTS.md](experiments/english_ed.md#2026-11-02--compression-matched-v3-bpe-and-unigram-fold-0-completed).
 
 Next: the six `size_and_compression_matched/bigram_linguistic_drawn{0,1,2}`
 WD/WI runs. After recording them, rerun the compression notebook and extend
@@ -536,7 +553,7 @@ Both metrics below are from the best-CER epoch.
 | Unigram | 23.8699 / 65.1531 | 15.3313 / 43.0576 |
 
 Sources, selected epochs, independent minima and hashes are in
-[EXPERIMENTS.md](EXPERIMENTS.md#2026-11-02--handwriting-v3-bigram-bpe-and-unigram-fold-0-completed).
+[EXPERIMENTS.md](experiments/english_ed.md#2026-11-02--handwriting-v3-bigram-bpe-and-unigram-fold-0-completed).
 The current overview now has every main fold-0 linguistic/handwriting result.
 Corrected the earlier linguistic Unigram WD CER transcription to 29.5310%.
 
@@ -587,7 +604,7 @@ comparison across five folds. No training was started while recording scores.
 
    Results: `results/thesis/ed/handwriting_{bigram,bpe,unigram}_v3_{wd,wi}`.
    All six runs completed 300 epochs. Scores and saved evidence are recorded in
-   [EXPERIMENTS.md](EXPERIMENTS.md#2026-11-02--handwriting-v3-bigram-bpe-and-unigram-fold-0-completed);
+   [EXPERIMENTS.md](experiments/english_ed.md#2026-11-02--handwriting-v3-bigram-bpe-and-unigram-fold-0-completed);
    the handwriting columns in the current overview are filled.
 
 2. Linguistic Unigram — completed for WD and WI on 2026-11-01:
@@ -601,7 +618,7 @@ comparison across five folds. No training was started while recording scores.
    Both runs completed 300 epochs. CER/WER at the best-CER epoch: WD
    **29.5310% / 69.5594%** (epoch 166), WI **18.4140% / 45.5890%**
    (epoch 276). Full sources and independent minima are recorded in
-   [EXPERIMENTS.md](EXPERIMENTS.md#2026-11-01--standard-linguistic-unigram-wdwi-fold-0-completed).
+   [EXPERIMENTS.md](experiments/english_ed.md#2026-11-01--standard-linguistic-unigram-wdwi-fold-0-completed).
 
 3. Controls — complete: the four BPE/Unigram compression-matched runs on
    2026-11-02 and all six drawn-bigram runs on 2026-11-03. The commands below
@@ -778,7 +795,7 @@ Mean independently best CER: **7.3069%**; WER: **15.2473%**.
 Population fold standard deviations: 6.1204 / 9.0592 percentage points.
 The TVA paper reports 7.41% / 15.40%, a close aggregate reproduction.
 WER at each fold's best-CER checkpoint averages 15.3823%.
-See [the experiment record](EXPERIMENTS.md#2026-10-11--onhw-wirh-character-baseline-all-five-folds-completed)
+See [the experiment record](experiments/german_onhw.md#2026-10-11--onhw-wirh-character-baseline-all-five-folds-completed)
 for per-fold results, selected epochs, dataset counts, scope and evidence hashes.
 Next: complete the five-fold WD baseline for its separate paper comparison.
 No training, tokenizer modification, commit or push was performed while
@@ -843,7 +860,7 @@ Handwriting BPE/Unigram fold 0 is now complete for WD and WI. Character remains
 lowest on both metrics in both distributions. Among handwriting methods,
 Unigram has lowest WD CER, bigram lowest WI CER, and BPE lowest WER in both.
 These one-fold/one-seed comparisons do not establish a general ranking.
-See [the experiment record](EXPERIMENTS.md#2026-10-08--handwriting-unigram-ed-wi-fold-0-completed)
+See [the experiment record](experiments/archive.md#2026-10-08--handwriting-unigram-ed-wi-fold-0-completed)
 for the complete comparison, checkpoint-specific metrics and file hashes.
 
 Next planned work: freeze and integrate matched IAM text-only BPE/Unigram
@@ -858,7 +875,7 @@ best WER: 63.78291241% at epoch 229, from separate checkpoints.
 Unigram has the lowest CER among the three handwriting methods on WD fold 0;
 BPE has the lowest WER. Character remains lower on both metrics.
 
-See [the experiment record](EXPERIMENTS.md#2026-10-08--handwriting-unigram-ed-wd-fold-0-completed)
+See [the experiment record](experiments/archive.md#2026-10-08--handwriting-unigram-ed-wd-fold-0-completed)
 for comparisons, checkpoint-specific metrics and saved evidence hashes.
 Next: manually complete Unigram WI fold 0. Matched linguistic BPE/Unigram
 controls remain separate pending work. No training, commit or push was performed
@@ -873,7 +890,7 @@ best WER: 44.73684211% at epoch 257. Epoch 257 also ties the minimum CER.
 Against handwriting bigram WI fold 0, BPE CER is 0.75698846 percentage
 points higher and WER is 0.10025063 points lower. Character remains lower
 on both metrics. BPE WD and WI fold 0 are complete; Unigram WD/WI is next.
-See [the experiment record](EXPERIMENTS.md#2026-10-08--handwriting-bpe-ed-wi-fold-0-completed)
+See [the experiment record](experiments/archive.md#2026-10-08--handwriting-bpe-ed-wi-fold-0-completed)
 for the comparison, checkpoint metrics and file hashes. No recognition training,
 commit or push was performed while recording the result.
 
@@ -888,7 +905,7 @@ Against handwriting bigram fold 0, BPE CER is 0.18383219 percentage points
 higher and WER is 1.39709833 points lower. Character remains better on both
 metrics; one fold/seed is insufficient for a general ranking. No training,
 vocabulary change, commit or push was performed while recording this result.
-See [the experiment record](EXPERIMENTS.md#2026-10-08--handwriting-bpe-ed-wd-fold-0-completed)
+See [the experiment record](experiments/archive.md#2026-10-08--handwriting-bpe-ed-wd-fold-0-completed)
 for the comparison, checkpoint-specific metrics and saved file hashes.
 
 Next: manually complete BPE WI and Unigram WD/WI fold-0 runs.
@@ -908,7 +925,7 @@ manual and has not started. No commit or push was performed in this integration.
 Validation: 54/61 TVA tests passed, 7 optional skips; notebook executed;
 5,612 common-alphabet IAM lines matched DTLR segmentation; each tokenizer
 round-tripped all 5,100 ED encodings; eight real ED CPU batches yielded finite
-224-class outputs/CTC loss. See [the experiment record](EXPERIMENTS.md#2026-10-08--frozen-iam-handwriting-bpeunigram-integrated-for-ed-fold-0)
+224-class outputs/CTC loss. See [the experiment record](experiments/archive.md#2026-10-08--frozen-iam-handwriting-bpeunigram-integrated-for-ed-fold-0)
 for pinned hashes, inference policy, scientific scope and manual commands.
 
 Next: manually run handwriting BPE and Unigram fold 0 for WD and WI, then compare

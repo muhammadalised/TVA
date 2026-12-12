@@ -43,7 +43,7 @@ taste worse when you leave it out is what made it good.
 
 So far, our handwriting-aware tokenizers have a lower character error rate
 than the text-only tokenizers in every fold-0 comparison (see
-`docs/EXPERIMENTS.md`, 2026-10-23 and 2026-11-01). The gains are bigger in the
+`docs/EXPERIMENTS.md` and `docs/experiments/english_ed.md`, 2026-10-23 and 2026-11-01). The gains are bigger in the
 writer-dependent split than the writer-independent one, and in one case (BPE,
 writer-independent) the word error rate is actually slightly worse. That is
 encouraging, but it does not yet prove **why** they win. Some other
