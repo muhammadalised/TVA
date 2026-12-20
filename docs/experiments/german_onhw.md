@@ -5,15 +5,382 @@ Back to [Master Experiment Overview](../EXPERIMENTS.md)
 ## Dataset and Method Summary
 
 - **Evaluation dataset:** Right-handed OnHW-Words500 (`13`-channel IMU word recordings, `60`-class base alphabet including blank, WD & WI 5-fold splits)
-- **Main track (`ScaDS.AI -> OnHW`):** Tokenizers built on `ScaDS.AI` (`4,858` exact-dimension modern German prose lines across `370` pages; `min_count = 20`, `exact_alignment_connected_rate >= 0.40`, `85` allowed pairs) using zero-shot IAM DTLR (`checkpoint1799.pth`) + `dominant-core-v3` under [D027](../DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence)
-- **Pilot & validation track (`DHSD -> OnHW`):** Zero-shot IAM DTLR validated against `2,781` manually labeled joins (`200` DHSD images); `75`-class manual-join Bigram pilot (`DHSD` Handwriting vs. `DHSD` Linguistic vs. in-domain `OnHW` fold-0 train-only Linguistic)
+- **Main track (`ScaDS.AI -> OnHW`):**
+  - **`v2` (native German-finetuned DTLR, [D028](../DECISIONS.md#d028--upgrade-german-construction-to-scadsai-finetuned-dtlr-v2-evidence-k--145)):** `ScaDS.AI` (`4,858` clean prose lines / `370` pages; `min_count = 20`, `K = 145` allowed pairs with `exact_alignment_connected_rate >= 0.3709`) using ScaDS.AI-finetuned DTLR (`step 9,000`, `167` classes incl. `ß`) + `dominant-core-v3`.
+  - **`v1` (zero-shot IAM DTLR reference, [D027](../DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence)):** identical `4,858` lines with zero-shot IAM DTLR (`checkpoint1799.pth`, `85` allowed pairs at `>= 0.40`).
+- **Pilot & validation track (`DHSD -> OnHW`):** Zero-shot IAM DTLR and ScaDS.AI-finetuned DTLR validated against `2,781` manually labeled joins (`200` DHSD images); `75`-class manual-join Bigram pilot (`DHSD` Handwriting vs. `DHSD` Linguistic vs. in-domain `OnHW` fold-0 train-only Linguistic)
 - **Metric rule:** CER and WER reported from the **same epoch**, selected by lowest validation CER (earliest epoch on a tie).
 
 ## Contents
 
-- **Main Experiments (`ScaDS.AI -> OnHW`):** [OnHW 5-fold B0 character baseline](#2026-10-11--onhw-wdwi-character-baseline-combined-five-fold-results) | [ScaDS.AI validation & frozen tokenizers](#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite) | [ScaDS.AI Bigram (145 cls)](#2026-12-07--onhw-fold-0-scadsai-145-class-bigram-results-wi-and-wd-complete) | [ScaDS.AI BPE (145 cls)](#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending) | [ScaDS.AI Unigram (96 cls) & 12-run summary](#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
+- **Main Experiments (`ScaDS.AI -> OnHW`):** [OnHW 5-fold B0 character baseline](#2026-10-11--onhw-wdwi-character-baseline-combined-five-fold-results) | [ScaDS.AI v2 BPE & Unigram WI (12/12 complete)](#2026-12-17--onhw-fold-0-scadsai-v2-bpe--unigram-wi-results-1212-v2-suite-complete) | [ScaDS.AI v2 Bigram WI (205 cls)](#2026-12-16--onhw-fold-0-scadsai-v2-205-class-bigram-wi-results) | [ScaDS.AI v2 WD suite complete (Bigram / Unigram / BPE)](#2026-12-15--onhw-fold-0-scadsai-v2-wd-suite-complete-bigram-205--unigram-117--bpe-205) | [ScaDS.AI v2 BPE WD (205 cls)](#2026-12-14--onhw-fold-0-scadsai-v2-205-class-bpe-wd-results) | [ScaDS.AI v2 German DTLR & frozen tokenizers (K = 145)](#2026-12-13--scadsai-finetuned-german-dtlr-step-9000-unseen-dhsd-validation-and-frozen-scadsai-v2-tokenizer-suite-k--145) | [ScaDS.AI v1 validation & frozen tokenizers](#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite) | [ScaDS.AI v1 Bigram (145 cls)](#2026-12-07--onhw-fold-0-scadsai-145-class-bigram-results-wi-and-wd-complete) | [ScaDS.AI v1 BPE (145 cls)](#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending) | [ScaDS.AI v1 Unigram (96 cls) & 12-run summary](#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
 - **Pilot & Controls (`DHSD -> OnHW`):** [DHSD DTLR diagnostic](#2026-11-21--dhsd-dtlr-checkpoint-diagnostic) | [DHSD manual-join prep](#2026-12-02--dhsd-manual-join-batches-13-evidence-and-matched-onhw-fold-0-bigram-pilot-prepared) | [DHSD 75-class pilot](#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results) | [6-way comparison with in-domain OnHW controls](#2026-12-06--onhw-fold-0-in-domain-75-class-linguistic-bigram-controls-6-way-comparison)
 - **Early B0 Fold-0 Records:** [B0 WD/WI fold 0 (2026-08-02)](#b0-character-baseline--wdrh-fold-0) | [OnHW WI 5-fold detail](#2026-10-11--onhw-wirh-character-baseline-all-five-folds-completed)
+
+---
+## 2026-12-17 — OnHW fold-0 ScaDS.AI `v2` BPE & Unigram WI results (`12/12` `v2` suite complete)
+
+Completed the final four B0-matched OnHW-Words500 WI/RH fold-0 ScaDS.AI `v2`
+runs (`bpe_handwriting_wi.yaml`, `bpe_linguistic_wi.yaml`,
+`unigram_handwriting_wi.yaml`, `unigram_linguistic_wi.yaml`; `BLConv-B +
+BiLSTM-B + CTC`, raw 13-channel IMU, seed 42, batch size 64, 300 epochs,
+`PYTHONHASHSEED=42`, `MPLBACKEND=Agg`), completing the entire **`12/12` `ScaDS.AI
+v2` fold-0 suite**. Every run completed all `300` epochs (`0..299`, zero missing
+epochs).
+
+**Metric rule:** CER and WER are reported from the **same epoch**, selected by
+lowest validation CER (earliest epoch on a tie). Independently selected best
+WER is listed separately.
+
+| Split | Condition | Classes | Train c/tok (used) | CER (%) | WER at best-CER ep (%) | Best-CER ep | Indep. best WER (%) (ep) | Final ep-299 CER / WER (%) |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| WI/RH f0 | B0 Character ref (`cv_workstation/0`) | 60 | 1.0000 | 15.6041 | 28.2880 | 244 | 27.9478 (269) | — |
+| WI/RH f0 | ScaDS.AI `v2` Linguistic BPE (`K=145`) | 205 | 1.4421 (93/145) | **[16.0612](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wi/0/train_20261217014122.json)** | 26.2472 | 287 | 26.2283 (286) | 16.1790 / 26.4172 |
+| WI/RH f0 | ScaDS.AI `v2` Handwriting BPE (`K=145`) | 205 | 1.4030 (97/145) | [16.6499](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wi/0/train_20261216234847.json) | **26.1716** | 285 | **26.1716 (285)** | 16.7642 / 26.3605 |
+| WI/RH f0 | ScaDS.AI `v2` Linguistic Unigram (`K=145`) | 117 | 1.2716 (43/57) | [16.5911](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wi/0/train_20261217052702.json) | 27.5510 | 221 | 27.5321 (294) | 16.7711 / 27.5510 |
+| WI/RH f0 | **ScaDS.AI `v2` Handwriting Unigram (`K=145`)** | 117 | 1.2271 (42/57) | **[15.8050](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wi/0/train_20261217033406.json)** | **26.1905** | 256 | **26.1905 (256)** | 16.5218 / 27.0597 |
+
+### Observations (`v2` WI completion & `12/12` `v2` overview)
+
+- **Unigram WI (`117` classes):** `ScaDS.AI v2` Handwriting Unigram (`15.8050%`
+  CER / `26.1905%` WER) beats Linguistic Unigram (`16.5911% / 27.5510%`)
+  decisively on both metrics (**−0.7861 CER / −1.3605 WER**) and achieves the
+  **lowest subword CER on OnHW WI fold 0 across the entire thesis** (within
+  `+0.2009` of `B0 Character`).
+- **BPE WI (`205` classes):** Linguistic BPE leads CER (`16.0612%` vs.
+  `16.6499%`, `−0.5887`), while Handwriting BPE slightly leads WER (`26.1716%`
+  vs. `26.2472%`, `−0.0756`) — the exact same CER-vs-WER trade-off seen in
+  `v2` BPE WD.
+- **Complete `12/12` `v2` fold-0 pattern:** Handwriting beats Linguistic on
+  **`3/6` CER** (Bigram WD `−2.50`, Bigram WI `−0.38`, Unigram WI `−0.79`) and
+  **`4/6` WER** (Bigram WD `−1.75`, BPE WD `−0.56`, BPE WI `−0.08`, Unigram WI
+  `−1.36`). All `6` WI subword runs beat `B0 Character` (`28.2880%`) on WER by
+  `0.74–3.08` points.
+
+### Reproducibility identifiers (`v2` BPE & Unigram WI runs)
+
+**ScaDS.AI `v2` Handwriting BPE WI (`handwriting_bpe_v2_wi`, 300/300 epochs):**
+
+- Metrics [train_20261216234847.json](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wi/0/train_20261216234847.json):
+  SHA-256 `451be43ccc8bb7461557ca8567b08a031a575489908cfc10416b2e283469d1fc`.
+- Config [train_20261216234847.yaml](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wi/0/train_20261216234847.yaml):
+  SHA-256 `d70fbcef410463294ff7d47b321290081ee2a2c4b1456b304dc6b62921a9496f`.
+- Log [train_20261216234847.log](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wi/0/train_20261216234847.log):
+  SHA-256 `bc1a5c974be860ac4cda0c569cec2c0ef9ff93277df3ce5303f9351274c1646e`.
+- Predictions `train_preds_20261216234847.json`:
+  SHA-256 `1795e9c433c71b6f87972976f3eeff4782b0e11ac2bd5c24a783e16f8ff083a1`.
+- `checkpoints/best_cer.pth` & `best_wer.pth` (ep 285):
+  `6655baeca12273960bdde214779de167f0d4351ddae3ca9754e2c26854c00d0c`.
+
+**ScaDS.AI `v2` Linguistic BPE WI (`linguistic_bpe_v2_wi`, 300/300 epochs):**
+
+- Metrics [train_20261217014122.json](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wi/0/train_20261217014122.json):
+  SHA-256 `d3dd1efc323e6f2b250394bb89e7acf38575822aea506f3f0b1be343fdebe4c9`.
+- Config [train_20261217014122.yaml](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wi/0/train_20261217014122.yaml):
+  SHA-256 `95259feaf75f25a7d7a388f78f9c6c6b9d99422a09edf9fb05216772bd7466fe`.
+- Log [train_20261217014122.log](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wi/0/train_20261217014122.log):
+  SHA-256 `53fb4631df91d3b8e877c9f659d46e275f05d81a63665827f307d4d120a85305`.
+- Predictions `train_preds_20261217014122.json`:
+  SHA-256 `5bdc80811753f7e18bbbce5574d4bdb2329e7fbc6a621f9556a2eed924e47503`.
+- `checkpoints/best_cer.pth` (ep 287): `41d4fc4db309e2352c33f6ab10cb3ab54e469db59446389f28330a9c3c0dec68`.
+- `checkpoints/best_wer.pth` (ep 286): `004b88adb23d9ac70a3ebc428a579394ceb9b7a1fc6eaf566dae051c4bbdfbba`.
+
+**ScaDS.AI `v2` Handwriting Unigram WI (`handwriting_unigram_v2_wi`, 300/300 epochs):**
+
+- Metrics [train_20261217033406.json](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wi/0/train_20261217033406.json):
+  SHA-256 `093ea0936b61c6495b3d1af61015b3934792db256a6d8bf5cdc9de003712aa12`.
+- Config [train_20261217033406.yaml](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wi/0/train_20261217033406.yaml):
+  SHA-256 `43b215b020788e3c3cfccad0b70429cb573380b041383344aa48552289d2a6f9`.
+- Log [train_20261217033406.log](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wi/0/train_20261217033406.log):
+  SHA-256 `11b761bb57bb745dd7367045cbab7dbd5f80c498e207047d42dbd7f6071030a7`.
+- Predictions `train_preds_20261217033406.json`:
+  SHA-256 `8ee987067f7bd6a0c6b358a7ec772dcaabf63b6942d68ad0d3ae685f7fac64f0`.
+- `checkpoints/best_cer.pth` & `best_wer.pth` (ep 256):
+  `273c6895fd3182706136c074c4170405bd2d56817bb22d85d7d29563488848d2`.
+
+**ScaDS.AI `v2` Linguistic Unigram WI (`linguistic_unigram_v2_wi`, 300/300 epochs):**
+
+- Metrics [train_20261217052702.json](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wi/0/train_20261217052702.json):
+  SHA-256 `8de96149229ab9bad7310034b11813ef2be894ca57f6c447dfd09c019b001a3d`.
+- Config [train_20261217052702.yaml](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wi/0/train_20261217052702.yaml):
+  SHA-256 `f70c1a8a77ea90befabc7e58100ea93a692c7a6ff1a8db3219e3096f67288c01`.
+- Log [train_20261217052702.log](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wi/0/train_20261217052702.log):
+  SHA-256 `7fa3dd74c568e26633171c31afbf084fdfd6898f5c62cee88c8d554ca6a84f0f`.
+- Predictions `train_preds_20261217052702.json`:
+  SHA-256 `802834c269dcea154413d3dc3cb3facd6e337fbeafc3f474bfa852db1db6f7cc`.
+- `checkpoints/best_cer.pth` (ep 221): `a5924bfd90d5018bcfd269d369a9578910a81c71ada64c79c81a147d75112ee2`.
+- `checkpoints/best_wer.pth` (ep 294): `f7126b22a407b95915fa19ce8addd7ca3501047341d914c1723593fba1588eef`.
+
+---
+## 2026-12-16 — OnHW fold-0 ScaDS.AI `v2` 205-class Bigram WI results
+
+Completed both B0-matched OnHW-Words500 WI/RH fold-0 ScaDS.AI `v2` 205-class
+Bigram runs (`bigram_handwriting_wi.yaml`, `bigram_linguistic_wi.yaml`;
+`BLConv-B + BiLSTM-B + CTC`, raw 13-channel IMU, seed 42, batch size 64, 300
+epochs, greedy `tokenizer: bigram`, `PYTHONHASHSEED=42`, `MPLBACKEND=Agg`),
+bringing the `ScaDS.AI v2` fold-0 suite to **8/12 complete**. Both runs
+completed all `300` epochs (`0..299`, zero missing epochs).
+
+**Metric rule:** CER and WER are reported from the **same epoch**, selected by
+lowest validation CER (earliest epoch on a tie). Independently selected best
+WER matched the best-CER epoch on both runs.
+
+| Split | Condition | Classes | Train c/tok (used) | CER (%) | WER at best-CER ep (%) | Best-CER ep | Indep. best WER (%) (ep) | Final ep-299 CER / WER (%) |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| WI/RH f0 | B0 Character ref (`cv_workstation/0`) | 60 | 1.0000 | 15.6041 | 28.2880 | 244 | 27.9478 (269) | — |
+| WI/RH f0 | `v1` Linguistic Bigram ref (`K=85`) | 145 | 1.4712 (85/85) | 16.1062 | 25.6047 | 252 | 25.2834 (254) | 16.4906 / 25.7370 |
+| WI/RH f0 | `v1` Handwriting Bigram ref (`K=85`) | 145 | 1.2860 (72/85) | 16.3902 | 25.8125 | 281 | 25.7370 (287) | 16.4595 / 25.8503 |
+| WI/RH f0 | ScaDS.AI `v2` Linguistic Bigram (`K=145`) | 205 | 1.5571 (138/145) | [16.2205](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wi/0/train_20261216192926.json) | **25.2079** | 287 | **25.2079 (287)** | 16.3313 / 25.4346 |
+| WI/RH f0 | **ScaDS.AI `v2` Handwriting Bigram (`K=145`)** | 205 | 1.3670 (110/145) | **[15.8396](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wi/0/train_20261215205323.json)** | 25.7181 | 275 | 25.7181 (275) | 16.2932 / 26.2472 |
+
+### Observations (`v2` Bigram WI fold 0)
+
+- **Handwriting flips WI CER in `v2`:** Whereas `v1` Handwriting Bigram trailed Linguistic Bigram on WI (`16.3902%` vs. `16.1062%`), `v2` Handwriting Bigram (`15.8396%`) **beats `v2` Linguistic Bigram (`16.2205%`) by −0.3809 CER points** and sets the lowest subword CER on OnHW WI fold 0 so far (within `+0.2355` of `B0 Character`).
+- **WER on fixed-vocabulary WI:** Linguistic Bigram keeps a **−0.5102 WER** edge (`25.2079%` vs. `25.7181%`), consistent with its higher compression (`1.5571` vs. `1.3670` c/tok) aiding whole-word memorization on OnHW WI's repeated 500-word vocabulary. Both cut WI WER by `2.57–3.08` points below `B0 Character` (`28.2880%`).
+- **Pending:** Remaining `4` `v2` WI runs (`bpe_*_wi.yaml`, `unigram_*_wi.yaml`).
+
+### Reproducibility identifiers (`v2` Bigram WI runs)
+
+**ScaDS.AI `v2` Handwriting Bigram WI (`handwriting_bigram_v2_wi`, 300/300 epochs):**
+
+- Metrics [train_20261215205323.json](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wi/0/train_20261215205323.json):
+  SHA-256 `dbd9ad027366352710b66e9128f502e059abd6c188115e37c444dcfaf7262ac4`.
+- Config [train_20261215205323.yaml](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wi/0/train_20261215205323.yaml):
+  SHA-256 `cb995a663b2263c7d2e1c1893bb7c147b8208b4da7a117a01096c88116554f02`.
+- Log [train_20261215205323.log](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wi/0/train_20261215205323.log):
+  SHA-256 `9b923b9264afe8670a75a522528af429449179d8169b42e3e74e458df4f9e130`.
+- Predictions `train_preds_20261215205323.json`:
+  SHA-256 `41c75d2039fcc6a46c3e3f885319b01c214e4fe053ff0d56635e54b9cde3b932`.
+- `checkpoints/best_cer.pth` & `best_wer.pth` (ep 275):
+  `3e072e1b19963ac2b0a164b0510bd58c01ff5cf0583542637c93640a3612ddbd`.
+
+**ScaDS.AI `v2` Linguistic Bigram WI (`linguistic_bigram_v2_wi`, 300/300 epochs):**
+
+- Metrics [train_20261216192926.json](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wi/0/train_20261216192926.json):
+  SHA-256 `48bed15db3009c41233c685011a3662749d67557291995c402146a94b266f61a`.
+- Config [train_20261216192926.yaml](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wi/0/train_20261216192926.yaml):
+  SHA-256 `f070a8de46412922e5ef10691c80c647cc01179f191c623bb44ba2ca4cb81110`.
+- Log [train_20261216192926.log](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wi/0/train_20261216192926.log):
+  SHA-256 `78603ddfbbd825cbd08d006f7d8faef981d0ddba91bdc6557e147f4d43eb7267`.
+- Predictions `train_preds_20261216192926.json`:
+  SHA-256 `1014151e5ea794ea6a38c804899b4c5d192de4814625a2312a4d62844c5a2de1`.
+- `checkpoints/best_cer.pth` & `best_wer.pth` (ep 287):
+  `491575f025f04f66bf799f5a3e6ec25c7f65d86f44106489648cc00a9ea0ab70`.
+
+---
+## 2026-12-15 — OnHW fold-0 ScaDS.AI `v2` WD suite complete (Bigram 205, Unigram 117, BPE 205)
+
+Completed the remaining four B0-matched OnHW-Words500 WD/RH fold-0 ScaDS.AI
+`v2` runs (`unigram_handwriting_wd.yaml`, `unigram_linguistic_wd.yaml`,
+`bigram_handwriting_wd.yaml`, `bigram_linguistic_wd.yaml`; `BLConv-B + BiLSTM-B
++ CTC`, raw 13-channel IMU, seed 42, batch size 64, 300 epochs, `PYTHONHASHSEED=42`,
+`MPLBACKEND=Agg`), completing **6/6 WD runs** (`6/12` total `v2` fold-0 suite).
+Every run completed all `300` epochs (`0..299`, zero missing epochs).
+
+**Metric rule:** CER and WER are reported from the **same epoch**, selected by
+lowest validation CER (earliest epoch on a tie). Independently selected best
+WER is listed separately.
+
+| Split | Condition | Classes | Train c/tok (used, len≥3) | CER (%) | WER at best-CER ep (%) | Best-CER ep | Indep. best WER (%) (ep) | Final ep-299 CER / WER (%) |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| WD/RH f0 | B0 Character ref (`cv_workstation/0`) | 60 | 1.0000 (0, 0) | 12.4899 | 35.5639 | 259 | 35.4051 (271) | — |
+| WD/RH f0 | ScaDS.AI `v2` Linguistic Bigram (`K=145`) | 205 | 1.5614 (138/145, 0) | [20.5525](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wd/0/train_20261215183631.json) | 41.7792 | 280 | 41.6998 (287) | 20.6506 / 41.8189 |
+| WD/RH f0 | **ScaDS.AI `v2` Handwriting Bigram (`K=145`)** | 205 | 1.3680 (108/145, 0) | **[18.0566](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wd/0/train_20261215165510.json)** | **40.0318** | 274 | **40.0318 (274)** | 18.1021 / 40.2105 |
+| WD/RH f0 | ScaDS.AI `v2` Linguistic BPE (`K=145`) | 205 | 1.4462 (93/145, 76) | **[17.1171](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wd/0/train_20261214204844.json)** | 41.3820 | 243 | 41.1438 (280) | 17.2573 / 41.3820 |
+| WD/RH f0 | ScaDS.AI `v2` Handwriting BPE (`K=145`) | 205 | 1.4063 (96/145, 81) | [19.0732](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wd/0/train_20261214190143.json) | **40.8261** | 272 | **40.5679 (234)** | 19.2239 / 41.1835 |
+| WD/RH f0 | **ScaDS.AI `v2` Linguistic Unigram (`K=145`)** | 117 | 1.2740 (43/57, 30) | **[15.6448](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wd/0/train_20261215150310.json)** | **38.9396** | 279 | **38.8006 (280)** | 15.7570 / 38.9198 |
+| WD/RH f0 | ScaDS.AI `v2` Handwriting Unigram (`K=145`) | 117 | 1.2228 (42/57, 16) | [16.2127](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wd/0/train_20261215132231.json) | 40.1906 | 289 | 40.1311 (291) | 16.2408 / 40.1906 |
+
+### Observations (`v2` WD suite complete)
+
+- **Bigram WD (`205` classes):** Handwriting Bigram beats Linguistic Bigram
+  decisively on both metrics (**−2.4959 CER / −1.7474 WER**; `18.0566% /
+  40.0318%` vs. `20.5525% / 41.7792%`) and edges out `v1` 145-class Handwriting
+  Bigram (`18.0776% / 40.2899%`). Crucially, `v2` Bigram has `0` pieces longer
+  than 2 characters and did *not* suffer the `v2` BPE CER spike (`18.06%` vs.
+  `19.07%`), supporting the finding that `v2` BPE's `81` multi-character tokens
+  (`len >= 3`) drove its CER penalty (`2.65` edits/wrong word vs. `2.30` in `v1`).
+- **Unigram WD (`117` classes):** Keeping `en, er, ch, de, te, au, ge`
+  improved `v2` Handwriting Unigram by **−1.1989 CER** over `v1` (`17.4116% ->
+  16.2127%`) and narrowed the CER gap against Linguistic Unigram **4×** (`+2.3522`
+  in `v1` → `+0.5679` in `v2`), though Linguistic Unigram still leads
+  (`15.6448% / 38.9396%`).
+- **Pending:** All 6 WI fold-0 runs (`*_wi.yaml`), matched compression/drawn
+  controls on ScaDS.AI WD, and 5-fold CV (folds `1..4`).
+
+### Reproducibility identifiers (`v2` Bigram & Unigram WD runs)
+
+**ScaDS.AI `v2` Handwriting Bigram WD (`handwriting_bigram_v2_wd`, 300/300 epochs):**
+
+- Metrics [train_20261215165510.json](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wd/0/train_20261215165510.json):
+  SHA-256 `6122944a1a4cff8d8a92e41943dfbfb33f33903262e8bac306c6312321e5fc66`.
+- Config [train_20261215165510.yaml](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wd/0/train_20261215165510.yaml):
+  SHA-256 `d60c510913ba2b92384f465c52306401634299c694be850cdd12fd84d57a7a03`.
+- Log [train_20261215165510.log](../../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wd/0/train_20261215165510.log):
+  SHA-256 `0e951485e96f1757a07d23949bb89b61e966e0aab018dea07f8b29db593a03ea`.
+- Predictions `train_preds_20261215165510.json`:
+  SHA-256 `c5c33bf10ba43ea47e355469b4130463b5ea5c62b814c8ac79f7b40f4b013896`.
+- `checkpoints/best_cer.pth` & `best_wer.pth` (ep 274):
+  `e0e06895b6d7c4c7d2d41c5137697c4630538f2e713d911aa0d35f75b2ca8da2`.
+
+**ScaDS.AI `v2` Linguistic Bigram WD (`linguistic_bigram_v2_wd`, 300/300 epochs):**
+
+- Metrics [train_20261215183631.json](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wd/0/train_20261215183631.json):
+  SHA-256 `1636a370067b47f3ffab49bd9dd930b78f74866fc200d641db91f7a8ae0ad13e`.
+- Config [train_20261215183631.yaml](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wd/0/train_20261215183631.yaml):
+  SHA-256 `bbb44359c60525786304f0170c4d8801d3bfebb73ad5542b453e38e037b8e95b`.
+- Log [train_20261215183631.log](../../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wd/0/train_20261215183631.log):
+  SHA-256 `157796ba592300628442723f61554fe2665175000494680b994c052442c96c21`.
+- Predictions `train_preds_20261215183631.json`:
+  SHA-256 `b52484acf869db56e4067d9767aa1da9a7c9b90d09dd56ca742c05c884da96bc`.
+- `checkpoints/best_cer.pth` (ep 280): `0744671d072e26c813422a4fd225ef05bdcb51317a8bac303e2777cecbd87dbd`.
+- `checkpoints/best_wer.pth` (ep 287): `61d8f567bc054e621a1b78da9d02c3d96386d0239ba1dba46d2d0070f92ab78a`.
+
+**ScaDS.AI `v2` Handwriting Unigram WD (`handwriting_unigram_v2_wd`, 300/300 epochs):**
+
+- Metrics [train_20261215132231.json](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wd/0/train_20261215132231.json):
+  SHA-256 `27c4ebd949b59d5758690666e1edf2cdd6aabcd9e118581f5dcfcbc879f37a68`.
+- Config [train_20261215132231.yaml](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wd/0/train_20261215132231.yaml):
+  SHA-256 `bd18ad63a261acbffc376d17c49597d11b50670cd5c68ba239d028e89d37bc26`.
+- Log [train_20261215132231.log](../../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wd/0/train_20261215132231.log):
+  SHA-256 `928dd37a97dce1cb5f2bfdb54ce32482c91ab02c4caa8f2cf1d8af2b689c09c6`.
+- Predictions `train_preds_20261215132231.json`:
+  SHA-256 `d2d0c1da4c0083f8013b0df83d2c8f19fb985f71c2afe59cf22cfabea1193395`.
+- `checkpoints/best_cer.pth` (ep 289): `ec472d6533061d7882cfbff9e3f229c88ac88aa28e2c5061ebf3ee4f993c7609`.
+- `checkpoints/best_wer.pth` (ep 291): `5604bd5d8fbc9005c93d52313b78092f5165d4b2142c7b05235734d3f72c0e37`.
+
+**ScaDS.AI `v2` Linguistic Unigram WD (`linguistic_unigram_v2_wd`, 300/300 epochs):**
+
+- Metrics [train_20261215150310.json](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wd/0/train_20261215150310.json):
+  SHA-256 `36e8125e629780e3fdfab69f3764e7999079b89459ec98af2b7e97fd70ddd635`.
+- Config [train_20261215150310.yaml](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wd/0/train_20261215150310.yaml):
+  SHA-256 `52806ce72a116721afccbeefe6e7cf674c174767050f4d1ca3b54a318b5f33e5`.
+- Log [train_20261215150310.log](../../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wd/0/train_20261215150310.log):
+  SHA-256 `028353286214a17d5fdba329a06d15ee382dc0a9dad98e883044b79493ecd806`.
+- Predictions `train_preds_20261215150310.json`:
+  SHA-256 `1007cabe4baf677fc4be5a5c525458c1b1449ae39e48cf9860c3cb84440d708a`.
+- `checkpoints/best_cer.pth` (ep 279): `b5b69b68f21b5819af5890578df8ab1f44e5856cb6bd0875a6f66e5f368af78c`.
+- `checkpoints/best_wer.pth` (ep 280): `3a9a5f91c65b143a40dfd3481704d635d2e92728021b30e6a97e061ca95dd5c5`.
+
+---
+## 2026-12-14 — OnHW fold-0 ScaDS.AI `v2` 205-class BPE WD results
+
+Completed both B0-matched OnHW-Words500 WD/RH fold-0 ScaDS.AI `v2` 205-class
+BPE runs (`bpe_handwriting_wd.yaml`, `bpe_linguistic_wd.yaml`; `BLConv-B +
+BiLSTM-B + CTC`, raw 13-channel IMU, seed 42, batch size 64, 300 epochs,
+`tokenizer: bpe`, `PYTHONHASHSEED=42`, `MPLBACKEND=Agg`). Both runs completed
+all `300` epochs (`0..299`, zero missing epochs).
+
+**Metric rule:** CER and WER are reported from the **same epoch**, selected by
+lowest validation CER (earliest epoch on a tie). Independently selected best
+WER is listed separately.
+
+| Split | Condition | Classes | Train c/tok (used, len≥3) | CER (%) | WER at best-CER ep (%) | Best-CER ep | Indep. best WER (%) (ep) | Final ep-299 CER / WER (%) |
+| --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- |
+| WD/RH f0 | B0 Character ref (`cv_workstation/0`) | 60 | 1.0000 (0, 0) | 12.4899 | 35.5639 | 259 | 35.4051 (271) | — |
+| WD/RH f0 | `v1` Linguistic BPE ref (`K=85`) | 145 | 1.4213 (73/85, 33) | 17.8427 | 40.8459 | 280 | 40.6871 (282) | 18.0250 / 41.0048 |
+| WD/RH f0 | `v1` Handwriting BPE ref (`K=85`) | 145 | 1.3136 (65/85, 44) | 16.2267 | 40.0318 | 281 | 39.9126 (277) | 16.2898 / 40.0318 |
+| WD/RH f0 | ScaDS.AI `v2` Linguistic BPE (`K=145`) | 205 | 1.4462 (93/145, 76) | **[17.1171](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wd/0/train_20261214204844.json)** | 41.3820 | 243 | 41.1438 (280) | 17.2573 / 41.3820 |
+| WD/RH f0 | **ScaDS.AI `v2` Handwriting BPE (`K=145`)** | 205 | 1.4063 (96/145, 81) | [19.0732](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wd/0/train_20261214190143.json) | **40.8261** | 272 | **40.5679 (234)** | 19.2239 / 41.1835 |
+
+### Observations (`v2` BPE WD fold 0 — mixed result)
+
+- **WER vs. CER split:** At `205` classes with nearly matched compression
+  (`1.4063` vs. `1.4462` c/tok), `ScaDS.AI v2` Handwriting BPE still beats
+  Linguistic BPE on **WER by −0.5559 points** (`40.8261%` vs. `41.3820%`;
+  **−0.5759** on independent best WER, `40.5679%` vs. `41.1438%`), meaning it
+  recognizes more complete unseen German words exactly. However, Linguistic BPE
+  beats Handwriting BPE on **CER by −1.9561 points** (`17.1171%` vs.
+  `19.0732%`).
+- **Comparison with `v1` (`145` classes):** Both `v2` 205-class BPE models
+  underperform `v1` Handwriting BPE (`16.2267% / 40.0318%`) on OnHW WD fold 0,
+  pointing to two candidate mechanisms to test in error analysis: (1) growing
+  the CTC softmax from `145` to `205` classes on OnHW-Words500's limited
+  unseen-word training set (`81` pieces of `len >= 3` in `v2` HW BPE vs. `44`
+  in `v1`), where a single dropped or substituted long subword causes 3–5
+  character edits (spiking CER while only counting one word error), and (2) the
+  `v1` BPE CER gap being partially helped by lower compression (`1.3136` vs.
+  `1.4213`).
+- Single-fold development result only; remaining `10` `v2` fold-0 runs
+  (Unigram, Bigram, and BPE WI) are pending.
+
+### Reproducibility identifiers (completed 300-epoch `v2` BPE WD runs)
+
+**ScaDS.AI `v2` Handwriting BPE WD (`handwriting_bpe_v2_wd`, 300/300 epochs):**
+
+- Metrics [train_20261214190143.json](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wd/0/train_20261214190143.json):
+  SHA-256 `6133b77e975eea1d3237646f167897ab6c3e4575f30c326ed9a60dbeda6024d8`.
+- Config [train_20261214190143.yaml](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wd/0/train_20261214190143.yaml):
+  SHA-256 `6a264a50570c984e81414aae0f23bcb15534c933ff33b889aea7d5a38a09c14b`.
+- Log [train_20261214190143.log](../../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wd/0/train_20261214190143.log):
+  SHA-256 `2f679b5df19d5864af731ba21952e062df32da1b380565a3f6583defb3657a92`.
+- Predictions `train_preds_20261214190143.json`:
+  SHA-256 `e5db41c4126c01f5d656c6cb5dfac94af5f946cd1b677e715f9d114af5ac07b2`.
+- `checkpoints/best_cer.pth` (ep 272): `2464364ed07e42cbde604d8048c8a23e0904194b652c3c59a0af6ddfcea7519e`.
+- `checkpoints/best_wer.pth` (ep 234): `791fb00d5fa324af4563405bfafc0953319129f08d3f4b7792eae8362e8590c0`.
+
+**ScaDS.AI `v2` Linguistic BPE WD (`linguistic_bpe_v2_wd`, 300/300 epochs):**
+
+- Metrics [train_20261214204844.json](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wd/0/train_20261214204844.json):
+  SHA-256 `dd501c88c99423008df139faaf4f5cd300dfb63a7859abd3b0c3177cb9cbed8e`.
+- Config [train_20261214204844.yaml](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wd/0/train_20261214204844.yaml):
+  SHA-256 `447f87f06f9012c6d5fcfe841bd9a63f22e667ac6fcac4fccfe62d8b130254aa`.
+- Log [train_20261214204844.log](../../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wd/0/train_20261214204844.log):
+  SHA-256 `fd8aa1c43eeeeacec40ac4729ddf85cb5fe2c90729e97c010428aecd0c8e8c08`.
+- Predictions `train_preds_20261214204844.json`:
+  SHA-256 `8077baa2202da819f9d457f7016d0a9669130a1e2e6c850cdf093c46bdf464ed`.
+- `checkpoints/best_cer.pth` (ep 243): `758dbc2d0ea98cc4e69e5b69850eb05153f77e75f79c3496a5698eae4e939a51`.
+- `checkpoints/best_wer.pth` (ep 280): `9f32b2d351b4678b1aa06db630a3adc5263c0c7ced7bab5bf7f6e7e695fd6da2`.
+
+---
+## 2026-12-13 — ScaDS.AI-finetuned German DTLR (step 9,000), unseen DHSD validation, and frozen ScaDS.AI v2 tokenizer suite (`K = 145`)
+
+Adapted IAM `checkpoint1799.pth` to modern German prose on a deterministic 80/20
+page-disjoint split of the `4,858` clean ScaDS.AI lines (`3,847` train / `296`
+pages, `1,011` val / `74` pages; `test` empty; `166 -> 167` classes appending
+`ß`; `batch_size = 4`, `800×1333`, `1,000` head + `9,000` network updates on
+Colab T4), validated the best checkpoint (`step 9,000`) on all `200` completely
+unseen DHSD human-labeled images (`2,781` boundaries), extracted
+[scadsai_connectivity_v2.json.gz](../../artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz),
+and froze six matched `v2` OnHW tokenizers (`K = 145`) plus twelve B0-matched
+fold-0 configs under [D028](../DECISIONS.md#d028--upgrade-german-construction-to-scadsai-finetuned-dtlr-v2-evidence-k--145).
+No `v2` OnHW GPU recognition training has been started yet.
+
+### 1. Held-out ScaDS.AI DTLR adaptation (`1,011` lines / `74` unseen pages)
+
+- Saved checkpoint: `/home/artellisys/dtlr-weights/finetuned/ScaDS_AI/scads_pilot_v1/best_model_only.pth` (`180 MB`, SHA-256 `91c7a3d83e10affbdd0048938e7488b6734682fc3a6f0a70f17a6edc0ea47b81`, source `step_009000.pth` SHA-256 `126427ea...`).
+- **Native IAM baseline:** CER `25.7418%`, WER `75.0201%`, `0/610` German special-letter exact matches.
+- **ScaDS.AI-finetuned (step `9,000` best; step `10,000` plateaued at `9.28% / 37.56%`):** CER **`9.1817%`**, WER **`37.4296%`**, lowercase `ä/ö/ü/ß` exact matches **`421/591` (`71.2%`)** (`ä: 176/228`, `ö: 79/109`, `ü: 146/201`, `ß: 20/53`).
+
+### 2. Unseen external DHSD human-join validation (`200` images, `2,781` boundaries)
+
+Output: `DTLR/outputs/dhsd_manual_join_scads_dtlr_validation_20261213/summary.json`.
+
+| Subset (`dominant-core-v3`) | Zero-shot IAM (`v1`) Cov / Acc / κ | **ScaDS.AI-finetuned (`step 9,000`) Cov / Acc / κ** |
+| --- | --- | --- |
+| All exact-aligned (`2,763` clear) | `1,499` (`54.3%`) / `90.39%` / `0.7475` (`0` non-ASCII) | **`1,997` (`72.3%`) / `90.44%` / `0.7357` (`244` non-ASCII)** |
+| ASCII exact-aligned (`2,089` clear) | `1,499` (`71.8%`) / `90.39%` / `0.7475` | **`1,753` (`83.9%`) / `89.79%` / `0.7327`** |
+| Non-ASCII usable (`674` clear) | `598` (`88.7%`) / `91.30%` / `0.7019` | **`642` (`95.2%`) / `91.59%` / `0.7060`** |
+| All clear usable (`2,763` clear) | `2,569` (`93.0%`) / `90.00%` / `0.7311` | **`2,636` (`95.4%`) / `90.06%` / `0.7320`** |
+| Pair ranking (`ascii_exact`, 46 pairs) | `r = 0.7815`, `ρ = 0.7147` (`10/14` top-14) | **`r = 0.8439`, `ρ = 0.7806` (`11/14` top-14)** |
+| Pair ranking (`ascii_all_usable`, 46 pairs) | `r = 0.8788`, MAE `0.0593` (`11/14` top-14) | **`r = 0.8954`, MAE `0.0585` (`11/14` top-14)** |
+
+### 3. Frozen `ScaDS.AI v2` evidence bundle & `K = 145` OnHW tokenizers
+
+- Bundle: [artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz](../../artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz) (`671,884` bytes; compressed SHA-256 `5dc4f8868b9aa5325e279f8bde51aadefc177eafd429286d282d173740b87f3e`; decompressed `dde10bbd...`).
+- Evidence jump (`v1 -> v2`): usable `91.63% -> 95.60%` (`164,514`), exact `63.49% -> 87.34%` (`150,289`, `36.70%` connected), usable-vs-exact bias `+3.64% -> +1.25%`, OnHW-alphabet pairs (`n_exact >= 20`) `397 -> 494` (incl. `0 -> 53` native `ä, ö, ü, ß` pairs).
+- Built six matched tokenizers (`PYTHONHASHSEED=42`, `min_count = 20`, `K = 145`, `exact_rate >= 0.3709`, identical across folds `0..4`, zero OnHW label use; 0 round-trip failures, 0 blanks, 0 OOB across all 5 folds including greedy and DP for Bigram):
+
+| Tokenizer | Classes | Subwords (len≥3) | Special (`ä,ö,ü,ß`) | WI f0 train c/tok (used) | WD f0 train c/tok (used) | `0.json` SHA-256 |
+| --- | ---: | --- | ---: | --- | --- | --- |
+| `handwriting/scadsai_bigram_v2` | 205 | 145 (0) | 14 | 1.3670 (110/145) | 1.3680 (108/145) | `7d2e5a03...` (`0.scores.json`: `de4d447d...`) |
+| `linguistic/scadsai_bigram_v2` | 205 | 145 (0) | 2 | 1.5571 (138/145) | 1.5614 (138/145) | `a2af4bd7...` (`0.scores.json`: `8f3e650d...`) |
+| `handwriting/scadsai_bpe_v2` | 205 | 145 (81) | 3 | 1.4030 (97/145) | 1.4063 (96/145) | `21c66ece...` |
+| `linguistic/scadsai_bpe_v2` | 205 | 145 (76) | 4 | 1.4421 (93/145) | 1.4462 (93/145) | `bbaff6ac...` |
+| `handwriting/scadsai_unigram_v2` | 117 | 57 (16) | 0 | 1.2271 (42/57) | 1.2228 (42/57) | `14748ab4...` |
+| `linguistic/scadsai_unigram_v2` | 117 | 57 (30) | 1 | 1.2716 (43/57) | 1.2740 (43/57) | `dae1e458...` |
+
+- Configs: [configs/thesis/onhw/scadsai_v2_subword_comparison/](../../configs/thesis/onhw/scadsai_v2_subword_comparison/) (12 B0-matched fold-0 YAMLs for Bigram, BPE, Unigram on WI and WD, all passing `load_configured_tokenizer` + `BaseModel` smoke checks).
 
 ---
 ## 2026-12-06 — Zero-shot IAM DTLR validation on 2,781 DHSD human joins and frozen ScaDS.AI German tokenizer suite

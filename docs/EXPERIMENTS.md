@@ -21,7 +21,8 @@ separate IMU recognition datasets:
 | --- | --- | --- | --- | --- | --- | --- |
 | **English** | Main (`D024/D025`) | `IAM` train (`5,694` lines) | IAM DTLR (`dominant-core-v3`, `145` pairs) | `ED` (`2,550` 7-ch IMU sentences, WD & WI) | Char 5-fold done; Subwords fold 0 done | [english_ed.md](experiments/english_ed.md) |
 | **English** | Ablations (`D024/D025`) | `IAM` train (`5,694` lines) | IAM DTLR / text controls | `ED` (`2,550` 7-ch IMU sentences, WD & WI) | Fold 0 done (3 ablations) | [english_ed.md](experiments/english_ed.md) |
-| **German** | Main (`D027`) | `ScaDS.AI` (`4,858` prose lines) | Zero-shot IAM DTLR (`dominant-core-v3`, `85` pairs) | `OnHW-Words500 RH` (`13`-ch IMU words, WD & WI) | B0 Char 5-fold done; 12 subword runs fold 0 done | [german_onhw.md](experiments/german_onhw.md) |
+| **German** | Main `v2` (`D028`) | `ScaDS.AI` (`4,858` prose lines) | German-finetuned DTLR (`step 9,000`, `145` pairs) | `OnHW-Words500 RH` (`13`-ch IMU words, WD & WI) | `12/12` fold-0 runs done | [german_onhw.md](experiments/german_onhw.md) |
+| **German** | Main `v1` (`D027`) | `ScaDS.AI` (`4,858` prose lines) | Zero-shot IAM DTLR (`dominant-core-v3`, `85` pairs) | `OnHW-Words500 RH` (`13`-ch IMU words, WD & WI) | B0 Char 5-fold done; `12/12` fold-0 done | [german_onhw.md](experiments/german_onhw.md) |
 | **German** | Pilot & validation | `DHSD` (`200` images / `2,781` manual joins) & `OnHW` train labels | Human manual joins (`15` pairs) | `OnHW-Words500 RH` (`13`-ch IMU words, WD & WI) | 6-way fold-0 pilot done | [german_onhw.md](experiments/german_onhw.md) |
 | **Historical** | Retired / Superseded | `IAM+READ`, pre-D024 custom `v1`/`v2` | Retired `READ` / pre-D024 trainers | `OnHW-Words500 RH` / `ED` | Preserved for traceability only | [archive.md](experiments/archive.md) |
 
@@ -167,7 +168,26 @@ Detailed log: [2026-10-11 OnHW B0 5-fold](experiments/german_onhw.md#2026-10-11-
 | WI | 4 | [3.1197](../results/thesis/baselines/B0_char_wi_rh_cv_workstation/4/train_20261010230222.json) | 10.0196 | 241 |
 | **WI** | **Mean ± SD (5/5)** | **7.3069 ± 6.1204** | **15.3823 ± 9.1079** | *(Paper: 7.41 / 15.40)* |
 
-#### ScaDS.AI Subword Comparison — Fold 0 (`12/12` runs complete)
+#### ScaDS.AI `v2` Subword Comparison (`D028`, German-finetuned DTLR, `K = 145`) — Fold 0 (`12/12` runs complete)
+
+Configs: [configs/thesis/onhw/scadsai_v2_subword_comparison/](../configs/thesis/onhw/scadsai_v2_subword_comparison/).
+Detailed log: [ScaDS.AI v2 WI complete & 12-run summary](experiments/german_onhw.md#2026-12-17--onhw-fold-0-scadsai-v2-bpe--unigram-wi-results-1212-v2-suite-complete),
+[ScaDS.AI v2 Bigram WI](experiments/german_onhw.md#2026-12-16--onhw-fold-0-scadsai-v2-205-class-bigram-wi-results),
+[ScaDS.AI v2 WD results](experiments/german_onhw.md#2026-12-15--onhw-fold-0-scadsai-v2-wd-suite-complete-bigram-205--unigram-117--bpe-205),
+and [ScaDS.AI v2 build](experiments/german_onhw.md#2026-12-13--scadsai-finetuned-german-dtlr-step-9000-unseen-dhsd-validation-and-frozen-scadsai-v2-tokenizer-suite-k--145).
+
+| Tokenizer | Setting | Classes | Linguistic CER (%) | Linguistic WER (%) | Handwriting CER (%) | Handwriting WER (%) | Delta HW − Ling (CER / WER) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Bigram | WD | 205 | [20.5525](../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wd/0/train_20261215183631.json) | 41.7792 | **[18.0566](../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wd/0/train_20261215165510.json)** | **40.0318** | **−2.4959 / −1.7474** |
+| Bigram | WI | 205 | [16.2205](../results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_wi/0/train_20261216192926.json) | **25.2079** | **[15.8396](../results/thesis/onhw/scadsai_v2/handwriting_bigram_v2_wi/0/train_20261215205323.json)** | 25.7181 | **−0.3809** / +0.5102 |
+| BPE | WD | 205 | **[17.1171](../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wd/0/train_20261214204844.json)** | 41.3820 | [19.0732](../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wd/0/train_20261214190143.json) | **40.8261** | +1.9561 / **−0.5559** |
+| BPE | WI | 205 | **[16.0612](../results/thesis/onhw/scadsai_v2/linguistic_bpe_v2_wi/0/train_20261217014122.json)** | 26.2472 | [16.6499](../results/thesis/onhw/scadsai_v2/handwriting_bpe_v2_wi/0/train_20261216234847.json) | **26.1716** | +0.5887 / **−0.0756** |
+| Unigram | WD | 117 | **[15.6448](../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wd/0/train_20261215150310.json)** | **38.9396** | [16.2127](../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wd/0/train_20261215132231.json) | 40.1906 | +0.5679 / +1.2510 |
+| Unigram | WI | 117 | [16.5911](../results/thesis/onhw/scadsai_v2/linguistic_unigram_v2_wi/0/train_20261217052702.json) | 27.5510 | **[15.8050](../results/thesis/onhw/scadsai_v2/handwriting_unigram_v2_wi/0/train_20261217033406.json)** | **26.1905** | **−0.7861 / −1.3605** |
+
+*Note: All `12/12` `v2` fold-0 runs completed (`300/300` epochs). Across `v2` (`12` runs), Handwriting beats Linguistic on `3/6` CER (Bigram WD/WI, Unigram WI) and `4/6` WER (Bigram WD, BPE WD/WI, Unigram WI), with Unigram WI setting the lowest subword CER on OnHW WI fold 0 (`15.8050%`). Compression-matched/drawn controls on ScaDS.AI `v2` WD and 5-fold CV (folds `1..4`) remain pending.*
+
+#### ScaDS.AI `v1` Subword Comparison (`D027`, Zero-shot IAM DTLR, `K = 85`) — Fold 0 (`12/12` runs complete)
 
 Configs: [configs/thesis/onhw/scadsai_subword_comparison/](../configs/thesis/onhw/scadsai_subword_comparison/).
 Detailed logs: [Bigram](experiments/german_onhw.md#2026-12-07--onhw-fold-0-scadsai-145-class-bigram-results-wi-and-wd-complete),

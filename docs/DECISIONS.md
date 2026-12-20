@@ -494,3 +494,53 @@ the reason no longer valid.
 - Supersedes: the "German dataset undecided" placeholder in D026; READ remains
   retired, and all earlier DHSD manual-pilot records and English IAM -> ED
   records stay unchanged.
+
+## D028 — Upgrade German construction to ScaDS.AI-finetuned DTLR v2 evidence (`K = 145`)
+
+- Status: accepted by the user on 2026-12-13 (extending D027).
+- Context: zero-shot IAM DTLR (`v1`, D027) achieved only 63.49% exact-aligned
+  coverage on ScaDS.AI (`109,252 / 172,077` edges), introduced a `+3.64%`
+  cursive-substitution selection bias (`usable` vs. `exact`), lacked native `ß`,
+  and produced zero exact-aligned umlaut/`ß` pairs (`n_exact >= 20`). Its sparse
+  85-pair pool also caused Handwriting Unigram to collapse to 96 classes and
+  prune core pairs (`en`, `ei`).
+- German DTLR adaptation: finetuned IAM `checkpoint1799.pth` on an 80/20
+  page-disjoint split of the 4,858 clean ScaDS.AI lines (`3,847` train / `296`
+  pages, `1,011` val / `74` pages; `166 -> 167` classes appending `ß`;
+  `batch_size=4`, `800×1333`, `1,000` head + `9,000` network updates on Colab
+  T4; early-stopped at step `9,000` where held-out validation CER plateaued at
+  `9.18%` vs. `25.74%` native IAM, WER `37.43%` vs. `75.02%`, and lowercase
+  `ä/ö/ü/ß` exact matches jumped from `0/591` to `421/591`; `best_model_only.pth`
+  SHA-256 `91c7a3d8...`).
+- Unseen external human validation: before extraction, step `9,000` was
+  evaluated on all 200 completely unseen DHSD human-labeled images (`2,781`
+  manual boundaries, `27` unseen writers). Exact coverage rose from `54.3%` to
+  `72.3%` (`1,499 -> 1,997`, incl. `0 -> 244` non-ASCII exact boundaries),
+  `dominant-core-v3` accuracy stayed `90.44%` exact / `90.06%` all usable
+  (`κ = 0.7320`, `91.59%` non-ASCII usable), and `ascii_exact` pair correlation
+  rose from `r = 0.7815 / ρ = 0.7147` to `r = 0.8439 / ρ = 0.7806` (`r = 0.8954`
+  on `ascii_all_usable`).
+- Frozen v2 evidence export:
+  [artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz](../artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz)
+  (`671,884` bytes, compressed SHA-256 `5dc4f886...`, decompressed `dde10bbd...`).
+  Exact-aligned edges rose `63.49% -> 87.34%` (`150,289 / 172,077`), selection
+  bias dropped 3× (`+3.64% -> +1.25%`), and OnHW-alphabet pairs with
+  `n_exact >= 20` rose `397 -> 494` (including `53` native `ä, ö, ü, ß` pairs).
+- Frozen `v2` German tokenizer construction (`D024/D025` trainers unchanged,
+  zero OnHW label use):
+  - Allowed-pair budget: **`K = 145`** (`min_count = 20`, exact connected rate
+    `>= 0.3709`, matching English IAM's `K = 145` subwords and exceeding
+    ScaDS.AI `v2`'s `36.70%` overall exact connectivity rate; includes `14`
+    native `ä, ö, ü, ß` pairs).
+  - **Bigram (`205` classes):** `60` base OnHW classes + `145` connected bigrams
+    vs. `145` letters-only ScaDS.AI frequency bigrams (`greedy` default, DP
+    scores stored in `<fold>.scores.json`).
+  - **BPE (`205` classes):** `60` base OnHW classes + `145` subwords on both
+    sides (WD compression gap narrows to `1.4063` vs. `1.4462` c/tok).
+  - **Unigram (`117` classes):** Handwriting Unigram with `145` allowed pairs
+    reaches `117` classes (`57` subwords, retaining core `en, er, ch, de, te,
+    au, ge`); Linguistic Unigram is matched to the exact same `117`-class size.
+- Preservation rule: `scadsai_connectivity_v1.json.gz`, all `scadsai_*_v1`
+  tokenizers, `configs/thesis/onhw/scadsai_subword_comparison/`, and all 12
+  completed `results/thesis/onhw/scadsai_v1/` fold-0 runs remain frozen and
+  untouched as the zero-shot IAM DTLR German reference.

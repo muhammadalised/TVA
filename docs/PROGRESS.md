@@ -11,12 +11,45 @@ experimental caveat, frozen parameter, and reproducibility identifier as the
 work occurs. Put detailed evidence in a focused tracked document when needed
 and link it from this log.
 
-## Current status — updated 2026-12-10
+## Current status — updated 2026-12-17
 
-- **Completed German work (unified on `handwriting-tokenizers-v1`):**
-  - 2026-12-10: Completed all **12/12** ScaDS.AI OnHW fold-0 subword runs
-    (Bigram 145, BPE 145, Unigram 96; WI & WD; 300 epochs each, same-checkpoint
-    CER/WER at best-CER epoch):
+- **Active German upgrade (`D028`, `scadsai_connectivity_v2` with native German-finetuned DTLR, `K = 145`):**
+  - 2026-12-17: Completed all **12/12** `ScaDS.AI v2` OnHW fold-0 runs (300
+    epochs each, same-checkpoint at best-CER epoch):
+    - **Bigram (`205` cls):** WD Handwriting **18.0566% / 40.0318%** beats
+      Linguistic 20.5525% / 41.7792% (**−2.50 CER / −1.75 WER**); WI
+      Handwriting **`15.8396%` CER** / `25.7181%` WER beats Linguistic CER
+      (`16.2205%`, **−0.38**), while Linguistic leads WER (`25.2079%`).
+    - **BPE (`205` cls):** Handwriting beats Linguistic on WER on both splits
+      (WD **40.8261%** vs. 41.3820%, **−0.56**; WI **26.1716%** vs. 26.2472%,
+      **−0.08**), while Linguistic leads CER (WD **17.1171%** vs. 19.0732%; WI
+      **16.0612%** vs. 16.6499%).
+    - **Unigram (`117` cls):** WI Handwriting **`15.8050%` / `26.1905%`** beats
+      Linguistic `16.5911% / 27.5510%` (**−0.79 CER / −1.36 WER**, lowest
+      subword CER on OnHW WI fold 0); WD Linguistic `15.6448% / 38.9396%` leads
+      Handwriting `16.2127% / 40.1906%` (`v2` cut HW CER −1.20 pts vs. `v1`).
+    [12-run v2 summary](experiments/german_onhw.md#2026-12-17--onhw-fold-0-scadsai-v2-bpe--unigram-wi-results-1212-v2-suite-complete)
+  - 2026-12-13: Finetuned IAM DTLR (`checkpoint1799.pth`) on an 80/20
+    page-disjoint split of `ScaDS.AI` (`3,847` train / `1,011` val lines, `166 ->
+    167` classes appending `ß`) for 10,000 updates on Colab T4. Best checkpoint
+    at **step `9,000`**: held-out CER `25.74% -> 9.18%`, WER `75.02% -> 37.43%`,
+    lowercase `ä/ö/ü/ß` matches `0/591 -> 421/591` (`71.2%`).
+  - Validated step `9,000` on all `200` completely unseen DHSD human-labeled
+    images (`2,781` boundaries): exact coverage jumped `54.3% -> 72.3%`
+    (`0 -> 244` non-ASCII exact boundaries), `dominant-core-v3` accuracy stayed
+    `90.44%` exact / `90.06%` usable (`κ = 0.7320`), and `ascii_exact` pair
+    correlation rose `r = 0.7815 -> 0.8439` (`r = 0.8954` on `ascii_all_usable`).
+  - Exported and verified [scadsai_connectivity_v2.json.gz](../artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz)
+    (SHA-256 `5dc4f886...`; exact edges `63.49% -> 87.34%`, `494` pairs with
+    `n_exact >= 20` incl. `53` `ä/ö/ü/ß` pairs), froze 6 matched `v2` German
+    tokenizers at **`K = 145`** (Bigram `205`, BPE `205`, Unigram `117`), and
+    wrote 12 B0-matched fold-0 configs in
+    [configs/thesis/onhw/scadsai_v2_subword_comparison/](../configs/thesis/onhw/scadsai_v2_subword_comparison/)
+    under [D028](DECISIONS.md#d028--upgrade-german-construction-to-scadsai-finetuned-dtlr-v2-evidence-k--145).
+- **Completed German `v1` & pilot work (preserved frozen on `handwriting-tokenizers-v1`):**
+  - 2026-12-10: Completed all **12/12** ScaDS.AI `v1` (zero-shot IAM DTLR) OnHW
+    fold-0 subword runs (Bigram 145, BPE 145, Unigram 96; WI & WD; 300 epochs
+    each, same-checkpoint CER/WER at best-CER epoch):
     - **Bigram (145 cls):** WD Handwriting **18.0776% / 40.2899%** beats
       Linguistic 21.3237% / 42.0175% (**−3.25 CER / −1.73 WER**); WI Linguistic
       16.1062% / 25.6047% slightly leads Handwriting 16.3902% / 25.8125%.
@@ -30,15 +63,7 @@ and link it from this log.
       27.10% vs. 16.23% / 27.17%). Diagnostic check shows Hugging Face
       `UnigramTrainer` on pre-cut German text pruned away core connected pairs
       (`en`, `ei`), explaining the drop.
-    [12-run ScaDS.AI overview](experiments/german_onhw.md#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
-  - 2026-12-06: Merged `dhsd-image-evidence` (`177c2cb`), validated zero-shot
-    IAM DTLR + `dominant-core-v3` on 2,781 DHSD human joins (90.0% acc /
-    κ = 0.7311 all usable; 90.39% / κ = 0.7475 exact ASCII; r = 0.8788),
-    exported [scadsai_connectivity_v1.json.gz](../artifacts/evidence/scadsai/scadsai_connectivity_v1.json.gz)
-    (4,858 clean prose lines, 172,077 edges) under [D027](DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence),
-    and froze 6 matched German tokenizers (Bigram 145, BPE 145, Unigram 96) +
-    12 fold-0 configs.
-    [ScaDS.AI validation and build record](experiments/german_onhw.md#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite)
+    [12-run ScaDS.AI v1 overview](experiments/german_onhw.md#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
   - 2026-12-06: Completed all 6 OnHW fold-0 DHSD manual-join 75-class Bigram
     pilot runs (WD: Handwriting 15.1015% / 38.8205% beats both DHSD Linguistic
     15.6308% / 40.8062% and OnHW Linguistic 16.1426% / 39.6346%; WI: lowest
@@ -48,17 +73,128 @@ and link it from this log.
   ED 5-fold character baselines, fold-0 main/compression-matched/drawn bigram
   comparisons (2026-11-03), and the dataset token-distribution notebook
   (2026-11-14).
-- **Current policy:** [D026](DECISIONS.md#d026--language-specific-construction-and-evaluation)
-  and [D027](DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence)
-  govern English `IAM -> ED` and German `ScaDS.AI -> OnHW`. READ is retired.
+- **Current policy:** [D026](DECISIONS.md#d026--language-specific-construction-and-evaluation),
+  [D027](DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence),
+  and [D028](DECISIONS.md#d028--upgrade-german-construction-to-scadsai-finetuned-dtlr-v2-evidence-k--145)
+  govern English `IAM -> ED` and German `ScaDS.AI v2 -> OnHW`. READ is retired.
 - **Open issues:** All subword comparisons on both ED and OnHW are still fold 0
-  only; compression-matched / drawn controls on ScaDS.AI and 5-fold CV (folds
-  `1..4`) on both ED and OnHW remain pending, along with the error/mechanism
-  analysis chapter.
-- **Next research work:** Plan and run a compact **5-fold CV matrix** (folds
-  `1..4`) on core English (`IAM -> ED`) and German (`ScaDS.AI -> OnHW`)
-  comparisons plus a matched compression/drawn control on ScaDS.AI WD, then
-  perform the error/mechanism analysis from saved predictions.
+  only; `ScaDS.AI v2` OnHW fold-0 runs, compression-matched / drawn controls on
+  ScaDS.AI, 5-fold CV (folds `1..4`) on both ED and OnHW, and the
+  error/mechanism analysis chapter remain pending.
+- **Next research work:** Add a matched compression/drawn control on ScaDS.AI
+  `v2` Bigram WD (and optional reversed-evidence control on ED WD fold 0), run
+  a compact **5-fold CV matrix** (folds `1..4`) on core English (`IAM -> ED`)
+  and German (`ScaDS.AI v2 -> OnHW`) comparisons, and perform CPU-only
+  error/mechanism analysis from saved predictions.
+
+## 2026-12-17 — Completed OnHW fold-0 `ScaDS.AI v2` BPE & Unigram WI comparisons (`12/12` `v2` runs complete)
+
+- Completed the final four 300-epoch (`0..299`, zero missing epochs) OnHW WI/RH
+  fold-0 `ScaDS.AI v2` runs (`handwriting_bpe_v2_wi`, `linguistic_bpe_v2_wi`,
+  `handwriting_unigram_v2_wi`, `linguistic_unigram_v2_wi`), finishing all
+  **12/12** `ScaDS.AI v2` fold-0 runs:
+  - **Unigram WI (`117` cls, `K=145`):** Handwriting **`15.8050%` CER / `26.1905%`
+    WER** (ep 256; same ep for best WER) beats Linguistic `16.5911% / 27.5510%`
+    (ep 221) by **−0.7861 CER / −1.3605 WER**, setting the lowest subword CER
+    on OnHW WI fold 0 across the thesis.
+  - **BPE WI (`205` cls, `K=145`):** Linguistic **`16.0612%` CER** / `26.2472%`
+    WER (ep 287) vs. Handwriting `16.6499%` CER / **`26.1716%` WER** (ep 285):
+    Linguistic leads CER by `−0.5887`, while Handwriting leads WER by `−0.0756`.
+- Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
+  predictions, and checkpoints.
+  [Detailed log](experiments/german_onhw.md#2026-12-17--onhw-fold-0-scadsai-v2-bpe--unigram-wi-results-1212-v2-suite-complete)
+
+## 2026-12-16 — Completed OnHW fold-0 `ScaDS.AI v2` 205-class Bigram WI comparison (`8/12` `v2` runs complete)
+
+- Completed both 300-epoch (`0..299`, zero missing epochs) OnHW WI/RH fold-0
+  `ScaDS.AI v2` 205-class Bigram runs (`handwriting_bigram_v2_wi`,
+  `linguistic_bigram_v2_wi`):
+  - **ScaDS.AI `v2` Handwriting Bigram WI (`205` cls, `1.3670` c/tok):**
+    **`15.8396%` CER** / `25.7181%` WER (ep 275; same ep for best WER; final
+    ep-299 `16.2932% / 26.2472%`). Sets the lowest subword CER on OnHW WI fold 0
+    so far and flips `v1` Bigram WI (`16.3902% -> 15.8396%`), beating `v2`
+    Linguistic Bigram by **−0.3809 CER pts**.
+  - **ScaDS.AI `v2` Linguistic Bigram WI (`205` cls, `1.5571` c/tok):**
+    `16.2205%` CER / **`25.2079%` WER** (ep 287; same ep for best WER; final
+    ep-299 `16.3313% / 25.4346%`), keeping a −0.5102 WER lead over Handwriting.
+    Both improve WI WER over `B0 Character` (`28.2880%`) by `2.57–3.08` points.
+- Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
+  predictions, and checkpoints.
+  [Detailed log](experiments/german_onhw.md#2026-12-16--onhw-fold-0-scadsai-v2-205-class-bigram-wi-results)
+
+## 2026-12-15 — Completed OnHW fold-0 `ScaDS.AI v2` Unigram & Bigram WD comparisons (`6/6` WD complete)
+
+- Completed the remaining four 300-epoch (`0..299`, zero missing epochs) OnHW
+  WD/RH fold-0 `ScaDS.AI v2` runs (`handwriting_unigram_v2_wd`,
+  `linguistic_unigram_v2_wd`, `handwriting_bigram_v2_wd`,
+  `linguistic_bigram_v2_wd`):
+  - **Bigram WD (`205` cls, `K=145`):** Handwriting **18.0566% CER / 40.0318%
+    WER** (ep 274) beats Linguistic 20.5525% / 41.7792% (ep 280; indep. best WER
+    41.6998% ep 287) by **−2.4959 CER / −1.7474 WER**, and slightly improves
+    over `v1` 145-class Handwriting Bigram (`18.0776% / 40.2899%`).
+  - **Unigram WD (`117` cls, `K=145`):** Handwriting 16.2127% CER / 40.1906%
+    WER (ep 289; indep. best WER 40.1311% ep 291) vs. Linguistic **15.6448% CER
+    / 38.9396% WER** (ep 279; indep. best WER 38.8006% ep 280). Keeping core
+    German pairs (`en, er, ch, de, te, au, ge`) cut Handwriting Unigram's CER
+    by **−1.1989 pts** vs. `v1` (`17.4116% -> 16.2127%`) and shrank the CER gap
+    to Linguistic 4× (`+2.35 -> +0.57`).
+- **Diagnostic takeaway across all 6 `v2` WD runs:** `v2` Bigram (`205` cls, `0`
+  pieces `len >= 3`) stayed at `18.06% / 40.03%`, whereas `v2` BPE (`205` cls,
+  `81` pieces `len >= 3`) degraded to `19.07% / 40.83%`, confirming that long
+  multi-character CTC tokens drive `v2` BPE's CER penalty on unseen OnHW words.
+- Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
+  predictions, and checkpoints.
+  [Detailed log](experiments/german_onhw.md#2026-12-15--onhw-fold-0-scadsai-v2-wd-suite-complete-bigram-205--unigram-117--bpe-205)
+
+## 2026-12-14 — Completed OnHW fold-0 `ScaDS.AI v2` 205-class BPE WD comparison (`2/12` `v2` runs complete)
+
+- Completed both 300-epoch (`0..299`, zero missing epochs) OnHW WD/RH fold-0
+  `ScaDS.AI v2` 205-class BPE runs (`handwriting_bpe_v2_wd`,
+  `linguistic_bpe_v2_wd`):
+  - **ScaDS.AI `v2` Handwriting BPE WD (`205` cls, `1.4063` c/tok, `81` len≥3):**
+    `19.0732%` CER / **`40.8261%` WER** (ep 272; indep. best WER **`40.5679%`**
+    ep 234; final ep-299 `19.2239% / 41.1835%`).
+  - **ScaDS.AI `v2` Linguistic BPE WD (`205` cls, `1.4462` c/tok, `76` len≥3):**
+    **`17.1171%` CER** / `41.3820%` WER (ep 243; indep. best WER `41.1438%` ep
+    280; final ep-299 `17.2573% / 41.3820%`).
+- **Takeaway (mixed single-fold result):** Handwriting still beats Linguistic on
+  unseen-word **WER** by **−0.56 pts** (`−0.58` indep. best WER), while
+  Linguistic beats Handwriting on **CER** by **−1.96 pts**. Both 205-class runs
+  trail `v1` 145-class Handwriting BPE (`16.23% / 40.03%`), pointing to CTC
+  softmax size and multi-character BPE substitution penalties on OnHW WD.
+- Verified all 300 epochs and SHA-256 hashes of metrics, configs, logs,
+  predictions, and checkpoints.
+  [Detailed log](experiments/german_onhw.md#2026-12-14--onhw-fold-0-scadsai-v2-205-class-bpe-wd-results)
+
+## 2026-12-13 — Finetuned native German DTLR on ScaDS.AI, validated on unseen DHSD joins, and froze `ScaDS.AI v2` (`K = 145`) tokenizers
+
+- **German DTLR finetuning (Colab T4, `DTLR/training/scads/`):** Finetuned IAM
+  `checkpoint1799.pth` on a deterministic 80/20 page-disjoint split of the
+  `4,858` clean ScaDS.AI prose lines (`3,847` train / `296` pages; `1,011` val /
+  `74` pages; `test` empty so all 200 DHSD manual-join images stay unseen;
+  `166 -> 167` classes appending `ß`). Best checkpoint at **step `9,000`**
+  (`best_model_only.pth` SHA-256 `91c7a3d8...`): held-out ScaDS.AI CER dropped
+  from **`25.74%` → `9.18%`**, WER **`75.02%` → `37.43%`**, and lowercase
+  `ä/ö/ü/ß` exact matches rose from **`0/591` → `421/591` (`71.2%`)**
+  (`ä: 176/228`, `ö: 79/109`, `ü: 146/201`, `ß: 20/53`); step `10,000` plateaued
+  at `9.28%` CER / `37.56%` WER.
+- **Unseen external DHSD human-join validation (`200` images, `2,781` manual
+  boundaries, `27` unseen writers):** Exact-aligned coverage jumped **`54.3%` →
+  `72.3%`** (`1,499 -> 1,997`, incl. **`0 -> 244`** non-ASCII `ä, ö, ü, ß` exact
+  boundaries) with zero box-geometry degradation (`90.44%` exact accuracy,
+  `90.06%` / `κ = 0.7320` all usable, `91.59%` non-ASCII usable), and
+  `ascii_exact` pair correlation rose from `r = 0.7815 / ρ = 0.7147` to
+  **`r = 0.8439 / ρ = 0.7806`** (`r = 0.8954` on `ascii_all_usable`).
+- **Frozen `v2` German evidence & tokenizers ([D028](DECISIONS.md#d028--upgrade-german-construction-to-scadsai-finetuned-dtlr-v2-evidence-k--145)):**
+  Exported and verified [artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz](../artifacts/evidence/scadsai/scadsai_connectivity_v2.json.gz)
+  (`671,884` bytes, SHA-256 `5dc4f886...`): exact edges jumped `63.49% ->
+  87.34%` (`150,289 / 172,077`), usable-vs-exact bias dropped 3× (`+3.64% ->
+  +1.25%`), and OnHW-alphabet pairs (`n_exact >= 20`) rose `397 -> 494` (incl.
+  `53` native `ä, ö, ü, ß` pairs). Froze 6 matched `v2` OnHW tokenizers at
+  `K = 145` (`exact_rate >= 0.3709`: Bigram `205`, BPE `205`, Unigram `117`;
+  0 round-trip failures, 0 blanks, 0 OOB across all 5 folds) and 12 B0-matched
+  fold-0 configs in [configs/thesis/onhw/scadsai_v2_subword_comparison/](../configs/thesis/onhw/scadsai_v2_subword_comparison/).
+  [Detailed v2 build record](experiments/german_onhw.md#2026-12-13--scadsai-finetuned-german-dtlr-step-9000-unseen-dhsd-validation-and-frozen-scadsai-v2-tokenizer-suite-k--145)
 
 ## 2026-12-12 — Reorganized experiment logs by language, dataset, and experiment role
 

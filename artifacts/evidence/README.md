@@ -33,9 +33,44 @@ TVA training does not need a DTLR checkout or raw IAM image files. The
 linguistic tokenizers read the IAM labels and selection inputs declared in the
 ED notebook (`tva/dataset/iam.py`).
 
-## German connectivity evidence (D026 / D027)
+## German connectivity evidence (D026 / D027 / D028)
 
-### ScaDS.AI automatic DTLR evidence (`scadsai/scadsai_connectivity_v1.json.gz`)
+### ScaDS.AI v2 German-finetuned DTLR evidence (`scadsai/scadsai_connectivity_v2.json.gz`, D028)
+
+`scadsai/scadsai_connectivity_v2.json.gz` upgrades the German construction
+bundle to a native German-finetuned DTLR detector (IAM `checkpoint1799.pth`
+finetuned for 9,000 updates on an 80/20 page-disjoint split of the 4,858 clean
+ScaDS.AI lines, `166 -> 167` classes appending `ß`; held-out CER `25.74% ->
+9.18%`, WER `75.02% -> 37.43%`, lowercase `ä/ö/ü/ß` matches `0/591 -> 421/591`;
+`best_model_only.pth` SHA-256 `91c7a3d8...`). Before extraction, it was
+validated on all 200 completely unseen DHSD human-labeled images (2,781 manual
+boundaries, 27 unseen writers): exact coverage jumped `54.3% -> 72.3%`
+(`1,499 -> 1,997`, incl. `0 -> 244` non-ASCII exact boundaries), accuracy
+stayed `90.44%` exact / `90.06%` all usable (`κ = 0.7320`), and `ascii_exact`
+pair correlation rose from `r = 0.7815 / ρ = 0.7147` to `r = 0.8439 / ρ =
+0.7806` (`r = 0.8954` on `ascii_all_usable`).
+
+Extracted across the identical 4,858 clean ScaDS.AI lines (370 pages, 172,077
+edges): 164,514 usable (95.60%, 37.22% connected), 150,289 exact-aligned usable
+(87.34%, 36.70% connected), and 494 OnHW-alphabet pairs with
+`n_exact_alignment >= 20` (including 53 native `ä, ö, ü, ß` pairs). No OnHW
+labels, images, or sensor recordings enter its export.
+
+The file is 671,884 bytes. Compressed SHA-256:
+`5dc4f8868b9aa5325e279f8bde51aadefc177eafd429286d282d173740b87f3e`.
+Decompressed SHA-256:
+`dde10bbd9802d194e8105456f75d481e9d727e906da7016ee6f0c86978631486`.
+
+DTLR regenerates this evidence via:
+
+```bash
+python poc/scripts/extract_scads_evidence.py \
+  --checkpoint /home/artellisys/dtlr-weights/finetuned/ScaDS_AI/scads_pilot_v1/best_model_only.pth \
+  --output-dir /home/artellisys/dtlr-output/scadsai-v02-german-dtlr \
+  --bundle-name scadsai_connectivity_v2.json.gz
+```
+
+### ScaDS.AI v1 zero-shot IAM DTLR evidence (`scadsai/scadsai_connectivity_v1.json.gz`, D027)
 
 `scadsai/scadsai_connectivity_v1.json.gz` is the compact DTLR export for the
 German construction track (`ScaDS.AI -> OnHW-Words500`), in the same
