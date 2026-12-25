@@ -11,8 +11,48 @@ experimental caveat, frozen parameter, and reproducibility identifier as the
 work occurs. Put detailed evidence in a focused tracked document when needed
 and link it from this log.
 
-## Current status — updated 2026-12-17
+## Current status — updated 2026-12-25
 
+- **5-fold CV on NHR@FAU `tinyx` (`TinyGPU`, fresh folds `0..4`, `ED = batch 32` / `OnHW = batch 64`, `160/160` folds verified):**
+  - 2026-12-25: Completed, synced, and locally verified **30/30** English `ED`
+    **size- and compression-matched** drawn-bigram control folds
+    (`bigram_drawn/draw{0,1,2}`, WD & WI, `224` cls, `1.3346–1.3355` IAM
+    chars/token vs. HW `1.3353`; `1939886`–`1939891`, `300/300` epochs).
+    **`HW Bigram v3` beats all 3/3 drawn controls on both WD and WI, on both
+    mean CER and mean WER**:
+    - **WD:** HW `24.49%` / `64.85%` vs. 3-draw avg `26.53%` / `67.30%`
+      (**−2.04 pp CER, 5/5 folds; −2.45 pp WER, 4/5 folds**; pooled **15/15
+      CER**, 12/15 WER).
+    - **WI:** HW `16.78%` / `45.67%` vs. 3-draw avg `17.56%` / `46.74%`
+      (**−0.78 pp CER, 5/5 folds; −1.07 pp WER, 5/5 folds**; pooled **13/15
+      CER**, 12/15 WER).
+    [Drawn-bigram 5-fold control record](experiments/english_ed.md#2026-12-25--ed-5-fold-cv-size--and-compression-matched-drawn-bigram-control-3030-verified)
+  - 2026-12-22: Completed, synced, and locally verified **60/60** German
+    `ScaDS.AI v2` OnHW 5-fold runs (`300/300` epochs, all `sacct` `COMPLETED`
+    `0:0`, same-ckpt @ best-CER, population SD):
+    - **WI (unseen writers):** Handwriting beats Linguistic on mean CER in all
+      **3/3 subword families** (Bigram `7.6454%` vs `7.7172%`; BPE `7.8560%` vs
+      `8.0095%`; **Unigram `7.5809%` vs `7.8324%`**, lowest subword WI CER).
+      All 6/6 beat `B0` Character (`15.3823%`) on WI WER (Ling Bigram lowest at
+      `13.7673%`).
+    - **WD (seen writers):** Vocab size tracks error (`60` cls `14.74%` < `117`
+      cls `18.01–18.18%` < `205` cls `20.27–24.68%`); HW leads sharply on Bigram
+      (**−2.26 pp CER, 5/5 folds**), while Ling leads on BPE (`−2.17 pp, 5/5`)
+      and Unigram (`−0.17 pp`).
+    [60-fold German scoreboard](experiments/german_onhw.md#2026-12-22--onhw-5-fold-cv-scadsai-v2-117-class-unigram-wd--wi-complete-6060-v2-folds-verified)
+  - 2026-12-22: Completed, synced, and locally verified **ALL 70/70** English
+    `IAM -> ED` subword 5-fold runs (`batch 32`, `224` cls, `sacct` `COMPLETED`
+    `0:0`, `300/300` epochs, `01:02–01:15`/fold):
+    - **Matched D024 comparisons:** Handwriting beats `letters_only=True`
+      Linguistic on mean CER in **all 6/6 comparisons** (WD: Bigram `24.49%` vs.
+      `30.53%`, BPE `25.30%` vs. `28.61%`, **Unigram `23.68%` vs. `29.47%`**;
+      WI: Bigram `16.78%` vs. `19.33%`, BPE `17.30%` vs. `17.92%`, **Unigram
+      `15.73%` vs. `17.60%`**) and on WER in **5/6 comparisons** (Ling BPE WI
+      `45.93%` vs. `46.38%`). All 224-class subwords still trail the 79-class
+      Character baseline (`15.99%` WD / `13.17%` WI).
+    - **All 130/130 planned subword 5-fold CV runs (`60` German `ScaDS.AI v2` +
+      `70` English `ED`) are now complete and verified locally.**
+    [70-fold ED scoreboard](experiments/english_ed.md#2026-12-22--ed-5-fold-cv-complete-7070-subword-folds-verified-complete-scoreboard)
 - **Active German upgrade (`D028`, `scadsai_connectivity_v2` with native German-finetuned DTLR, `K = 145`):**
   - 2026-12-17: Completed all **12/12** `ScaDS.AI v2` OnHW fold-0 runs (300
     epochs each, same-checkpoint at best-CER epoch):
@@ -77,15 +117,116 @@ and link it from this log.
   [D027](DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence),
   and [D028](DECISIONS.md#d028--upgrade-german-construction-to-scadsai-finetuned-dtlr-v2-evidence-k--145)
   govern English `IAM -> ED` and German `ScaDS.AI v2 -> OnHW`. READ is retired.
-- **Open issues:** All subword comparisons on both ED and OnHW are still fold 0
-  only; `ScaDS.AI v2` OnHW fold-0 runs, compression-matched / drawn controls on
-  ScaDS.AI, 5-fold CV (folds `1..4`) on both ED and OnHW, and the
-  error/mechanism analysis chapter remain pending.
-- **Next research work:** Add a matched compression/drawn control on ScaDS.AI
-  `v2` Bigram WD (and optional reversed-evidence control on ED WD fold 0), run
-  a compact **5-fold CV matrix** (folds `1..4`) on core English (`IAM -> ED`)
-  and German (`ScaDS.AI v2 -> OnHW`) comparisons, and perform CPU-only
-  error/mechanism analysis from saved predictions.
+- **Open issues:** Optional matched/drawn 5-fold control on German
+  `ScaDS.AI v2` Bigram WD (and/or ED compression-matched `*_matched*`), formal
+  statistical testing across folds/draws, and the CPU-only error/mechanism
+  analysis chapter remain pending.
+- **Next research work:** Commit/push the updated docs when requested, run
+  CPU-only error/mechanism analysis on the **160 verified 5-fold CV runs**, and
+  decide whether to add a size- and compression-matched drawn-bigram control on
+  German `ScaDS.AI v2` (`OnHW` WD & WI).
+
+## 2026-12-25 — Completed & verified 30/30 English `ED` drawn-bigram 5-fold controls (`160/160` total folds)
+
+- Synced and locally verified all 30 folds of
+  `linguistic_bigram_drawn{0,1,2}_{wd,wi}_cv_tinyx/` (`1939886`–`1939891`,
+  `COMPLETED` `0:0`, `300/300` consecutive epochs, exact `size_batch: 32` YAML,
+  `checkpoints/{best_cer,best_wer,latest}.pth`, `0` numbered `.pth`).
+  Retained note of initial failed submission (`1936397`–`1936402`,
+  `idx_fold: 0` instead of `-1`, `7–15s`).
+- With **both** vocabulary size (`224` cls) and IAM compression (`~1.335`
+  chars/token) matched, `HW Bigram v3` beats **all 3/3 draws** on both splits
+  and both metrics (vs. per-fold 3-draw avg: **10/10 folds CER**, **9/10 folds
+  WER**; pooled **28/30 CER**, **24/30 WER**).
+- Full tables & SHA-256 prefixes in
+  [docs/experiments/english_ed.md](experiments/english_ed.md#2026-12-25--ed-5-fold-cv-size--and-compression-matched-drawn-bigram-control-3030-verified).
+  Windows `C:` free space: **`131.00 GB`**.
+
+## 2026-12-22 — Completed & verified all 70/70 English `ED` 5-fold CV folds (130/130 total subword folds done)
+
+- Synced and locally verified the remaining **50/50** English `ED` folds
+  (`1935995`–`1935996`, `1936033`–`1936040`; `300/300` consecutive epochs,
+  exact protocol YAML `size_batch: 32`, `seed: 42`, `lr: 0.001`, `224`-class
+  tokenizers identical across folds `0..4`, `checkpoints/{best_cer,best_wer,latest}.pth`).
+- Across all matched D024 pairs (`same-checkpoint @ best-CER`, `ddof=0`),
+  Handwriting beats `letters_only=True` Linguistic on mean CER in **6/6 pairs**
+  (`−6.04`, `−3.31`, `−5.79` pp WD; `−2.54`, `−0.62`, `−1.87` pp WI) and on
+  mean WER in **5/6 pairs**. Note compression-rate confound caveat from fold-0
+  controls before making causal claims about connectivity alone.
+- Reclaimed **`+83 GB`** on Windows `C:` (`ext4.vhdx` `184.59 → 116.59 GB`,
+  now `134.38 GB` free after syncing the final 50 folds) by removing `1,236`
+  intermediate `[0-9]*.pth` snapshots (`54.71 GB`) from 103 completed 300-epoch
+  runs (preserving all `best_cer`/`best_wer`/`latest.pth`) plus WSL/Windows
+  `pip`/Conda caches.
+- Full tables & SHA-256 prefixes in
+  [docs/experiments/english_ed.md](experiments/english_ed.md#2026-12-22--ed-5-fold-cv-complete-7070-subword-folds-verified-complete-scoreboard).
+
+## 2026-12-22 — Synced & verified 20/20 English `ED` Bigram 5-fold CV folds (`tinyx`)
+
+- Synced `results/thesis/ed/{handwriting_bigram_v3,tva_original}_{wd,wi}_cv_tinyx/`
+  (20 folds, excluding intermediate numbered `.pth` checkpoints) and verified
+  locally: `300/300` consecutive epochs (`0..299`), `size_batch: 32`,
+  `seed: 42`, `lr: 0.001`, configs, logs, metrics, predictions, and
+  `checkpoints/{best_cer,best_wer,latest}.pth`.
+- Same-checkpoint @ best-CER means (`ddof=0`): WD HW `24.4885% ± 0.7088%` /
+  `64.8466% ± 0.9937%` vs. `tva_original` (`letters_only=False`) `35.3218% ±
+  1.1380%` / `80.3433% ± 1.7091%`; WI HW `16.7846% ± 2.0619%` / `45.6653% ±
+  2.9818%` vs. `tva_original` `22.1050% ± 2.6316%` / `54.5744% ± 3.6913%`.
+- Recorded D024 caveat and SHA-256 prefixes in
+  [docs/experiments/english_ed.md](experiments/english_ed.md#2026-12-22--ed-5-fold-cv-224-class-bigram-wd--wi-verified-handwriting-v3-vs-tva-original).
+  Next: submit the remaining 50 ED subword folds (`bigram_linguistic_letters`,
+  BPE, Unigram).
+
+## 2026-12-22 — Completed & verified all 60/60 German `ScaDS.AI v2` 5-fold CV folds (+ 20 ED Bigram folds done on `tinyx`)
+
+- Synced and verified all 20/20 `ScaDS.AI v2` 117-class Unigram folds locally
+  (`1935308–1935311`, all `COMPLETED` `0:0`, `300/300` consecutive epochs,
+  configs, logs, predictions, `best_cer.pth` / `best_wer.pth` / `latest.pth`),
+  completing all **60/60** German `ScaDS.AI v2` 5-fold CV runs:
+  - **Unigram WD:** Ling `18.0091% ± 3.9557%` / `48.0996% ± 6.5225%` vs. HW
+    `18.1757% ± 4.1260%` / `49.2227% ± 7.4757%`.
+  - **Unigram WI:** HW **`7.5809% ± 6.3572%`** / **`14.7495% ± 8.7578%`** vs.
+    Ling `7.8324% ± 6.7244%` / `14.8938% ± 9.3469%` (**−0.2515 pp CER**, lowest
+    subword WI CER across the German suite).
+  [Full 60-fold scoreboard & Unigram checksums](experiments/german_onhw.md#2026-12-22--onhw-5-fold-cv-scadsai-v2-117-class-unigram-wd--wi-complete-6060-v2-folds-verified)
+- English `ED` `handwriting_bigram_v3` (`1935640,1935642`) and `tva_original`
+  (`1935641,1935643`, `letters_only=False`) completed on `tinyx` (20/20 `0:0`,
+  `01:02–01:13`/fold); local `rsync`/verification and matched D024
+  `letters_only=True` Bigram + BPE + Unigram remain pending.
+
+## 2026-12-21 — Completed & verified OnHW `ScaDS.AI v2` BPE 5-fold CV (WD & WI, 20 folds on `tinyx`)
+
+- Closed Slurm `sacct` verification for WI Bigram (`1929744,1929745`, all
+  `COMPLETED`, `0:0`) and all 4 BPE arrays (`1930666–1930669`, all `COMPLETED`,
+  `0:0`, `01:36:27`–`01:56:23`).
+- Synced and verified all 20/20 BPE folds locally (`300/300` consecutive epochs,
+  configs, logs, predictions, `best_cer.pth` / `best_wer.pth` / `latest.pth`):
+  - **WD:** Ling **`20.2716% ± 4.7194%` / `51.2628% ± 7.8918%`** vs. HW
+    `22.4456% ± 5.3944%` / `52.8349% ± 8.5091%` (**−2.1740 pp CER, 5/5 folds**).
+  - **WI:** HW **`7.8560% ± 6.4869%` / `14.8364% ± 8.8943%`** vs. Ling
+    `8.0095% ± 6.5574%` / `14.9991% ± 8.8213%` (**−0.1535 pp CER / −0.1627 pp
+    WER, 3/5 folds**, flipping the fold-0 ordering).
+- Submitted the final 4 `ScaDS.AI v2` Unigram job arrays (WD & WI, 20 folds) on
+  `tinyx`.
+  [Full per-fold table & checksums](experiments/german_onhw.md#2026-12-21--onhw-5-fold-cv-scadsai-v2-205-class-bpe-wd--wi-complete-tinyx)
+
+## 2026-12-21 — Completed & verified OnHW `ScaDS.AI v2` Bigram 5-fold CV (WD & WI, 20 folds on `tinyx`)
+
+- Set up NHR@FAU `tinyx` (`TinyGPU`, `tva-thesis` env in `$WORK`, GitLab
+  read-only deploy key on `handwriting-tokenizers-v1` at `409e0a2`, datasets
+  uploaded) and ran fresh `0..4` folds (`size_batch: 64`, `num_worker: 8`,
+  `seed: 42`, `lr: 0.001`, 300 epochs, `run_cv_fold.sbatch`).
+- Synced and verified all 20/20 folds locally (`300/300` consecutive epochs,
+  configs, logs, predictions, `best_cer.pth` / `best_wer.pth` / `latest.pth`):
+  - **WD:** HW **`22.4177% ± 4.8169%` / `52.5725% ± 8.2469%`** vs. Ling
+    `24.6800% ± 5.9041%` / `53.9137% ± 8.9603%` (**−2.2623 pp CER, 5/5 folds**;
+    **−1.3412 pp WER, 4/5 folds**).
+  - **WI:** HW **`7.6454% ± 6.3434%`** / `14.0448% ± 8.4438%` vs. Ling
+    `7.7172% ± 6.2405%` / **`13.7673% ± 8.3134%`** (**−0.0718 pp CER, 4/5
+    folds**; **+0.2775 pp WER**).
+- Queued 4 `ScaDS.AI v2` BPE job arrays (WD & WI, HW & Ling, 20 folds) on
+  `tinyx`.
+  [Full per-fold table & checksums](experiments/german_onhw.md#2026-12-21--onhw-5-fold-cv-scadsai-v2-205-class-bigram-wd--wi-complete-tinyx)
 
 ## 2026-12-17 — Completed OnHW fold-0 `ScaDS.AI v2` BPE & Unigram WI comparisons (`12/12` `v2` runs complete)
 
