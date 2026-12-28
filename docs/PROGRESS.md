@@ -11,9 +11,24 @@ experimental caveat, frozen parameter, and reproducibility identifier as the
 work occurs. Put detailed evidence in a focused tracked document when needed
 and link it from this log.
 
-## Current status — updated 2026-12-25
+## Current status — updated 2026-12-27
 
-- **5-fold CV on NHR@FAU `tinyx` (`TinyGPU`, fresh folds `0..4`, `ED = batch 32` / `OnHW = batch 64`, `160/160` folds verified):**
+- **5-fold CV on NHR@FAU `tinyx` (`TinyGPU`, fresh folds `0..4`, `ED = batch 32` / `OnHW = batch 64`, `190/190` subword folds verified):**
+  - 2026-12-26: Built, froze, ran, synced, and locally verified **30/30** German
+    `ScaDS.AI v2` **size- and compression-matched** drawn-bigram control folds
+    (`scadsai_bigram_v2_drawn/draw{0,1,2}`, WD & WI, `205` cls, `1.3703–1.3705`
+    ScaDS.AI / `1.3464–1.3637` OnHW `c/tok` vs. HW `1.3700` / `1.3669`;
+    `1952561`–`1952566`, `300/300` epochs). **Negative / confound-explained
+    finding:**
+    - **WD:** Matching compression eliminates the `−2.26 pp` German Bigram WD
+      CER gap (`HW` `22.42%` / `52.57%` vs. 3-draw avg `22.09%` / `52.81%`;
+      `Δ CER = +0.32 pp`, `2/5` folds; `Δ WER = −0.24 pp`, `3/5` folds).
+    - **WI:** Near-tied (`HW` `7.65%` / `14.04%` vs. 3-draw avg `7.74%` /
+      `14.11%`; `Δ CER = −0.10 pp`, `3/5`; `Δ WER = −0.07 pp`, `2/5`).
+    - Contrasts sharply with English `IAM -> ED` (`−2.04 pp` WD / `−0.78 pp` WI
+      CER, `10/10` folds), showing ink connectivity helps on continuous cursive
+      sentences (`ED`), while compression drove the German isolated-word WD gap.
+    [German drawn-bigram 5-fold control record](experiments/german_onhw.md#2026-12-26--onhw-5-fold-cv-scadsai-v2-size--and-compression-matched-drawn-bigram-control-3030-verified)
   - 2026-12-25: Completed, synced, and locally verified **30/30** English `ED`
     **size- and compression-matched** drawn-bigram control folds
     (`bigram_drawn/draw{0,1,2}`, WD & WI, `224` cls, `1.3346–1.3355` IAM
@@ -117,14 +132,206 @@ and link it from this log.
   [D027](DECISIONS.md#d027--automatic-german-construction-using-validated-scadsai-dtlr-evidence),
   and [D028](DECISIONS.md#d028--upgrade-german-construction-to-scadsai-finetuned-dtlr-v2-evidence-k--145)
   govern English `IAM -> ED` and German `ScaDS.AI v2 -> OnHW`. READ is retired.
-- **Open issues:** Optional matched/drawn 5-fold control on German
-  `ScaDS.AI v2` Bigram WD (and/or ED compression-matched `*_matched*`), formal
-  statistical testing across folds/draws, and the CPU-only error/mechanism
-  analysis chapter remain pending.
-- **Next research work:** Commit/push the updated docs when requested, run
-  CPU-only error/mechanism analysis on the **160 verified 5-fold CV runs**, and
-  decide whether to add a size- and compression-matched drawn-bigram control on
-  German `ScaDS.AI v2` (`OnHW` WD & WI).
+- **CPU-only Step 2 (German `ScaDS.AI v2 -> OnHW`, `100/100` folds) & 210-fold Step 1 refresh complete (2026-12-27):**
+  - Built and executed [analyze_error_mechanisms_onhw.ipynb](../notebooks/analysis/analyze_error_mechanisms_onhw.ipynb)
+    across all **100/100 verified OnHW folds** (`0.00e+00` CER diff; JSON
+    exported to `results/thesis/analysis/step2_onhw_error_mechanisms.json`).
+    Explains why ink connectivity survives compression matching on `ED`
+    (`−2.04 pp` WD / `−0.78 pp` WI) but vanishes on `OnHW` (`+0.32 pp` WD /
+    `−0.10 pp` WI): (1) symmetric `2×2` merge cancellation (`HW-only` `−4.05 pp`
+    WD / `−1.56 pp` WI vs. `Drawn-only` `+5.47 pp` WD / `+1.00 pp` WI) with
+    zero `neither_merge` spillover (`−0.04 pp` WD / `−0.15 pp` WI) on 5.4-char
+    isolated words; (2) weaker German prose connectivity (`HW-only` mean
+    `49.7%` in ScaDS.AI v2 vs. `62.9%` in IAM); (3) lexical memorization on
+    OnHW's 501-word lexicon (`84.8%` WD / `100.0%` WI seen words; Drawn
+    occ-weighted train support `836–949` vs. `790` HW). Also explains `HW BPE
+    v2` WD's `+2.17 pp` loss (`+5.99 pp` on unseen words, `49.72%` vs.
+    `43.73%`; `3+`-edit bursts `16.9%` vs. `14.6%`) and WI subword WER gains
+    over `B0 Character` (concentrated on long `8+`-char words: `17.03% ->
+    10.46–14.70%` WER).
+  - Refreshed [audit_compression_both_languages.ipynb](../notebooks/analysis/audit_compression_both_languages.ipynb)
+    and [analyze_5fold_cv_statistics.ipynb](../notebooks/analysis/analyze_5fold_cv_statistics.ipynb)
+    to include the 30 German drawn-bigram folds (**210/210 verified folds**).
+- **CPU-only Step 2 (English `IAM -> ED`) complete (2026-12-25):** Built and
+  executed [analyze_error_mechanisms_ed.ipynb](../notebooks/analysis/analyze_error_mechanisms_ed.ipynb)
+  across all **110/110 verified ED folds** (`0.00e+00` CER diff vs. recorded
+  metrics; JSON exported to
+  `results/thesis/analysis/step2_ed_error_mechanisms.json`). Key findings:
+  (1) moving from `79`-class Character to `224`-class subwords triples
+  deletions (`2.87% -> 6.73–10.27%` WD) and starves `len=1` single characters
+  (`14.16% -> 21.76–27.92%` WD, `37.82%` on `tva_original`), while `HW Bigram
+  v3` cuts mainly deletions and insertions vs. matched `3-Draw avg`; (2) in
+  the `2×2` merge decomposition vs. `3-Draw avg` (exact same size &
+  compression), `HW-only` physically joined merges (`>=0.50`, mean `62.9%`)
+  deliver **`−6.88 pp` WD (`5/5`) and `−6.87 pp` WI (`5/5`)**, whereas
+  `Drawn-only` unjoined merges (`<0.50`, mean `44.0%`) **backfire on unseen WD
+  sentences (`−3.06 pp`, `5/5` HW wins)** and give Drawn less than half that
+  memorization edge on 98%-seen WI sentences (`+3.22 pp`).
+- **CPU-only Step 1 audits complete (2026-12-25):** Built and executed two
+  reproducible notebooks covering all **160 subword + 20 character = 180
+  verified folds**:
+  - [audit_compression_both_languages.ipynb](../notebooks/analysis/audit_compression_both_languages.ipynb):
+    Exact `chars/token` on both construction (`IAM`, `ScaDS.AI v2`) and
+    evaluation (`ED`, `OnHW`) corpora. **Key HPC decision:** German
+    `ScaDS.AI v2` **Bigram** has a **large compression mismatch** (`1.3700` vs.
+    `1.6139` on ScaDS.AI, `−15.1%`; `1.3669` vs. `1.5572` on OnHW, `−12.2%`),
+    so a German size- and compression-matched **drawn-bigram control** IS
+    needed to isolate connectivity on WD (`−2.26 pp` CER). German **BPE** has
+    almost matched OnHW compression (`1.4029` vs. `1.4422`, `−2.7%`, opposite
+    direction of its `+2.17 pp` WD loss), pointing to `len>=3` token structure
+    (`9.3%` vs. `7.9%` of OnHW tokens) rather than compression.
+  - [analyze_5fold_cv_statistics.ipynb](../notebooks/analysis/analyze_5fold_cv_statistics.ipynb):
+    Full paired fold-by-fold CER/WER tables (`mean`, sample SD `ddof=1`,
+    min/max, win counts, paired `t`, exact Wilcoxon with `n=5` floor `0.0625`
+    and CV non-independence caveats) + JSON export to
+    `results/thesis/analysis/step1_5fold_paired_stats.json`.
+- **Open issues:** Thesis-ready publication figures/tables synthesis (Step 3)
+  and commit/push of the new analysis notebooks and German drawn-bigram
+  artifacts when requested.
+- **Next research work:** Review the completed Step 1–2 notebooks across all
+  **210 verified folds**, generate final thesis figures/tables if desired, and
+  commit/push when requested.
+
+## 2026-12-27 — CPU-only Step 2 (German `ScaDS.AI v2 -> OnHW`, `100` folds) & 210-fold Step 1 refresh
+
+- Created and executed
+  [notebooks/analysis/analyze_error_mechanisms_onhw.ipynb](../notebooks/analysis/analyze_error_mechanisms_onhw.ipynb)
+  (10/10 code cells, 0 errors, `tva` Python 3.11.15 kernel) reading saved
+  `train_preds_*.json` at each fold's best-CER epoch across all **`100/100`
+  verified OnHW folds** (`0.00e+00` CER diff vs. recorded metrics):
+  - **Why ink connectivity vanishes on `OnHW` (`+0.32 pp` WD / `−0.10 pp` WI)
+    after surviving on `ED` (`−2.04 pp` WD / `−0.78 pp` WI):**
+    1. *Symmetric `2×2` merge cancellation & zero alignment spillover:* Against
+       size- and compression-matched `3-Draw avg`, `HW-only` merges still help
+       (`−4.05 pp` WD / `−1.56 pp` WI, `5/5`), **but `Drawn-only` merges help
+       Drawn equally or more** (`+5.47 pp` WD / `+1.00 pp` WI, `0/5` HW wins),
+       and `neither_merge` spillover on 5.4-char isolated words is zero
+       (`−0.04 pp` WD / `−0.15 pp` WI, vs. `−4.13 pp` / `−1.64 pp` on 41.6-char
+       ED sentences).
+    2. *Weaker physical connectivity in modern German prose:* `HW-only` pairs
+       average only `49.7%` connected in `ScaDS.AI v2` (`K=145` cutoff
+       `37.09%`) vs. `62.9%` in cursive English `IAM`.
+    3. *Small 501-word repeated lexicon & training support:* `OnHW WD` has
+       `84.8%` seen validation words (`WI` `100.0%` seen, vs. `0.0%` on `ED
+       WD`); on seen WD words, `HW-only` (`−5.03 pp`) and `Drawn-only`
+       (`+5.97 pp`) cancel out (`Drawn` occ-weighted train count `836–949` vs.
+       `790` `HW`), while unseen WD words are flat (`49.92%` vs. `50.07%` CER).
+  - **Why `HW BPE v2` loses to `Ling BPE v2` on WD (`+2.17 pp` CER):** The gap
+    explodes on unseen WD words (`49.72%` vs. `43.73%`, `+5.99 pp`), with
+    higher miss rates on both `len=2` (`18.76%` vs. `15.22%`) and `len>=3`
+    (`15.10%` vs. `12.36%`) tokens and more `3+`-edit word bursts (`16.9%` vs.
+    `14.6%`).
+  - **Why subwords beat `B0 Character` on WI WER (`13.77–15.00%` vs. `15.38%`)
+    while trailing slightly on WI CER (`7.58–8.01%` vs. `7.31%`):** Subwords
+    cut `1`-edit slips (`6.2% -> 3.8–5.1%`)—driven primarily by long `8+`-char
+    words (`17.03% -> 10.46–14.70%` WER)—while wrong subword predictions incur
+    slightly more edits per wrong word (`2.33–2.61` vs. `2.16` B0). On WI
+    German special characters (`ä, ö, ü, Ä, Ö, Ü, ß`, `2,928` occ.), `HW Bigram
+    v2` achieves the highest recall (`92.45%` vs. `91.53%` B0 / `92.00%`
+    3-Draw).
+  - Exported summary JSON to
+    `results/thesis/analysis/step2_onhw_error_mechanisms.json`.
+- Refreshed
+  [audit_compression_both_languages.ipynb](../notebooks/analysis/audit_compression_both_languages.ipynb)
+  and
+  [analyze_5fold_cv_statistics.ipynb](../notebooks/analysis/analyze_5fold_cv_statistics.ipynb)
+  to include all 30 German drawn-bigram folds (**`190` subword + `20` character
+  = `210/210` verified folds**).
+
+## 2026-12-26 — Completed & verified 30/30 German `ScaDS.AI v2` drawn-bigram 5-fold controls (`190/190` subword folds)
+
+- Added [tva/scadsai_drawn_bigram_tokenizers.py](../tva/scadsai_drawn_bigram_tokenizers.py),
+  [tests/test_scadsai_drawn_bigram_tokenizers.py](../tests/test_scadsai_drawn_bigram_tokenizers.py)
+  (`5/5 OK`, full suite `84` tests `OK` under `PYTHONHASHSEED=42`), 3 frozen
+  `205`-class German drawn-bigram tokenizers (`draw0/1/2`, seeds `4,5,6`,
+  ScaDS.AI `1.3703–1.3705` vs. HW `1.3700`, `onhw_labels_read: false`), and 6
+  matched 5-fold configs in `configs/thesis/onhw/scadsai_v2_drawn_bigram/`.
+- Executed all 30 folds on `tinyx` (`1952561`–`1952566`, `COMPLETED` `0:0`,
+  `01:37:13`–`02:07:39`/fold), synced to WSL (`--exclude='[0-9]*.pth'`), and
+  verified locally (`ALL_OK=True`, `90/90` German `v2` folds, `300/300`
+  consecutive epochs, exact `size_batch: 64` YAML, `C:` `126.79 GB` free).
+- **Finding:** Matching compression eliminates the raw `−2.26 pp` German WD
+  Bigram CER gap (`HW` `22.42%` vs. 3-draw avg `22.09%`, `Δ = +0.32 pp`, `2/5`
+  folds; WI near-tied at `−0.10 pp`, `3/5` folds), proving compression rather
+  than ink connectivity drove the raw German WD gap — in sharp contrast to
+  English ED (`−2.04 pp` WD / `−0.78 pp` WI CER, `10/10` folds).
+- Full tables & SHA-256 prefixes in
+  [docs/experiments/german_onhw.md](experiments/german_onhw.md#2026-12-26--onhw-5-fold-cv-scadsai-v2-size--and-compression-matched-drawn-bigram-control-3030-verified).
+
+## 2026-12-25 — CPU-only Step 2 (English `IAM -> ED`): error & mechanism analysis across all `110` verified folds
+
+- Created and executed
+  [notebooks/analysis/analyze_error_mechanisms_ed.ipynb](../notebooks/analysis/analyze_error_mechanisms_ed.ipynb)
+  (11/11 code cells, 0 errors, `tva` Python 3.11.15 kernel) reading saved
+  `train_preds_*.json` at each fold's best-CER epoch (`110/110` folds verified
+  to `0.00e+00` CER diff; WD = `0.0%` seen sentences, WI = `97.0–99.8%` seen):
+  - **S/D/I & space errors:** Subwords triple deletions vs. `Character`
+    (`2.87% -> 6.73–10.27%` WD; `2.45% -> 4.91–6.24%` WI), and `tva_original`
+    (`letters_only=False`) reaches `26.78%` WD / `15.27%` WI space misses (vs.
+    `10.34%` / `7.35%` for `HW Bigram v3`). Against matched `3-Draw avg`,
+    `HW Bigram v3` cuts mainly deletions (`−1.14 pp` WD / `−0.51 pp` WI) and
+    insertions (`−0.65 pp` WD / `−0.32 pp` WI).
+  - **Physical-connectivity `2×2` merge decomposition (`HW Bigram v3` vs.
+    `3-Draw avg`, exact same `224` classes & compression):**
+    - `Both merge` (`63.4%` IAM conn.): `−1.53 pp` WD (`5/5`), `−0.66 pp` WI (`4/5`).
+    - **`HW-only merges` (`62.9%` IAM conn., joined):** **`−6.88 pp` WD (`5/5`)**,
+      **`−6.87 pp` WI (`5/5`)** — largest gain bucket on both splits.
+    - **`Drawn-only merges` (`44.0%` IAM conn., unjoined):** **`−3.06 pp` WD
+      (`5/5` HW wins — forced unjoined merges backfire on unseen sentences)**;
+      `+3.22 pp` WI (`0/5` — less than half HW's `−6.87 pp` joined-merge edge
+      on 98%-seen WI sentences).
+    - `Neither merges` (`44.5%` IAM conn.): `−4.13 pp` WD (`5/5`), `−1.64 pp`
+      WI (`5/5`).
+  - **Why subwords trail `Character` on ED:** On WD, `len=2` tokens (`21.08%`
+    HW Bigram) are actually slightly *more* accurate than `len=1` tokens
+    (`21.76%`), and `len>=3` BPE tokens are lowest (`17.63%`); the penalty
+    comes from **single-character starvation** (`len=1` miss rate jumps from
+    `14.16%` Character to `21.76%` HW Bigram, `23.35%` 3-Draw, `27.92%` Ling
+    Bigram, `37.82%` `tva_original`).
+  - **Uniform length gains & qualitative examples:** `HW Bigram v3` beats
+    `3-Draw avg` across short/medium/long sentences (`−1.98` to `−2.06 pp` WD;
+    `−0.65` to `−0.86 pp` WI) and medium/long words (`−1.43` to `−3.14 pp` word
+    miss rate). Exported summary JSON to
+    `results/thesis/analysis/step2_ed_error_mechanisms.json`.
+
+## 2026-12-25 — CPU-only Step 1 complete: cross-language compression audit & 180-fold paired statistics
+
+- Created and executed
+  [notebooks/analysis/audit_compression_both_languages.ipynb](../notebooks/analysis/audit_compression_both_languages.ipynb)
+  (8/8 code cells, 0 errors, `tva` Python 3.11.15 kernel):
+  - **English (`IAM -> ED`):** Equal-size (`224` cls) `HW` merges less than
+    `Ling (letters_only)` across all 3 families (`Bigram` `1.3353` vs. `1.4723`
+    IAM / `1.2458` vs. `1.3415` ED, `−7.1%`; `BPE` `1.2819` vs. `1.3740` ED,
+    `−6.7%`; `Unigram` `1.1956` vs. `1.3548` ED, `−11.8%`). All 3
+    `bigram_drawn` controls closely match `HW Bigram v3` on both IAM
+    (`1.3346–1.3355` vs. `1.3353`) and ED (`1.2425–1.2530` vs. `1.2458`).
+  - **German (`ScaDS.AI v2 -> OnHW`):** `HW Bigram v2` vs. `Ling Bigram v2`
+    (`205` cls) shows a **large compression gap**: `1.3700` vs. `1.6139` c/tok
+    on `30,238` OnHW-alphabet `ScaDS.AI` words (`−15.1%`) and `1.3669` vs.
+    `1.5572` on `25,199` `OnHW` recordings (`−12.2%`) — larger than English
+    Bigram's gap, confirming that a **German `ScaDS.AI v2` drawn-bigram control**
+    is needed before attributing German Bigram WD (`−2.26 pp`) purely to
+    connectivity. In contrast, `HW BPE v2` vs. `Ling BPE v2` is nearly matched
+    on OnHW (`1.4029` vs. `1.4422`, `−2.7%`) and has *higher* `len>=3` token
+    usage (`9.3%` vs. `7.9%`; `81` vs. `76` vocab pieces), ruling out
+    compression as the cause of BPE WD's `+2.17 pp` loss.
+- Created and executed
+  [notebooks/analysis/analyze_5fold_cv_statistics.ipynb](../notebooks/analysis/analyze_5fold_cv_statistics.ipynb)
+  (6/6 code cells, 0 errors, verifying `180/180` folds × `300` consecutive
+  epochs under the `same-checkpoint @ best-CER` rule):
+  - **English `ED` matched `HW Bigram v3` vs. 3-draw avg:** WD `−2.04 ± 0.68 pp`
+    CER (`5/5`, `t = −6.68`, `p = 0.0026`, exact Wilcoxon `p = 0.0625`), WI
+    `−0.78 ± 0.48 pp` CER (`5/5`, `t = −3.58`, `p = 0.0231`, Wilcoxon `0.0625`)
+    and `−1.07 ± 0.68 pp` WER (`5/5`, `t = −3.53`, `p = 0.0243`).
+  - **German `OnHW` `ScaDS.AI v2`:** WD Bigram `−2.26 ± 1.45 pp` CER (`5/5`,
+    `t = −3.49`, `p = 0.0251`, compression-confounded); WD BPE `+2.17 ± 1.35 pp`
+    CER (`0/5`, `t = +3.61`, `p = 0.0225`); WI HW-vs-Ling CER differences are
+    small and non-significant (`−0.07` to `−0.25 pp`, all paired `t` `p > 0.25`),
+    while WI subword WER beats `B0 Character` on `5/5` folds across all tested
+    subword families (`HW Bigram −1.34 pp`, `p = 0.0467`; `Ling Bigram −1.61 pp`,
+    `p = 0.0201`; `HW BPE −0.55 pp`, `p = 0.0160`).
+  - Exported paired stats JSON to
+    `results/thesis/analysis/step1_5fold_paired_stats.json`.
 
 ## 2026-12-25 — Completed & verified 30/30 English `ED` drawn-bigram 5-fold controls (`160/160` total folds)
 

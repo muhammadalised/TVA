@@ -13,9 +13,160 @@ Back to [Master Experiment Overview](../EXPERIMENTS.md)
 
 ## Contents
 
-- **Main Experiments (`ScaDS.AI -> OnHW`):** [ScaDS.AI v2 Unigram 5-fold CV & 60-fold summary](#2026-12-22--onhw-5-fold-cv-scadsai-v2-117-class-unigram-wd--wi-complete-6060-v2-folds-verified) | [ScaDS.AI v2 BPE 5-fold CV (WD & WI)](#2026-12-21--onhw-5-fold-cv-scadsai-v2-205-class-bpe-wd--wi-complete-tinyx) | [ScaDS.AI v2 Bigram 5-fold CV (WD & WI)](#2026-12-21--onhw-5-fold-cv-scadsai-v2-205-class-bigram-wd--wi-complete-tinyx) | [OnHW 5-fold B0 character baseline](#2026-10-11--onhw-wdwi-character-baseline-combined-five-fold-results) | [ScaDS.AI v2 BPE & Unigram WI (12/12 complete)](#2026-12-17--onhw-fold-0-scadsai-v2-bpe--unigram-wi-results-1212-v2-suite-complete) | [ScaDS.AI v2 Bigram WI (205 cls)](#2026-12-16--onhw-fold-0-scadsai-v2-205-class-bigram-wi-results) | [ScaDS.AI v2 WD suite complete (Bigram / Unigram / BPE)](#2026-12-15--onhw-fold-0-scadsai-v2-wd-suite-complete-bigram-205--unigram-117--bpe-205) | [ScaDS.AI v2 BPE WD (205 cls)](#2026-12-14--onhw-fold-0-scadsai-v2-205-class-bpe-wd-results) | [ScaDS.AI v2 German DTLR & frozen tokenizers (K = 145)](#2026-12-13--scadsai-finetuned-german-dtlr-step-9000-unseen-dhsd-validation-and-frozen-scadsai-v2-tokenizer-suite-k--145) | [ScaDS.AI v1 validation & frozen tokenizers](#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite) | [ScaDS.AI v1 Bigram (145 cls)](#2026-12-07--onhw-fold-0-scadsai-145-class-bigram-results-wi-and-wd-complete) | [ScaDS.AI v1 BPE (145 cls)](#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending) | [ScaDS.AI v1 Unigram (96 cls) & 12-run summary](#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
+- **Main Experiments (`ScaDS.AI -> OnHW`):** [ScaDS.AI v2 Drawn-Bigram 5-fold Control (30/30 verified, **90/90 `v2` folds**)](#2026-12-26--onhw-5-fold-cv-scadsai-v2-size--and-compression-matched-drawn-bigram-control-3030-verified) | [ScaDS.AI v2 Unigram 5-fold CV & 60-fold summary](#2026-12-22--onhw-5-fold-cv-scadsai-v2-117-class-unigram-wd--wi-complete-6060-v2-folds-verified) | [ScaDS.AI v2 BPE 5-fold CV (WD & WI)](#2026-12-21--onhw-5-fold-cv-scadsai-v2-205-class-bpe-wd--wi-complete-tinyx) | [ScaDS.AI v2 Bigram 5-fold CV (WD & WI)](#2026-12-21--onhw-5-fold-cv-scadsai-v2-205-class-bigram-wd--wi-complete-tinyx) | [OnHW 5-fold B0 character baseline](#2026-10-11--onhw-wdwi-character-baseline-combined-five-fold-results) | [ScaDS.AI v2 BPE & Unigram WI (12/12 complete)](#2026-12-17--onhw-fold-0-scadsai-v2-bpe--unigram-wi-results-1212-v2-suite-complete) | [ScaDS.AI v2 Bigram WI (205 cls)](#2026-12-16--onhw-fold-0-scadsai-v2-205-class-bigram-wi-results) | [ScaDS.AI v2 WD suite complete (Bigram / Unigram / BPE)](#2026-12-15--onhw-fold-0-scadsai-v2-wd-suite-complete-bigram-205--unigram-117--bpe-205) | [ScaDS.AI v2 BPE WD (205 cls)](#2026-12-14--onhw-fold-0-scadsai-v2-205-class-bpe-wd-results) | [ScaDS.AI v2 German DTLR & frozen tokenizers (K = 145)](#2026-12-13--scadsai-finetuned-german-dtlr-step-9000-unseen-dhsd-validation-and-frozen-scadsai-v2-tokenizer-suite-k--145) | [ScaDS.AI v1 validation & frozen tokenizers](#2026-12-06--zero-shot-iam-dtlr-validation-on-2781-dhsd-human-joins-and-frozen-scadsai-german-tokenizer-suite) | [ScaDS.AI v1 Bigram (145 cls)](#2026-12-07--onhw-fold-0-scadsai-145-class-bigram-results-wi-and-wd-complete) | [ScaDS.AI v1 BPE (145 cls)](#2026-12-08--onhw-fold-0-scadsai-145-class-bpe-results-wi-complete-wd-pending) | [ScaDS.AI v1 Unigram (96 cls) & 12-run summary](#2026-12-10--onhw-fold-0-scadsai-96-class-unigram-results-and-complete-12-run-summary)
 - **Pilot & Controls (`DHSD -> OnHW`):** [DHSD DTLR diagnostic](#2026-11-21--dhsd-dtlr-checkpoint-diagnostic) | [DHSD manual-join prep](#2026-12-02--dhsd-manual-join-batches-13-evidence-and-matched-onhw-fold-0-bigram-pilot-prepared) | [DHSD 75-class pilot](#2026-12-03--onhw-fold-0-dhsd-manual-join-75-class-bigram-pilot-results) | [6-way comparison with in-domain OnHW controls](#2026-12-06--onhw-fold-0-in-domain-75-class-linguistic-bigram-controls-6-way-comparison)
 - **Early B0 Fold-0 Records:** [B0 WD/WI fold 0 (2026-08-02)](#b0-character-baseline--wdrh-fold-0) | [OnHW WI 5-fold detail](#2026-10-11--onhw-wirh-character-baseline-all-five-folds-completed)
+
+---
+## 2026-12-26 — OnHW 5-fold CV: ScaDS.AI `v2` size- and compression-matched drawn-bigram control (30/30 verified)
+
+Built, froze, ran, synced, and locally verified 5-fold (`0..4`) German
+`ScaDS.AI v2 -> OnHW-Words500 RH` runs for three **size- and
+compression-matched** drawn linguistic bigram controls
+(`scadsai_bigram_v2_drawn/draw{0,1,2}`, WD & WI; **30 folds total**) on
+NHR@FAU `tinyx` (`TinyGPU`, RTX 2080 Ti / RTX 3080, `torch 2.13.0+cu130`, CUDA
+mixed precision; exact mirror of the English ED drawn-bigram control). This
+brings the verified German `ScaDS.AI v2` 5-fold suite to **90/90** folds
+(**190/190** total subword folds across German + English).
+
+**Why this control was added:** The Step 1 compression audit
+([audit_compression_both_languages.ipynb](../../notebooks/analysis/audit_compression_both_languages.ipynb))
+found a large compression gap between `HW Bigram v2` (`1.3700` ScaDS.AI /
+`1.3669` OnHW `c/tok`) and `Ling Bigram v2` (`1.6139` / `1.5572`, `−15.1%` /
+`−12.2%`), larger than English ED's gap (`−7.1%`). These 3 draws isolate
+connectivity from compression on German Bigram.
+
+**Construction & frozen artifacts (`onhw_labels_read: false`):**
+- Builder: [tva/scadsai_drawn_bigram_tokenizers.py](../../tva/scadsai_drawn_bigram_tokenizers.py);
+  regression tests: [tests/test_scadsai_drawn_bigram_tokenizers.py](../../tests/test_scadsai_drawn_bigram_tokenizers.py)
+  (`5/5 OK`, full suite `84` tests `OK` under `PYTHONHASHSEED=42`).
+- Configs: `configs/thesis/onhw/scadsai_v2_drawn_bigram/bigram_linguistic_drawn{0,1,2}_{wd,wi}.yaml`
+  (`blconv_b + bilstm_b + CTC`, 13 channels, `205` classes, `size_batch: 64`,
+  `lr: 0.001`, `epoch: 300`, `epoch_warmup: 30`, `aug: true`, `num_concat: 0`,
+  `cache: true`, `seed: 42`, `num_worker: 8`, `checkpoint: null`).
+- Three frozen draws (`205` cls, `145` bigrams from the same `494`-pair
+  `ScaDS.AI v2` pool with `n_exact_alignment >= 20`, identical across folds
+  `0..4`, matching `HW Bigram v2` `78d592aa` `1.3700` ScaDS.AI word `c/tok`
+  within `±0.001`):
+  - `draw0`: `a8e3f283` (`seed=4`, `α=0.250`, `55/145` shared, ScaDS.AI `1.3703`, OnHW `1.3637`)
+  - `draw1`: `56806b8a` (`seed=5`, `α=0.404`, `52/145` shared, ScaDS.AI `1.3705`, OnHW `1.3527`)
+  - `draw2`: `5b01a327` (`seed=6`, `α=0.382`, `44/145` shared, ScaDS.AI `1.3704`, OnHW `1.3464`)
+
+**Slurm arrays (30/30 `COMPLETED`, exit code `0:0`, `01:37:13`–`02:07:39`/fold):**
+`1952561` (`draw0_wd`), `1952562` (`draw0_wi`), `1952563` (`draw1_wd`),
+`1952564` (`draw1_wi`), `1952565` (`draw2_wd`), `1952566` (`draw2_wi`).
+
+**Local verification:** All 30 synced folders under
+`results/thesis/onhw/scadsai_v2/linguistic_bigram_v2_drawn{0,1,2}_{wd,wi}_cv_tinyx/`
+passed (`ALL_OK=True`): `300/300` consecutive epochs (`0..299`), exact
+protocol YAML, log, metrics JSON, predictions JSON, and non-empty
+`checkpoints/{best_cer,best_wer,latest}.pth` (`0` intermediate numbered `.pth`
+files).
+
+**Metric rule:** CER and WER reported from the **same epoch**, selected by
+lowest validation CER (earliest epoch on a tie). Aggregate means use equal
+fold weights with population SD (`ddof=0`).
+
+### 5-fold summary (`same-checkpoint @ best-CER`, 2 decimals)
+
+Values are `mean ± SD (%)` across folds `0..4` (`ddof = 0`). Exact 4-decimal values are in the per-fold table below.
+
+| Tokenizer | Variant | OnHW `c/tok` | WD CER | WD WER | WI CER | WI WER |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Bigram** | Handwriting (`v2`) | 1.37 | 22.42 ± 4.82 | 52.57 ± 8.25 | 7.65 ± 6.34 | 14.04 ± 8.44 |
+| | Drawn 0 (`1.3703` ScaDS) | 1.36 | 22.51 ± 4.69 | 53.25 ± 8.78 | 7.88 ± 6.62 | 14.16 ± 8.66 |
+| | Drawn 1 (`1.3705` ScaDS) | 1.35 | 21.87 ± 4.89 | 52.82 ± 8.82 | 7.76 ± 6.55 | 14.25 ± 8.89 |
+| | Drawn 2 (`1.3704` ScaDS) | 1.35 | 21.90 ± 4.84 | 52.37 ± 7.88 | 7.58 ± 6.39 | 13.93 ± 8.79 |
+| | *3-draw per-fold avg* | *1.35* | *22.09 ± 4.78* | *52.81 ± 8.47* | *7.74 ± 6.52* | *14.11 ± 8.78* |
+| | *Ref: `Ling Bigram v2`* | *1.56* | *24.68 ± 5.90* | *53.91 ± 8.96* | *7.72 ± 6.24* | *13.77 ± 8.31* |
+
+#### Paired differences (`HW Bigram v2 − Control`, negative = HW better)
+
+| Comparison | WD Δ CER | WD Δ WER | WI Δ CER | WI Δ WER |
+| --- | ---: | ---: | ---: | ---: |
+| HW vs. Drawn 0 | −0.09 (2/5) | −0.68 (4/5) | −0.23 (3/5) | −0.11 (2/5) |
+| HW vs. Drawn 1 | +0.55 (2/5) | −0.25 (2/5) | −0.12 (2/5) | −0.20 (2/5) |
+| HW vs. Drawn 2 | +0.52 (2/5) | +0.20 (2/5) | +0.06 (1/5) | +0.11 (1/5) |
+| *HW vs. 3-draw avg* | ***+0.32 (2/5)*** | ***−0.24 (3/5)*** | ***−0.10 (3/5)*** | ***−0.07 (2/5)*** |
+| *HW vs. `Ling Bigram v2`* | *−2.26 (5/5)* | *−1.34 (4/5)* | *−0.07 (4/5)* | *+0.28 (2/5)* |
+
+- **Negative / confound-explained finding (important):**
+  - On **OnHW WD**, matching vocabulary size and ScaDS.AI compression
+    **eliminates** the `−2.2623 pp` CER advantage of `HW Bigram v2` (`Δ CER =
+    +0.3247 pp`, `sd1 = 0.8331`, `2/5` folds vs. 3-draw avg; pooled `6/15` CER,
+    `8/15` WER; `Δ WER = −0.2407 pp`, `sd1 = 1.0992`, `3/5` folds). Even within
+    the matched block, WD CER still tracks actual OnHW compression (`draw0`
+    `1.3637` → `22.51%`, `HW` `1.3669` → `22.42%`, `draw1` `1.3527` → `21.87%`,
+    `draw2` `1.3464` → `21.90%`).
+  - On **OnHW WI**, `HW Bigram v2` is near-tied with the 3-draw average
+    (`Δ CER = −0.0959 pp`, `sd1 = 0.2650`, `3/5` folds; `Δ WER = −0.0678 pp`,
+    `sd1 = 0.9140`, `2/5` folds; pooled `6/15` CER, `5/15` WER).
+- **Cross-language contrast:** Under the exact same control design, English
+  continuous sentences (`IAM -> ED`) retain a clear connectivity gain
+  (`−2.0424 pp` WD / `−0.7768 pp` WI CER, `10/10` folds vs. 3-draw avg),
+  whereas German isolated words (`ScaDS.AI v2 -> OnHW`) show no consistent
+  connectivity advantage once compression is matched.
+
+### Per-fold details (`same-checkpoint @ best-CER`)
+
+| Variant | Fold | WD CER | WD WER | WI CER | WI WER |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Drawn 0** | 0 | 18.7577 | 39.8332 | 16.7781 | 26.1716 |
+|  | 1 | 18.2579 | 51.1609 | 1.7751 | 5.6825 |
+|  | 2 | 30.8679 | 66.7394 | 2.4218 | 7.1243 |
+|  | 3 | 24.3163 | 57.1712 | 15.1021 | 23.1032 |
+|  | 4 | 20.3385 | 51.3497 | 3.3030 | 8.7084 |
+| | *Mean ± SD* | *22.51 ± 4.69* | *53.25 ± 8.78* | *7.88 ± 6.62* | *14.16 ± 8.66* |
+| **Drawn 1** | 0 | 18.2389 | 40.0516 | 17.1244 | 27.5888 |
+|  | 1 | 18.7521 | 51.7761 | 1.7285 | 5.7020 |
+|  | 2 | 30.9614 | 67.4539 | 2.4402 | 7.0642 |
+|  | 3 | 23.0847 | 54.6915 | 14.2332 | 22.1415 |
+|  | 4 | 18.3187 | 50.1191 | 3.2886 | 8.7476 |
+| | *Mean ± SD* | *21.87 ± 4.89* | *52.82 ± 8.82* | *7.76 ± 6.55* | *14.25 ± 8.89* |
+| **Drawn 2** | 0 | 19.5814 | 41.6203 | 16.1132 | 26.2661 |
+|  | 1 | 18.1234 | 49.9702 | 1.7393 | 5.3700 |
+|  | 2 | 31.0042 | 65.5487 | 2.2525 | 6.5840 |
+|  | 3 | 22.6310 | 55.1280 | 14.6242 | 22.8040 |
+|  | 4 | 18.1604 | 49.5832 | 3.1952 | 8.6301 |
+| | *Mean ± SD* | *21.90 ± 4.84* | *52.37 ± 7.88* | *7.58 ± 6.39* | *13.93 ± 8.79* |
+
+<details>
+<summary>Run provenance (GPU, epochs, indep. best WER, ep-299, SHA-256)</summary>
+
+| Condition | Fold | GPU | Elapsed | Best ep | Indep. WER (ep) | ep-299 CER / WER | Metrics SHA | Config SHA |
+| --- | ---: | --- | --- | ---: | --- | --- | --- | --- |
+| Drawn 0 WD | 0 | RTX 2080 Ti | 01:41:19 | 265 | 39.7736 (254) | 18.8173 / 39.9921 | `b48eebf3` | `68fd7811` |
+| Drawn 0 WD | 1 | RTX 2080 Ti | 01:42:47 | 265 | 50.8434 (284) | 18.4159 / 51.1609 | `44875f75` | `0b796245` |
+| Drawn 0 WD | 2 | RTX 2080 Ti | 01:39:59 | 238 | 65.5884 (259) | 30.8912 / 65.7273 | `1682f717` | `19b9f378` |
+| Drawn 0 WD | 3 | RTX 2080 Ti | 01:40:35 | 285 | 57.1117 (264) | 24.3690 / 57.3101 | `a7c10b29` | `b2f70ff2` |
+| Drawn 0 WD | 4 | RTX 2080 Ti | 01:42:16 | 251 | 50.9131 (281) | 20.5989 / 51.4291 | `29dbd28c` | `37df8479` |
+| Drawn 0 WI | 0 | RTX 2080 Ti | 01:44:34 | 232 | 26.1149 (267) | 17.2906 / 26.7196 | `a6e6b0a1` | `6a991dbe` |
+| Drawn 0 WI | 1 | RTX 2080 Ti | 01:43:36 | 251 | 5.6825 (251) | 1.8289 / 5.7411 | `750a6720` | `c3d50b67` |
+| Drawn 0 WI | 2 | RTX 2080 Ti | 01:46:52 | 261 | 7.0642 (268) | 2.4917 / 7.3244 | `411ef3db` | `0b4c2110` |
+| Drawn 0 WI | 3 | RTX 2080 Ti | 01:43:55 | 261 | 22.8468 (257) | 15.1771 / 22.9109 | `035814a7` | `0e3cef93` |
+| Drawn 0 WI | 4 | RTX 2080 Ti | 01:40:48 | 265 | 8.6497 (261) | 3.4791 / 8.9824 | `8673ba7d` | `6c9ba117` |
+| Drawn 1 WD | 0 | RTX 2080 Ti | 01:41:26 | 272 | 39.9523 (247) | 18.2704 / 40.1906 | `167dd5b8` | `38628299` |
+| Drawn 1 WD | 1 | RTX 3080 | 01:47:00 | 278 | 51.7761 (278) | 18.8059 / 51.9349 | `97ffb8c1` | `4792fbe0` |
+| Drawn 1 WD | 2 | RTX 2080 Ti | 01:40:25 | 271 | 67.0371 (294) | 31.0510 / 67.0570 | `6669b015` | `e38d15d3` |
+| Drawn 1 WD | 3 | RTX 2080 Ti | 01:39:54 | 279 | 54.6915 (260) | 23.2994 / 55.0288 | `885c3b91` | `5363d342` |
+| Drawn 1 WD | 4 | RTX 2080 Ti | 01:40:29 | 283 | 50.1191 (283) | 18.3785 / 50.2382 | `0cb9acf7` | `5d0894eb` |
+| Drawn 1 WI | 0 | RTX 2080 Ti | 01:37:13 | 269 | 27.2487 (280) | 17.2109 / 27.4187 | `4a9a0e92` | `a43936b4` |
+| Drawn 1 WI | 1 | RTX 2080 Ti | 01:38:47 | 283 | 5.7020 (283) | 1.7608 / 5.8387 | `9c2d8fc6` | `a6e103e2` |
+| Drawn 1 WI | 2 | RTX 2080 Ti | 01:41:31 | 263 | 6.9842 (249) | 2.5727 / 7.3044 | `de39f437` | `3b37ca54` |
+| Drawn 1 WI | 3 | RTX 2080 Ti | 01:38:51 | 254 | 22.1415 (244) | 14.3596 / 22.3338 | `42eba4c6` | `372bd7b2` |
+| Drawn 1 WI | 4 | RTX 2080 Ti | 01:40:08 | 253 | 8.7476 (253) | 3.4468 / 9.0020 | `5424a3c2` | `ba607a42` |
+| Drawn 2 WD | 0 | RTX 3080 | 01:46:05 | 290 | 41.5806 (288) | 19.6305 / 41.7196 | `e323662c` | `c193675e` |
+| Drawn 2 WD | 1 | RTX 3080 | 01:46:50 | 291 | 49.9702 (290) | 18.1638 / 50.1290 | `ed3007a2` | `9bd7d25e` |
+| Drawn 2 WD | 2 | RTX 3080 | 01:48:23 | 274 | 64.9137 (238) | 31.2459 / 65.9258 | `13f6ad33` | `6b9d296f` |
+| Drawn 2 WD | 3 | RTX 3080 | 01:49:45 | 286 | 54.8304 (241) | 22.7160 / 55.1875 | `88830d1b` | `dcc0e3ca` |
+| Drawn 2 WD | 4 | RTX 3080 | 01:44:46 | 287 | 49.4641 (281) | 18.2484 / 49.7817 | `bc80e696` | `2cbdb51f` |
+| Drawn 2 WI | 0 | RTX 3080 | 02:03:31 | 269 | 26.1149 (247) | 16.3729 / 26.4928 | `98d6ad3f` | `fe5b9841` |
+| Drawn 2 WI | 1 | RTX 3080 | 02:07:39 | 284 | 5.3700 (284) | 1.7967 / 5.6044 | `3ff136cb` | `419a66a2` |
+| Drawn 2 WI | 2 | RTX 3080 | 02:00:31 | 269 | 6.5840 (269) | 2.3629 / 6.9041 | `f28a450e` | `1bb8f2f7` |
+| Drawn 2 WI | 3 | RTX 3080 | 01:51:47 | 261 | 22.6758 (266) | 14.8967 / 23.0819 | `44ffa910` | `910d8d21` |
+| Drawn 2 WI | 4 | RTX 2080 Ti | 01:39:16 | 255 | 8.6106 (276) | 3.2527 / 8.7084 | `a4e67e69` | `cd2b0bef` |
+
+</details>
 
 ---
 ## 2026-12-22 — OnHW 5-fold CV: ScaDS.AI `v2` 117-class Unigram WD & WI complete (60/60 `v2` folds verified)
@@ -46,22 +197,25 @@ equal-weight means over five folds with population SD (`ddof=0`).
 
 ### Complete 60-fold German `ScaDS.AI v2` scoreboard (vs. `B0` Character)
 
-| Split | Tokenizer | Classes | Mean CER ± SD (%) | Mean WER ± SD (%) | Indep. best WER ± SD (%) | Δ CER (HW − Ling) |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| WD | `B0` Character (workstation) | 60 | **14.7406 ± 3.3434** | **44.3923 ± 7.2328** | 44.2614 | — |
-| WD | `ScaDS.AI v2` HW Bigram (`tinyx`) | 205 | 22.4177 ± 4.8169 | 52.5725 ± 8.2469 | 52.3462 ± 8.2680 | **−2.2623 (5/5)** |
-| WD | `ScaDS.AI v2` Ling Bigram (`tinyx`) | 205 | 24.6800 ± 5.9041 | 53.9137 ± 8.9603 | 53.7668 ± 8.9870 | — |
-| WD | `ScaDS.AI v2` HW BPE (`tinyx`) | 205 | 22.4456 ± 5.3944 | 52.8349 ± 8.5091 | 52.6404 ± 8.4463 | +2.1740 (0/5) |
-| WD | `ScaDS.AI v2` Ling BPE (`tinyx`) | 205 | 20.2716 ± 4.7194 | 51.2628 ± 7.8918 | 50.8104 ± 7.6413 | — |
-| WD | `ScaDS.AI v2` HW Unigram (`tinyx`) | 117 | 18.1757 ± 4.1260 | 49.2227 ± 7.4757 | 49.1235 ± 7.4954 | +0.1666 (3/5) |
-| WD | `ScaDS.AI v2` Ling Unigram (`tinyx`) | 117 | 18.0091 ± 3.9557 | 48.0996 ± 6.5225 | 47.9805 ± 6.5883 | — |
-| WI | `B0` Character (workstation) | 60 | **7.3069 ± 6.1204** | 15.3823 ± 9.1079 | 15.2473 | — |
-| WI | `ScaDS.AI v2` HW Bigram (`tinyx`) | 205 | 7.6454 ± 6.3434 | 14.0448 ± 8.4438 | 13.8058 ± 8.2849 | **−0.0718 (4/5)** |
-| WI | `ScaDS.AI v2` Ling Bigram (`tinyx`) | 205 | 7.7172 ± 6.2405 | **13.7673 ± 8.3134** | **13.6631 ± 8.1873** | — |
-| WI | `ScaDS.AI v2` HW BPE (`tinyx`) | 205 | 7.8560 ± 6.4869 | 14.8364 ± 8.8943 | 14.7336 ± 8.8086 | **−0.1535 (3/5)** |
-| WI | `ScaDS.AI v2` Ling BPE (`tinyx`) | 205 | 8.0095 ± 6.5574 | 14.9991 ± 8.8213 | 14.9303 ± 8.8206 | — |
-| WI | `ScaDS.AI v2` HW Unigram (`tinyx`) | 117 | **7.5809 ± 6.3572** | 14.7495 ± 8.7578 | 14.6469 ± 8.7518 | **−0.2515 (2W/1T/2L)** |
-| WI | `ScaDS.AI v2` Ling Unigram (`tinyx`) | 117 | 7.8324 ± 6.7244 | 14.8938 ± 9.3469 | 14.7846 ± 9.2446 | — |
+Values are `mean ± SD (%)` across folds `0..4` (`ddof = 0`), same-checkpoint at best-CER epoch, rounded to 2 decimals. **Bold** marks the better score within each matched `HW` vs. `Ling` pair (not vs. Character). Exact 4-decimal values are in the per-fold tables below.
+
+| Tokenizer | Variant | #Classes | WD CER | WD WER | WI CER | WI WER |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Character** | Baseline (`B0`, workstation) | 60 | 14.74 ± 3.34 | 44.39 ± 7.23 | 7.31 ± 6.12 | 15.38 ± 9.11 |
+| **Bigram** | Handwriting (`v2`) | 205 | **22.42 ± 4.82** | **52.57 ± 8.25** | **7.65 ± 6.34** | 14.04 ± 8.44 |
+| | Linguistic (`v2`) | 205 | 24.68 ± 5.90 | 53.91 ± 8.96 | 7.72 ± 6.24 | **13.77 ± 8.31** |
+| **BPE** | Handwriting (`v2`) | 205 | 22.45 ± 5.39 | 52.83 ± 8.51 | **7.86 ± 6.49** | **14.84 ± 8.89** |
+| | Linguistic (`v2`) | 205 | **20.27 ± 4.72** | **51.26 ± 7.89** | 8.01 ± 6.56 | 15.00 ± 8.82 |
+| **Unigram** | Handwriting (`v2`) | 117 | 18.18 ± 4.13 | 49.22 ± 7.48 | **7.58 ± 6.36** | **14.75 ± 8.76** |
+| | Linguistic (`v2`) | 117 | **18.01 ± 3.96** | **48.10 ± 6.52** | 7.83 ± 6.72 | 14.89 ± 9.35 |
+
+#### Paired differences (`HW − Ling`, negative = HW better)
+
+| Tokenizer | WD Δ CER | WD Δ WER | WI Δ CER | WI Δ WER |
+| --- | ---: | ---: | ---: | ---: |
+| **Bigram** | **−2.26 (5/5)** | **−1.34 (4/5)** | **−0.07 (4/5)** | +0.28 (2/5) |
+| **BPE** | +2.17 (0/5) | +1.57 (1/5) | **−0.15 (3/5)** | **−0.16 (3/5)** |
+| **Unigram** | +0.17 (3/5) | +1.12 (1/5) | **−0.25 (2W/1T/2L)** | **−0.14 (2/5)** |
 
 - **WI (unseen writers):** Handwriting beats Linguistic on mean CER in all **3/3
   subword families** (`−0.0718`, `−0.1535`, `−0.2515` pp). **HW Unigram** sets
@@ -75,28 +229,48 @@ equal-weight means over five folds with population SD (`ddof=0`).
 
 ### Unigram per-fold details (`same-checkpoint @ best-CER`)
 
-| Condition | Fold | GPU | Best-CER ep | CER (%) | WER (%) | Indep. best WER (%) (ep) | Final ep-299 CER / WER (%) | Metrics SHA-256 (8) | Config SHA-256 (8) |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| HW Unigram WD | 0 | RTX 2080 Ti | 285 | 15.9743 | 39.8729 | 39.8729 (285) | 16.0655 / 40.0318 | `dd8f7567` | `3c751b95` |
-| HW Unigram WD | 1 | RTX 2080 Ti | 284 | 14.8625 | 47.0927 | 47.0530 (285) | 14.9566 / 47.1919 | `c1508bdd` | `b5f33459` |
-| HW Unigram WD | 2 | RTX 2080 Ti | 256 | 26.0980 | 62.5719 | 62.5719 (256) | 26.7449 / 62.6910 | `8c95ec6e` | `b36f8759` |
-| HW Unigram WD | 3 | RTX 3080 | 275 | 18.3203 | 50.2281 | 50.0496 (267) | 18.4216 / 50.3075 | `e4fe4898` | `aae8d23e` |
-| HW Unigram WD | 4 | RTX 3080 | 284 | 15.6234 | 46.3478 | 46.0699 (273) | 15.7113 / 46.3875 | `b199d174` | `936a6a70` |
-| Ling Unigram WD | 0 | RTX 2080 Ti | 273 | 16.2758 | 41.5409 | 41.4416 (265) | 16.3459 / 41.6998 | `79746495` | `c52b6b13` |
-| Ling Unigram WD | 1 | RTX 2080 Ti | 291 | 14.9197 | 46.9538 | 46.8942 (260) | 14.9802 / 47.0530 | `e3afe7b4` | `ac1abd55` |
-| Ling Unigram WD | 2 | RTX 3080 | 285 | 25.2718 | 59.8531 | 59.8531 (285) | 25.2991 / 60.0913 | `62f38998` | `f35f77e7` |
-| Ling Unigram WD | 3 | RTX 3080 | 266 | 19.0212 | 49.3950 | 49.2561 (265) | 19.1792 / 49.9504 | `30dffeac` | `f81125c6` |
-| Ling Unigram WD | 4 | RTX 3080 | 289 | 14.5572 | 42.7551 | 42.4573 (278) | 14.5642 / 42.5764 | `53174704` | `ca9566f5` |
-| HW Unigram WI | 0 | RTX 2080 Ti | 265 | 16.0127 | 26.6062 | 26.6062 (265) | 16.5460 / 27.4187 | `da2afa5d` | `abcdb6e7` |
-| HW Unigram WI | 1 | RTX 2080 Ti | 255 | 1.7751 | 6.1707 | 6.0340 (278) | 1.8756 / 6.2878 | `2230d716` | `5e68543e` |
-| HW Unigram WI | 2 | RTX 3080 | 234 | 2.1421 | 7.0642 | 6.9442 (232) | 2.2672 / 7.1043 | `e89040f0` | `b399d89f` |
-| HW Unigram WI | 3 | RTX 2080 Ti | 250 | 14.6321 | 24.0436 | 23.7871 (249) | 14.9560 / 24.4069 | `babd8eaa` | `0e504cf4` |
-| HW Unigram WI | 4 | RTX 2080 Ti | 244 | 3.3426 | 9.8630 | 9.8630 (244) | 3.5654 / 10.3718 | `2d07406a` | `d23f893f` |
-| Ling Unigram WI | 0 | RTX 3080 | 268 | 16.5980 | 27.7022 | 27.6455 (265) | 16.9027 / 28.1746 | `6c093f27` | `6aa5d0f4` |
-| Ling Unigram WI | 1 | RTX 3080 | 286 | 1.7106 | 6.1316 | 6.1316 (277) | 1.7500 / 6.2683 | `cde133d1` | `db67dee7` |
-| Ling Unigram WI | 2 | RTX 2080 Ti | 276 | 2.1421 | 6.8841 | 6.8441 (264) | 2.2378 / 7.0442 | `0972c24a` | `4d3129b3` |
-| Ling Unigram WI | 3 | RTX 2080 Ti | 245 | 15.4694 | 24.7489 | 24.3001 (277) | 15.6313 / 24.4283 | `b40e8b96` | `232d4409` |
-| Ling Unigram WI | 4 | RTX 3080 | 279 | 3.2419 | 9.0020 | 9.0020 (279) | 3.3605 / 9.4129 | `a120089a` | `8ca5b022` |
+| Variant | Fold | WD CER | WD WER | WI CER | WI WER |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **HW Unigram** | 0 | 15.9743 | 39.8729 | 16.0127 | 26.6062 |
+|  | 1 | 14.8625 | 47.0927 | 1.7751 | 6.1707 |
+|  | 2 | 26.0980 | 62.5719 | 2.1421 | 7.0642 |
+|  | 3 | 18.3203 | 50.2281 | 14.6321 | 24.0436 |
+|  | 4 | 15.6234 | 46.3478 | 3.3426 | 9.8630 |
+| | *Mean ± SD* | *18.18 ± 4.13* | *49.22 ± 7.48* | *7.58 ± 6.36* | *14.75 ± 8.76* |
+| **Ling Unigram** | 0 | 16.2758 | 41.5409 | 16.5980 | 27.7022 |
+|  | 1 | 14.9197 | 46.9538 | 1.7106 | 6.1316 |
+|  | 2 | 25.2718 | 59.8531 | 2.1421 | 6.8841 |
+|  | 3 | 19.0212 | 49.3950 | 15.4694 | 24.7489 |
+|  | 4 | 14.5572 | 42.7551 | 3.2419 | 9.0020 |
+| | *Mean ± SD* | *18.01 ± 3.96* | *48.10 ± 6.52* | *7.83 ± 6.72* | *14.89 ± 9.35* |
+
+<details>
+<summary>Run provenance (GPU, epochs, indep. best WER, ep-299, SHA-256)</summary>
+
+| Condition | Fold | GPU | Best ep | Indep. WER (ep) | ep-299 CER / WER | Metrics SHA | Config SHA |
+| --- | ---: | --- | ---: | --- | --- | --- | --- |
+| HW Unigram WD | 0 | RTX 2080 Ti | 285 | 39.8729 (285) | 16.0655 / 40.0318 | `dd8f7567` | `3c751b95` |
+| HW Unigram WD | 1 | RTX 2080 Ti | 284 | 47.0530 (285) | 14.9566 / 47.1919 | `c1508bdd` | `b5f33459` |
+| HW Unigram WD | 2 | RTX 2080 Ti | 256 | 62.5719 (256) | 26.7449 / 62.6910 | `8c95ec6e` | `b36f8759` |
+| HW Unigram WD | 3 | RTX 3080 | 275 | 50.0496 (267) | 18.4216 / 50.3075 | `e4fe4898` | `aae8d23e` |
+| HW Unigram WD | 4 | RTX 3080 | 284 | 46.0699 (273) | 15.7113 / 46.3875 | `b199d174` | `936a6a70` |
+| Ling Unigram WD | 0 | RTX 2080 Ti | 273 | 41.4416 (265) | 16.3459 / 41.6998 | `79746495` | `c52b6b13` |
+| Ling Unigram WD | 1 | RTX 2080 Ti | 291 | 46.8942 (260) | 14.9802 / 47.0530 | `e3afe7b4` | `ac1abd55` |
+| Ling Unigram WD | 2 | RTX 3080 | 285 | 59.8531 (285) | 25.2991 / 60.0913 | `62f38998` | `f35f77e7` |
+| Ling Unigram WD | 3 | RTX 3080 | 266 | 49.2561 (265) | 19.1792 / 49.9504 | `30dffeac` | `f81125c6` |
+| Ling Unigram WD | 4 | RTX 3080 | 289 | 42.4573 (278) | 14.5642 / 42.5764 | `53174704` | `ca9566f5` |
+| HW Unigram WI | 0 | RTX 2080 Ti | 265 | 26.6062 (265) | 16.5460 / 27.4187 | `da2afa5d` | `abcdb6e7` |
+| HW Unigram WI | 1 | RTX 2080 Ti | 255 | 6.0340 (278) | 1.8756 / 6.2878 | `2230d716` | `5e68543e` |
+| HW Unigram WI | 2 | RTX 3080 | 234 | 6.9442 (232) | 2.2672 / 7.1043 | `e89040f0` | `b399d89f` |
+| HW Unigram WI | 3 | RTX 2080 Ti | 250 | 23.7871 (249) | 14.9560 / 24.4069 | `babd8eaa` | `0e504cf4` |
+| HW Unigram WI | 4 | RTX 2080 Ti | 244 | 9.8630 (244) | 3.5654 / 10.3718 | `2d07406a` | `d23f893f` |
+| Ling Unigram WI | 0 | RTX 3080 | 268 | 27.6455 (265) | 16.9027 / 28.1746 | `6c093f27` | `6aa5d0f4` |
+| Ling Unigram WI | 1 | RTX 3080 | 286 | 6.1316 (277) | 1.7500 / 6.2683 | `cde133d1` | `db67dee7` |
+| Ling Unigram WI | 2 | RTX 2080 Ti | 276 | 6.8441 (264) | 2.2378 / 7.0442 | `0972c24a` | `4d3129b3` |
+| Ling Unigram WI | 3 | RTX 2080 Ti | 245 | 24.3001 (277) | 15.6313 / 24.4283 | `b40e8b96` | `232d4409` |
+| Ling Unigram WI | 4 | RTX 3080 | 279 | 9.0020 (279) | 3.3605 / 9.4129 | `a120089a` | `8ca5b022` |
+
+</details>
 
 ---
 ## 2026-12-21 — OnHW 5-fold CV: ScaDS.AI `v2` 205-class BPE WD & WI complete (`tinyx`)
@@ -126,14 +300,11 @@ equal-weight means over five folds with population SD (`ddof=0`).
 
 ### 5-fold aggregate vs. `B0` Character baseline (same-checkpoint @ best-CER)
 
-| Split | Condition | Classes | Mean CER ± SD (%) | Mean WER ± SD (%) | Indep. best WER ± SD (%) |
-| --- | --- | ---: | ---: | ---: | ---: |
-| WD | `B0` Character (workstation) | 60 | **14.7406 ± 3.3434** | **44.3923 ± 7.2328** | 44.2614 |
-| WD | `ScaDS.AI v2` Handwriting BPE (`tinyx`) | 205 | 22.4456 ± 5.3944 | 52.8349 ± 8.5091 | 52.6404 ± 8.4463 |
-| WD | `ScaDS.AI v2` Linguistic BPE (`tinyx`) | 205 | 20.2716 ± 4.7194 | 51.2628 ± 7.8918 | 50.8104 ± 7.6413 |
-| WI | `B0` Character (workstation) | 60 | **7.3069 ± 6.1204** | 15.3823 ± 9.1079 | 15.2473 |
-| WI | `ScaDS.AI v2` Handwriting BPE (`tinyx`) | 205 | 7.8560 ± 6.4869 | 14.8364 ± 8.8943 | 14.7336 ± 8.8086 |
-| WI | `ScaDS.AI v2` Linguistic BPE (`tinyx`) | 205 | 8.0095 ± 6.5574 | 14.9991 ± 8.8213 | 14.9303 ± 8.8206 |
+| Tokenizer | Variant | #Classes | WD CER | WD WER | WI CER | WI WER |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Character** | Baseline (`B0`, workstation) | 60 | 14.74 ± 3.34 | 44.39 ± 7.23 | 7.31 ± 6.12 | 15.38 ± 9.11 |
+| **BPE** | Handwriting (`v2`, `tinyx`) | 205 | 22.45 ± 5.39 | 52.83 ± 8.51 | **7.86 ± 6.49** | **14.84 ± 8.89** |
+| | Linguistic (`v2`, `tinyx`) | 205 | **20.27 ± 4.72** | **51.26 ± 7.89** | 8.01 ± 6.56 | 15.00 ± 8.82 |
 
 - **WD (HW vs. Ling):** Linguistic BPE beats Handwriting BPE on **CER in 5/5
   folds** (`−2.1740` pp mean) and on WER (`−1.5721` pp same-checkpoint; 3 wins,
@@ -145,28 +316,48 @@ equal-weight means over five folds with population SD (`ddof=0`).
 
 ### Per-fold details (`same-checkpoint @ best-CER`)
 
-| Condition | Fold | GPU | Best-CER ep | CER (%) | WER (%) | Indep. best WER (%) (ep) | Final ep-299 CER / WER (%) | Metrics SHA-256 (8) | Config SHA-256 (8) |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| HW BPE WD | 0 | RTX 2080 Ti | 262 | 19.2765 | 41.4019 | 41.4019 (262) | 19.3851 / 41.6600 | `9e137229` | `fcb4e8b6` |
-| HW BPE WD | 1 | RTX 2080 Ti | 256 | 17.8478 | 48.3826 | 48.1842 (248) | 17.8646 / 48.7200 | `ca83e797` | `58f49877` |
-| HW BPE WD | 2 | RTX 2080 Ti | 244 | 32.9255 | 67.2356 | 66.9776 (259) | 33.2177 / 67.2554 | `70d118ed` | `ea9996db` |
-| HW BPE WD | 3 | RTX 3080 | 245 | 21.7235 | 52.3507 | 51.8945 (283) | 22.0921 / 52.1325 | `5c4f22d4` | `ba65a298` |
-| HW BPE WD | 4 | RTX 2080 Ti | 279 | 20.4546 | 54.8035 | 54.7439 (285) | 20.6130 / 54.8233 | `d8ca2fc9` | `46717220` |
-| Ling BPE WD | 0 | RTX 3080 | 274 | 17.1066 | 40.9253 | 40.7069 (281) | 17.2398 / 41.0445 | `df0aa3a5` | `19098e9d` |
-| Ling BPE WD | 1 | RTX 3080 | 277 | 16.7586 | 49.8710 | 49.8115 (276) | 17.0073 / 50.2679 | `3041e50c` | `489ff699` |
-| Ling BPE WD | 2 | RTX 3080 | 263 | 29.1610 | 65.0923 | 64.1992 (243) | 29.4572 / 65.3304 | `b1ff2883` | `a75db2e1` |
-| Ling BPE WD | 3 | RTX 3080 | 274 | 21.1076 | 52.3507 | 51.5374 (214) | 21.1968 / 52.5094 | `f717a72f` | `bce262af` |
-| Ling BPE WD | 4 | RTX 3080 | 279 | 17.2244 | 48.0746 | 47.7967 (298) | 17.3616 / 47.8166 | `26b603f2` | `8f75d873` |
-| HW BPE WI | 0 | RTX 3080 | 219 | 17.0135 | 27.5510 | 27.3054 (228) | 17.2663 / 27.6455 | `7e8d991f` | `de3e3921` |
-| HW BPE WI | 1 | RTX 3080 | 279 | 2.1302 | 6.6589 | 6.5612 (274) | 2.1660 / 6.7174 | `662dd2d2` | `56984965` |
-| HW BPE WI | 2 | RTX 3080 | 249 | 2.2525 | 7.0642 | 7.0642 (249) | 2.4439 / 7.6046 | `3ad1dc7c` | `1f5964b6` |
-| HW BPE WI | 3 | RTX 3080 | 245 | 14.4189 | 23.5734 | 23.4024 (257) | 14.9362 / 23.5093 | `e82b179a` | `b74ce022` |
-| HW BPE WI | 4 | RTX 2080 Ti | 251 | 3.4648 | 9.3346 | 9.3346 (251) | 3.5582 / 9.5890 | `2a6a7dd2` | `1b597aba` |
-| Ling BPE WI | 0 | RTX 2080 Ti | 266 | 16.6118 | 27.4187 | 27.3998 (264) | 17.0516 / 27.5699 | `e8c1b697` | `9cd797a2` |
-| Ling BPE WI | 1 | RTX 2080 Ti | 267 | 1.9258 | 6.4245 | 6.2488 (273) | 1.9939 / 6.4441 | `071a1b17` | `7d242a46` |
-| Ling BPE WI | 2 | RTX 2080 Ti | 266 | 2.4328 | 7.3244 | 7.3244 (266) | 2.4844 / 7.5645 | `8df04aa6` | `e7864cf6` |
-| Ling BPE WI | 3 | RTX 3080 | 249 | 15.3785 | 23.8085 | 23.6589 (242) | 15.6550 / 23.9581 | `e1196913` | `839914c1` |
-| Ling BPE WI | 4 | RTX 3080 | 264 | 3.6984 | 10.0196 | 10.0196 (264) | 3.8529 / 10.4305 | `09a65adc` | `5523d219` |
+| Variant | Fold | WD CER | WD WER | WI CER | WI WER |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **HW BPE** | 0 | 19.2765 | 41.4019 | 17.0135 | 27.5510 |
+|  | 1 | 17.8478 | 48.3826 | 2.1302 | 6.6589 |
+|  | 2 | 32.9255 | 67.2356 | 2.2525 | 7.0642 |
+|  | 3 | 21.7235 | 52.3507 | 14.4189 | 23.5734 |
+|  | 4 | 20.4546 | 54.8035 | 3.4648 | 9.3346 |
+| | *Mean ± SD* | *22.45 ± 5.39* | *52.83 ± 8.51* | *7.86 ± 6.49* | *14.84 ± 8.89* |
+| **Ling BPE** | 0 | 17.1066 | 40.9253 | 16.6118 | 27.4187 |
+|  | 1 | 16.7586 | 49.8710 | 1.9258 | 6.4245 |
+|  | 2 | 29.1610 | 65.0923 | 2.4328 | 7.3244 |
+|  | 3 | 21.1076 | 52.3507 | 15.3785 | 23.8085 |
+|  | 4 | 17.2244 | 48.0746 | 3.6984 | 10.0196 |
+| | *Mean ± SD* | *20.27 ± 4.72* | *51.26 ± 7.89* | *8.01 ± 6.56* | *15.00 ± 8.82* |
+
+<details>
+<summary>Run provenance (GPU, epochs, indep. best WER, ep-299, SHA-256)</summary>
+
+| Condition | Fold | GPU | Best ep | Indep. WER (ep) | ep-299 CER / WER | Metrics SHA | Config SHA |
+| --- | ---: | --- | ---: | --- | --- | --- | --- |
+| HW BPE WD | 0 | RTX 2080 Ti | 262 | 41.4019 (262) | 19.3851 / 41.6600 | `9e137229` | `fcb4e8b6` |
+| HW BPE WD | 1 | RTX 2080 Ti | 256 | 48.1842 (248) | 17.8646 / 48.7200 | `ca83e797` | `58f49877` |
+| HW BPE WD | 2 | RTX 2080 Ti | 244 | 66.9776 (259) | 33.2177 / 67.2554 | `70d118ed` | `ea9996db` |
+| HW BPE WD | 3 | RTX 3080 | 245 | 51.8945 (283) | 22.0921 / 52.1325 | `5c4f22d4` | `ba65a298` |
+| HW BPE WD | 4 | RTX 2080 Ti | 279 | 54.7439 (285) | 20.6130 / 54.8233 | `d8ca2fc9` | `46717220` |
+| Ling BPE WD | 0 | RTX 3080 | 274 | 40.7069 (281) | 17.2398 / 41.0445 | `df0aa3a5` | `19098e9d` |
+| Ling BPE WD | 1 | RTX 3080 | 277 | 49.8115 (276) | 17.0073 / 50.2679 | `3041e50c` | `489ff699` |
+| Ling BPE WD | 2 | RTX 3080 | 263 | 64.1992 (243) | 29.4572 / 65.3304 | `b1ff2883` | `a75db2e1` |
+| Ling BPE WD | 3 | RTX 3080 | 274 | 51.5374 (214) | 21.1968 / 52.5094 | `f717a72f` | `bce262af` |
+| Ling BPE WD | 4 | RTX 3080 | 279 | 47.7967 (298) | 17.3616 / 47.8166 | `26b603f2` | `8f75d873` |
+| HW BPE WI | 0 | RTX 3080 | 219 | 27.3054 (228) | 17.2663 / 27.6455 | `7e8d991f` | `de3e3921` |
+| HW BPE WI | 1 | RTX 3080 | 279 | 6.5612 (274) | 2.1660 / 6.7174 | `662dd2d2` | `56984965` |
+| HW BPE WI | 2 | RTX 3080 | 249 | 7.0642 (249) | 2.4439 / 7.6046 | `3ad1dc7c` | `1f5964b6` |
+| HW BPE WI | 3 | RTX 3080 | 245 | 23.4024 (257) | 14.9362 / 23.5093 | `e82b179a` | `b74ce022` |
+| HW BPE WI | 4 | RTX 2080 Ti | 251 | 9.3346 (251) | 3.5582 / 9.5890 | `2a6a7dd2` | `1b597aba` |
+| Ling BPE WI | 0 | RTX 2080 Ti | 266 | 27.3998 (264) | 17.0516 / 27.5699 | `e8c1b697` | `9cd797a2` |
+| Ling BPE WI | 1 | RTX 2080 Ti | 267 | 6.2488 (273) | 1.9939 / 6.4441 | `071a1b17` | `7d242a46` |
+| Ling BPE WI | 2 | RTX 2080 Ti | 266 | 7.3244 (266) | 2.4844 / 7.5645 | `8df04aa6` | `e7864cf6` |
+| Ling BPE WI | 3 | RTX 3080 | 249 | 23.6589 (242) | 15.6550 / 23.9581 | `e1196913` | `839914c1` |
+| Ling BPE WI | 4 | RTX 3080 | 264 | 10.0196 (264) | 3.8529 / 10.4305 | `09a65adc` | `5523d219` |
+
+</details>
 
 ---
 ## 2026-12-21 — OnHW 5-fold CV: ScaDS.AI `v2` 205-class Bigram WD & WI complete (`tinyx`)
@@ -199,14 +390,11 @@ equal-weight means over five folds with population SD (`ddof=0`).
 
 ### 5-fold aggregate vs. `B0` Character baseline (same-checkpoint @ best-CER)
 
-| Split | Condition | Classes | Mean CER ± SD (%) | Mean WER ± SD (%) | Indep. best WER ± SD (%) |
-| --- | --- | ---: | ---: | ---: | ---: |
-| WD | `B0` Character (workstation) | 60 | **14.7406 ± 3.3434** | **44.3923 ± 7.2328** | 44.2614 |
-| WD | `ScaDS.AI v2` Handwriting Bigram (`tinyx`) | 205 | 22.4177 ± 4.8169 | 52.5725 ± 8.2469 | 52.3462 ± 8.2680 |
-| WD | `ScaDS.AI v2` Linguistic Bigram (`tinyx`) | 205 | 24.6800 ± 5.9041 | 53.9137 ± 8.9603 | 53.7668 ± 8.9870 |
-| WI | `B0` Character (workstation) | 60 | **7.3069 ± 6.1204** | 15.3823 ± 9.1079 | 15.2473 |
-| WI | `ScaDS.AI v2` Handwriting Bigram (`tinyx`) | 205 | 7.6454 ± 6.3434 | 14.0448 ± 8.4438 | 13.8058 ± 8.2849 |
-| WI | `ScaDS.AI v2` Linguistic Bigram (`tinyx`) | 205 | 7.7172 ± 6.2405 | **13.7673 ± 8.3134** | **13.6631 ± 8.1873** |
+| Tokenizer | Variant | #Classes | WD CER | WD WER | WI CER | WI WER |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Character** | Baseline (`B0`, workstation) | 60 | 14.74 ± 3.34 | 44.39 ± 7.23 | 7.31 ± 6.12 | 15.38 ± 9.11 |
+| **Bigram** | Handwriting (`v2`, `tinyx`) | 205 | **22.42 ± 4.82** | **52.57 ± 8.25** | **7.65 ± 6.34** | 14.04 ± 8.44 |
+| | Linguistic (`v2`, `tinyx`) | 205 | 24.68 ± 5.90 | 53.91 ± 8.96 | 7.72 ± 6.24 | **13.77 ± 8.31** |
 
 - **WD (HW vs. Ling):** Handwriting beats Linguistic on **CER in 5/5 folds**
   (`−2.2623` pp mean) and on **WER in 4/5 folds** (`−1.3412` pp same-checkpoint;
@@ -224,28 +412,48 @@ equal-weight means over five folds with population SD (`ddof=0`).
 
 ### Per-fold details (`same-checkpoint @ best-CER`)
 
-| Condition | Fold | GPU | Best-CER ep | CER (%) | WER (%) | Indep. best WER (%) (ep) | Final ep-299 CER / WER (%) | Metrics SHA-256 (8) | Config SHA-256 (8) |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| HW Bigram WD | 0 | RTX 2080 Ti | 294 | 19.1713 | 41.1438 | 41.0048 (262) | 19.1783 / 41.1636 | `e437ae87` | `36b9c384` |
-| HW Bigram WD | 1 | RTX 3080 | 287 | 17.8679 | 48.9978 | 48.2635 (267) | 17.9117 / 49.0970 | `3e3ac2e5` | `b4f7ee11` |
-| HW Bigram WD | 2 | RTX 3080 | 294 | 31.4134 | 66.2433 | 65.9853 (281) | 31.4407 / 66.2830 | `7bec2e05` | `7482aa7f` |
-| HW Bigram WD | 3 | RTX 3080 | 242 | 23.0685 | 55.3462 | 55.3462 (242) | 23.3197 / 55.6437 | `9918c009` | `cc6a8bf9` |
-| HW Bigram WD | 4 | RTX 3080 | 273 | 20.5672 | 51.1314 | 51.1314 (273) | 20.6833 / 51.6475 | `8d646770` | `43f43e94` |
-| Ling Bigram WD | 0 | RTX 3080 | 290 | 20.7382 | 41.4615 | 41.3820 (241) | 20.7768 / 41.4218 | `b62d2615` | `bc020227` |
-| Ling Bigram WD | 1 | RTX 3080 | 260 | 18.7689 | 48.0849 | 47.7079 (282) | 18.8429 / 47.8468 | `20625014` | `a5402c4d` |
-| Ling Bigram WD | 2 | RTX 3080 | 275 | 35.1701 | 66.6601 | 66.6402 (278) | 35.3766 / 66.8585 | `e6ff1cea` | `ded44a0f` |
-| Ling Bigram WD | 3 | RTX 2080 Ti | 267 | 26.9659 | 60.8411 | 60.5832 (213) | 27.2698 / 61.1188 | `93642045` | `d18998f6` |
-| Ling Bigram WD | 4 | RTX 3080 | 283 | 21.7566 | 52.5208 | 52.5208 (283) | 21.8445 / 52.6002 | `d1ef74e8` | `63715a73` |
-| HW Bigram WI | 0 | RTX 3080 | 258 | 16.1166 | 25.1134 | 25.1134 (258) | 16.4941 / 25.3212 | `e5843bd5` | `f3470f63` |
-| HW Bigram WI | 1 | RTX 3080 | 250 | 1.8110 | 6.0145 | 5.8192 (265) | 1.9078 / 6.0535 | `3d05200a` | `69427212` |
-| HW Bigram WI | 2 | RTX 3080 | 282 | 2.3151 | 6.7040 | 6.6840 (284) | 2.3703 / 6.8441 | `c1a8705f` | `09c048a2` |
-| HW Bigram WI | 3 | RTX 2080 Ti | 211 | 14.6203 | 23.4879 | 22.5476 (257) | 14.8809 / 22.6544 | `366bd770` | `c7e1cad6` |
-| HW Bigram WI | 4 | RTX 2080 Ti | 270 | 3.3641 | 8.9041 | 8.8650 (285) | 3.4396 / 9.0411 | `557cf0f5` | `18adcb7b` |
-| Ling Bigram WI | 0 | RTX 3080 | 283 | 16.4144 | 25.1890 | 24.9244 (264) | 16.6153 / 25.5291 | `b991f85b` | `78ba3216` |
-| Ling Bigram WI | 1 | RTX 3080 | 281 | 1.9186 | 5.6825 | 5.6825 (281) | 1.9903 / 5.8387 | `05fc3811` | `470fb8f6` |
-| Ling Bigram WI | 2 | RTX 2080 Ti | 228 | 2.3666 | 6.5439 | 6.5439 (228) | 2.5248 / 6.7040 | `3b25cc70` | `d6546bcf` |
-| Ling Bigram WI | 3 | RTX 2080 Ti | 210 | 14.1306 | 22.4193 | 22.1629 (288) | 14.4899 / 22.3552 | `f884238b` | `1c2e4761` |
-| Ling Bigram WI | 4 | RTX 3080 | 266 | 3.7559 | 9.0020 | 9.0020 (266) | 3.9572 / 9.1781 | `04b12685` | `18f89c1e` |
+| Variant | Fold | WD CER | WD WER | WI CER | WI WER |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **HW Bigram** | 0 | 19.1713 | 41.1438 | 16.1166 | 25.1134 |
+|  | 1 | 17.8679 | 48.9978 | 1.8110 | 6.0145 |
+|  | 2 | 31.4134 | 66.2433 | 2.3151 | 6.7040 |
+|  | 3 | 23.0685 | 55.3462 | 14.6203 | 23.4879 |
+|  | 4 | 20.5672 | 51.1314 | 3.3641 | 8.9041 |
+| | *Mean ± SD* | *22.42 ± 4.82* | *52.57 ± 8.25* | *7.65 ± 6.34* | *14.04 ± 8.44* |
+| **Ling Bigram** | 0 | 20.7382 | 41.4615 | 16.4144 | 25.1890 |
+|  | 1 | 18.7689 | 48.0849 | 1.9186 | 5.6825 |
+|  | 2 | 35.1701 | 66.6601 | 2.3666 | 6.5439 |
+|  | 3 | 26.9659 | 60.8411 | 14.1306 | 22.4193 |
+|  | 4 | 21.7566 | 52.5208 | 3.7559 | 9.0020 |
+| | *Mean ± SD* | *24.68 ± 5.90* | *53.91 ± 8.96* | *7.72 ± 6.24* | *13.77 ± 8.31* |
+
+<details>
+<summary>Run provenance (GPU, epochs, indep. best WER, ep-299, SHA-256)</summary>
+
+| Condition | Fold | GPU | Best ep | Indep. WER (ep) | ep-299 CER / WER | Metrics SHA | Config SHA |
+| --- | ---: | --- | ---: | --- | --- | --- | --- |
+| HW Bigram WD | 0 | RTX 2080 Ti | 294 | 41.0048 (262) | 19.1783 / 41.1636 | `e437ae87` | `36b9c384` |
+| HW Bigram WD | 1 | RTX 3080 | 287 | 48.2635 (267) | 17.9117 / 49.0970 | `3e3ac2e5` | `b4f7ee11` |
+| HW Bigram WD | 2 | RTX 3080 | 294 | 65.9853 (281) | 31.4407 / 66.2830 | `7bec2e05` | `7482aa7f` |
+| HW Bigram WD | 3 | RTX 3080 | 242 | 55.3462 (242) | 23.3197 / 55.6437 | `9918c009` | `cc6a8bf9` |
+| HW Bigram WD | 4 | RTX 3080 | 273 | 51.1314 (273) | 20.6833 / 51.6475 | `8d646770` | `43f43e94` |
+| Ling Bigram WD | 0 | RTX 3080 | 290 | 41.3820 (241) | 20.7768 / 41.4218 | `b62d2615` | `bc020227` |
+| Ling Bigram WD | 1 | RTX 3080 | 260 | 47.7079 (282) | 18.8429 / 47.8468 | `20625014` | `a5402c4d` |
+| Ling Bigram WD | 2 | RTX 3080 | 275 | 66.6402 (278) | 35.3766 / 66.8585 | `e6ff1cea` | `ded44a0f` |
+| Ling Bigram WD | 3 | RTX 2080 Ti | 267 | 60.5832 (213) | 27.2698 / 61.1188 | `93642045` | `d18998f6` |
+| Ling Bigram WD | 4 | RTX 3080 | 283 | 52.5208 (283) | 21.8445 / 52.6002 | `d1ef74e8` | `63715a73` |
+| HW Bigram WI | 0 | RTX 3080 | 258 | 25.1134 (258) | 16.4941 / 25.3212 | `e5843bd5` | `f3470f63` |
+| HW Bigram WI | 1 | RTX 3080 | 250 | 5.8192 (265) | 1.9078 / 6.0535 | `3d05200a` | `69427212` |
+| HW Bigram WI | 2 | RTX 3080 | 282 | 6.6840 (284) | 2.3703 / 6.8441 | `c1a8705f` | `09c048a2` |
+| HW Bigram WI | 3 | RTX 2080 Ti | 211 | 22.5476 (257) | 14.8809 / 22.6544 | `366bd770` | `c7e1cad6` |
+| HW Bigram WI | 4 | RTX 2080 Ti | 270 | 8.8650 (285) | 3.4396 / 9.0411 | `557cf0f5` | `18adcb7b` |
+| Ling Bigram WI | 0 | RTX 3080 | 283 | 24.9244 (264) | 16.6153 / 25.5291 | `b991f85b` | `78ba3216` |
+| Ling Bigram WI | 1 | RTX 3080 | 281 | 5.6825 (281) | 1.9903 / 5.8387 | `05fc3811` | `470fb8f6` |
+| Ling Bigram WI | 2 | RTX 2080 Ti | 228 | 6.5439 (228) | 2.5248 / 6.7040 | `3b25cc70` | `d6546bcf` |
+| Ling Bigram WI | 3 | RTX 2080 Ti | 210 | 22.1629 (288) | 14.4899 / 22.3552 | `f884238b` | `1c2e4761` |
+| Ling Bigram WI | 4 | RTX 3080 | 266 | 9.0020 (266) | 3.9572 / 9.1781 | `04b12685` | `18f89c1e` |
+
+</details>
 
 ---
 ## 2026-12-17 — OnHW fold-0 ScaDS.AI `v2` BPE & Unigram WI results (`12/12` `v2` suite complete)
