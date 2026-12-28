@@ -1,0 +1,23 @@
+{
+  "alpha": 0.404,
+  "draw": 1,
+  "handwriting_partner": {
+    "path": "onhw/handwriting/scadsai_bigram_v2/0.json",
+    "scadsai_line_characters_per_token": 1.298399,
+    "scadsai_word_characters_per_token": 1.369996,
+    "sha256": "78d592aa2ff6e99775c375f9e0c0a95c8e38d056dad65674d1baca95947d1ca4"
+  },
+  "schema_version": "tva.onhw-scadsai-v2-size-compression-matched-bigram.v1",
+  "seed": 5,
+  "selection": {
+    "candidate_count": 494,
+    "onhw_labels_read": false,
+    "rule": "145 bigrams drawn without replacement from the ScaDS.AI v2 handwriting bigram candidates (OnHW-alphabet letter bigrams with >= 20 aligned ScaDS.AI observations), with probability proportional to ScaDS.AI unique-line count ** alpha (Gumbel top-k, random.Random(seed)); alpha on a 0.001 grid in [0, 2] minimizes |ScaDS.AI word characters per token - handwriting partner|; draws further than 0.001 from the partner are skipped",
+    "scadsai_line_characters_per_token": 1.298783,
+    "scadsai_lines": 4858,
+    "scadsai_word_characters_per_token": 1.370498,
+    "scadsai_words": 30238,
+    "shared_with_handwriting_partner": 52
+  },
+  "subword_count": 145
+}
